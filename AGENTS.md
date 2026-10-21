@@ -11,9 +11,9 @@ The game hub is published on here.now. Securly blocked the original address, so 
 On every update, publish the same full site to both of these and leave both up:
 
 - Original: `blissful-halo-5ara` at https://blissful-halo-5ara.here.now/
-- Current, the 4th copy: the site here.now names Brisk Trellis. Look it up with `GET /api/v1/publishes` and match that name. Do not guess the slug.
+- Current, the 4th copy: `brisk-trellis-3vrg` at https://brisk-trellis-3vrg.here.now/ (here.now names this site Brisk Trellis). If a newer copy replaces it, look that site up with `GET /api/v1/publishes` instead of guessing a slug.
 
-Delete the other copies of this hub (the 2nd and 3rd). Do not delete the original blissful-halo site or the current Brisk Trellis site. If a newer copy becomes the one people use, write its slug here, keep publishing to that copy and to blissful-halo, and delete the copies that are no longer current.
+Delete the other copies of this hub (the 2nd and 3rd). `astral-beacon-hs7d` and `sentient-cobble-3gem` were those extra copies and have been deleted. Do not delete the original blissful-halo site or the current Brisk Trellis site. If a newer copy becomes the one people use, write its slug here, keep publishing to that copy and to blissful-halo, and delete the copies that are no longer current.
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 
