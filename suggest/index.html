@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest an idea</title>
+<script>
+  var FORM_CONFIG = {
+    FORM_ACTION_URL: "https://docs.google.com/forms/d/e/1FAIpQLScBByAg7CJkp75sYxnMP0AaRAKBSNhnIEPdMuzP7h7rMpx_4g/formResponse",
+    ENTRY_GAME: "entry.798968186",
+    ENTRY_NAME: "entry.630709607",
+    ENTRY_INDOC: "entry.710032257"
+  };
+</script>
+<style>
+  :root {
+    --bg:#0b0d12; --bg2:#10131a; --card:#151922; --card2:#1a1f2a; --line:#252b38; --line2:#323a4b;
+    --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --focus:#7aa7ff;
+    --ok:#34d399; --no:#f87171;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font); }
+  a { color:inherit; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 22px; }
+  .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(900px 380px at 12% -10%, rgba(56,189,248,.22), transparent 60%),
+      radial-gradient(700px 360px at 92% 0%, rgba(99,102,241,.22), transparent 60%),
+      var(--bg2); }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:36px 36px; mask-image:linear-gradient(to bottom, #000 30%, transparent);
+    -webkit-mask-image:linear-gradient(to bottom, #000 30%, transparent); }
+  .hero .wrap { position:relative; z-index:1; padding-top:28px; padding-bottom:26px; }
+  .back { display:inline-flex; align-items:center; gap:6px; font:600 13px var(--font); color:var(--soft); text-decoration:none;
+    padding:5px 11px; border-radius:999px; border:1px solid var(--line2); background:rgba(15,18,25,.6); }
+  .back:hover { color:#fff; border-color:#4b5670; }
+  h1 { margin:18px 0 6px; font-size:clamp(28px, 5vw, 42px); line-height:1.08; font-weight:800; letter-spacing:-.02em; }
+  .tagline { margin:0; color:var(--soft); max-width:640px; }
+  main.wrap { padding-top:26px; padding-bottom:48px; }
+  .panel { background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  label.lbl { display:block; font:600 13px var(--font); color:var(--soft); margin:0 0 7px; }
+  label.lbl .opt { color:var(--muted); font-weight:500; }
+  .field { margin-bottom:16px; }
+  input, select, textarea {
+    width:100%; border-radius:10px; border:1px solid var(--line2); background:#0f1219; color:var(--text);
+    font:15px var(--font); outline:none;
+  }
+  input, select { height:46px; padding:0 14px; }
+  textarea { min-height:140px; padding:12px 14px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); }
+  .hint { margin:6px 0 0; color:var(--muted); font-size:12.5px; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none; }
+  .examples button { height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--line2); background:#121620;
+                     color:var(--soft); font:500 13px var(--font); cursor:pointer; }
+  .examples button:hover { border-color:#4b5670; color:#fff; }
+  .actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn { height:40px; padding:0 16px; border:0; border-radius:10px; cursor:pointer; font:700 14px var(--font); color:#fff;
+    background:linear-gradient(135deg, #6366f1, #38bdf8); }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .msg { margin-top:14px; font-size:14px; }
+  .msg.ok { color:var(--ok); }
+  .msg.no { color:var(--no); }
+  #other-wrap { display:none; }
+
+  .menu { position:relative; }
+  .menubtn { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; height:46px; padding:0 14px;
+             border-radius:10px; border:1px solid var(--line2); background:#0f1219; color:var(--text); font:600 15px var(--font); cursor:pointer; }
+  .menubtn .v { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .menubtn .v.placeholder { color:var(--muted); font-weight:500; }
+  .menubtn svg { width:12px; height:12px; flex:none; color:var(--soft); }
+  .menu.open .menubtn, .menubtn:focus-visible { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); outline:none; }
+  .menulist { position:absolute; z-index:20; left:0; right:0; top:calc(100% + 6px); max-height:260px; overflow:auto; padding:6px;
+              border-radius:12px; border:1px solid var(--line2); background:#151922; box-shadow:0 18px 40px -16px rgba(0,0,0,.75); }
+  .menulist[hidden] { display:none; }
+  .menulist button { display:block; width:100%; min-height:36px; padding:8px 12px; border:0; border-radius:8px; text-align:left;
+                     background:transparent; color:var(--soft); font:600 14px var(--font); cursor:pointer; }
+  .menulist button:hover { background:#1c2230; color:#fff; }
+  .menulist button[aria-selected="true"] { background:linear-gradient(135deg, #6366f1, #a855f7); color:#fff; }
+
+  select.native-select { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" id="hub-back" href="../">← All games</a>
+    <h1>Suggest an idea</h1>
+    <p class="tagline">Almost anything is fine to ask. A new game, touch controls, pausing when you switch tabs, keeping an idle game running, cleaner loading, or how the site works.</p>
+    <div class="examples" id="examples"></div>
+  </div>
+</header>
+<main class="wrap">
+  <form class="panel" id="form" novalidate>
+    <div class="field">
+      <label class="lbl" for="kind">What kind of idea</label>
+      <select id="kind" required>
+        <option value="">Pick one</option>
+        <option>Touch controls</option>
+        <option>Pause when you leave the tab</option>
+        <option>Keep running in the background</option>
+        <option>Controls</option>
+        <option>Loading</option>
+        <option>The hub</option>
+        <option>A new game</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="game">Which game <span class="opt">(optional)</span></label>
+      <select id="game">
+        <option value="">Loading games…</option>
+      </select>
+    </div>
+    <div class="field" id="other-wrap">
+      <label class="lbl" for="other">Game name</label>
+      <input id="other" type="text" maxlength="80" placeholder="Which game or page">
+    </div>
+    <div class="field">
+      <label class="lbl" for="what">Your idea</label>
+      <textarea id="what" maxlength="500" required placeholder="What should change, and which game if it matters."></textarea>
+      <p class="hint" id="count">0 / 500</p>
+    </div>
+    <div class="field">
+      <label class="lbl" for="who">Your name <span class="opt">(optional)</span></label>
+      <input id="who" type="text" maxlength="60" placeholder="So we know who sent it">
+    </div>
+    <div class="actions">
+      <button class="btn" id="submit" type="submit">Send idea</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+<script>
+(function () {
+  function enhanceSelect(sel) {
+    var box = document.createElement("div");
+    box.className = "menu";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "menubtn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    var val = document.createElement("span");
+    val.className = "v";
+    btn.appendChild(val);
+    btn.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>');
+    var list = document.createElement("div");
+    list.className = "menulist";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    function paint() {
+      var o = sel.options[sel.selectedIndex];
+      val.textContent = o ? o.textContent : "";
+      val.classList.toggle("placeholder", !sel.value);
+      Array.prototype.forEach.call(list.children, function (b) {
+        b.setAttribute("aria-selected", b.getAttribute("data-value") === sel.value ? "true" : "false");
+      });
+    }
+    function rebuild() {
+      list.innerHTML = "";
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = o.textContent;
+        b.setAttribute("data-value", o.value);
+        b.addEventListener("click", function () {
+          sel.value = o.value;
+          sel.dispatchEvent(new Event("change"));
+          paint();
+          list.hidden = true;
+          box.classList.remove("open");
+        });
+        list.appendChild(b);
+      });
+      paint();
+    }
+    btn.addEventListener("click", function () {
+      var open = list.hidden;
+      Array.prototype.forEach.call(document.querySelectorAll(".menulist"), function (m) {
+        if (m !== list) { m.hidden = true; if (m.parentNode) m.parentNode.classList.remove("open"); }
+      });
+      var room = window.innerHeight - box.getBoundingClientRect().bottom;
+      if (room < 220) { list.style.top = "auto"; list.style.bottom = "calc(100% + 6px)"; }
+      else { list.style.bottom = "auto"; list.style.top = "calc(100% + 6px)"; }
+      list.hidden = !open;
+      box.classList.toggle("open", open);
+    });
+    document.addEventListener("click", function (e) {
+      if (!box.contains(e.target)) { list.hidden = true; box.classList.remove("open"); }
+    });
+    sel.addEventListener("change", paint);
+    sel.classList.add("native-select");
+    sel.parentNode.insertBefore(box, sel);
+    box.appendChild(btn);
+    box.appendChild(list);
+    rebuild();
+    if (window.MutationObserver) new MutationObserver(rebuild).observe(sel, { childList: true });
+  }
+
+  document.getElementById("hub-back").href = new URL("../", location.href).href;
+  var kind = document.getElementById("kind");
+  enhanceSelect(kind);
+  var game = document.getElementById("game");
+  enhanceSelect(game);
+  var otherWrap = document.getElementById("other-wrap");
+  var other = document.getElementById("other");
+  var what = document.getElementById("what");
+  var who = document.getElementById("who");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("submit");
+  var count = document.getElementById("count");
+  var ideas = [
+    ["Touch controls", "Make this work on a touchscreen."],
+    ["Pause when you leave the tab", "Pause this game when I switch tabs."],
+    ["Keep running in the background", "Don't pause this when I switch tabs."],
+    ["Controls", "Change the keyboard or the buttons on the screen."],
+    ["Loading", "Make the loading screen cleaner."],
+    ["The hub", "Change how the site looks or works."]
+  ];
+  var box = document.getElementById("examples");
+  ideas.forEach(function (pair) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = pair[0];
+    b.addEventListener("click", function () {
+      kind.value = pair[0];
+      if (what.value.trim().length < 8) what.value = pair[1];
+      count.textContent = what.value.length + " / 500";
+      what.focus();
+    });
+    box.appendChild(b);
+  });
+  function setMsg(k, text) {
+    msg.className = "msg" + (k ? " " + k : "");
+    msg.textContent = text || "";
+  }
+  function toggleOther() {
+    otherWrap.style.display = game.value === "Something else" ? "block" : "none";
+  }
+  function fill(names) {
+    var opts = ["Not a specific game", "The whole website"].concat(names).concat(["Something else"]);
+    game.innerHTML = "";
+    var blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "Any or none";
+    game.appendChild(blank);
+    opts.forEach(function (name) {
+      var o = document.createElement("option");
+      o.value = name;
+      o.textContent = name;
+      game.appendChild(o);
+    });
+  }
+  game.addEventListener("change", toggleOther);
+  what.addEventListener("input", function () { count.textContent = what.value.length + " / 500"; });
+  var names = [];
+  try {
+    if (window.fetch && window.DOMParser && location.protocol !== "file:") {
+      fetch("../", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+        if (!t) { fill(names); return; }
+        var d = new DOMParser().parseFromString(t, "text/html");
+        Array.prototype.forEach.call(d.querySelectorAll("article.card h2 a"), function (a) {
+          var n = a.textContent.trim();
+          if (n && names.indexOf(n) < 0) names.push(n);
+        });
+        fill(names);
+      }).catch(function () { fill(names); });
+    } else fill(names);
+  } catch (e) { fill(names); }
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var picked = game.value === "Something else" ? other.value.trim() : game.value;
+    var detail = what.value.trim();
+    if (!kind.value) { setMsg("no", "Pick what kind of idea it is."); return; }
+    if (detail.length < 8) { setMsg("no", "Say a little more about the idea."); return; }
+    var title = "Idea: " + kind.value;
+    if (picked && picked !== "Not a specific game") title += " — " + picked;
+    var fields = {};
+    fields[FORM_CONFIG.ENTRY_GAME] = title.slice(0, 120);
+    fields[FORM_CONFIG.ENTRY_NAME] = who.value.trim();
+    fields[FORM_CONFIG.ENTRY_INDOC] = detail.slice(0, 500);
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    setMsg("", "");
+    var body = new URLSearchParams();
+    Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });
+    fetch(FORM_CONFIG.FORM_ACTION_URL, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      setMsg("ok", "Sent. Thanks.");
+      what.value = "";
+      who.value = "";
+      kind.value = "";
+      game.value = "";
+      other.value = "";
+      count.textContent = "0 / 500";
+      toggleOther();
+      btn.disabled = false;
+      btn.textContent = "Send idea";
+    }).catch(function () {
+      setMsg("no", "Could not send it. Try again.");
+      btn.disabled = false;
+      btn.textContent = "Send idea";
+    });
+  });
+})();
+</script>
+</body>
+</html>

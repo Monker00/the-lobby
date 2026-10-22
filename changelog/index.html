@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed</title>
+<style>
+  :root {
+    --bg:#0b0d12; --bg2:#10131a; --card:#151922; --card2:#1a1f2a; --line:#252b38; --line2:#323a4b;
+    --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --focus:#7aa7ff;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font); }
+  a { color:inherit; }
+  .wrap { max-width:800px; margin:0 auto; padding:0 22px; }
+  .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(900px 380px at 12% -10%, rgba(250,204,21,.2), transparent 60%),
+      radial-gradient(700px 360px at 92% 0%, rgba(99,102,241,.22), transparent 60%),
+      var(--bg2); }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:36px 36px; mask-image:linear-gradient(to bottom, #000 30%, transparent);
+    -webkit-mask-image:linear-gradient(to bottom, #000 30%, transparent); }
+  .hero .wrap { position:relative; z-index:1; padding-top:28px; padding-bottom:26px; }
+  .back { display:inline-flex; align-items:center; gap:6px; font:600 13px var(--font); color:var(--soft); text-decoration:none;
+    padding:5px 11px; border-radius:999px; border:1px solid var(--line2); background:rgba(15,18,25,.6); }
+  .back:hover { color:#fff; border-color:#4b5670; }
+  h1 { margin:18px 0 6px; font-size:clamp(28px, 5vw, 42px); line-height:1.08; font-weight:800; letter-spacing:-.02em; }
+  .tagline { margin:0; color:var(--soft); max-width:640px; }
+  .toolbar { position:sticky; top:0; z-index:5; background:rgba(11,13,18,.88); backdrop-filter:blur(10px);
+             -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .toolbar .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:14px; padding-bottom:14px; }
+  .search { position:relative; flex:1 1 220px; }
+  .search svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--muted); pointer-events:none; }
+  .search input { width:100%; height:40px; padding:0 14px 0 36px; border-radius:10px; border:1px solid var(--line2);
+                  background:#0f1219; color:var(--text); font:14px var(--font); outline:none; }
+  .search input::placeholder { color:#6b7385; }
+  .search input:focus { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { height:32px; padding:0 13px; border-radius:999px; border:1px solid var(--line2); background:#121620; color:var(--soft);
+          font:500 13px var(--font); cursor:pointer; }
+  .chip:hover { border-color:#4b5670; color:var(--text); }
+  .chip[aria-pressed="true"] { background:linear-gradient(135deg, #6366f1, #a855f7); border-color:transparent; color:#fff; }
+  .chip:focus-visible, .search input:focus-visible, .back:focus-visible, .entry a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .count { margin-left:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
+  main.wrap { padding-top:22px; padding-bottom:56px; }
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .entry { background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .entry[hidden] { display:none; }
+  .meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .kind { font:700 11px var(--font); letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; border:1px solid transparent; }
+  .kind.new { color:#86efac; background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.35); }
+  .kind.fix { color:#fde68a; background:rgba(250,204,21,.12); border-color:rgba(250,204,21,.35); }
+  .kind.hub { color:#c7d2fe; background:rgba(129,140,248,.14); border-color:rgba(129,140,248,.4); }
+  .game { font:700 15px var(--font); text-decoration:none; }
+  a.game:hover { color:#fff; text-decoration:underline; }
+  .when { margin-left:auto; color:var(--muted); font:500 12.5px var(--font); white-space:nowrap; }
+  .entry p { margin:0; color:var(--soft); }
+  .empty { display:none; margin:8px 0 0; padding:28px 18px; text-align:center; color:var(--muted);
+           border:1px dashed var(--line2); border-radius:16px; }
+  .empty.show { display:block; }
+  @media (max-width:640px) {
+    .wrap { padding:0 14px; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+    .chips::-webkit-scrollbar { display:none; }
+    .chip { flex:0 0 auto; }
+    .count { margin-left:0; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" id="hub-back" href="../">← All games</a>
+    <h1>What changed</h1>
+    <p class="tagline">Newest updates on the hub. Each one shows the date and time it went live, in Pacific time. Search a game, or filter by what kind of change it was.</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search updates" autocomplete="off" aria-label="Search updates">
+    </label>
+    <div class="chips" role="group" aria-label="Kinds of change">
+      <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-kind="new" aria-pressed="false">New</button>
+      <button class="chip" type="button" data-kind="fix" aria-pressed="false">Fixes</button>
+      <button class="chip" type="button" data-kind="hub" aria-pressed="false">Hub</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+<main class="wrap">
+  <div class="list" id="list"></div>
+  <p class="empty" id="empty">No updates match that.</p>
+</main>
+<script>
+(function () {
+  var UPDATES = [
+    { at: "2026-10-21T20:03:00.000Z", kind: "hub", game: "Saves", text: "Saves can download on their own. Choose when this page opens, once a day, or every 5 minutes. Off still asks once a day." },
+    { at: "2026-10-21T17:33:00.000Z", kind: "new", game: "Baseball Bros", href: "../baseball-bros/", text: "Baseball Bros is on the hub, the current build. Swing, pitch, and steal, with the latest roster." },
+    { at: "2026-10-21T17:33:00.000Z", kind: "new", game: "Run 3", href: "../run-3/", text: "Run 3 is on the hub. Run the space tunnel, jump the gaps, and switch tunnels." },
+    { at: "2026-10-16T19:47:00.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "Aiming locks the mouse when a gun is out, so turning does not stop at the edge of the screen. The lobby and menus still use a normal cursor, and Escape frees it until you click." },
+    { at: "2026-10-15T15:07:00.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "Space respawn uses the same resume path as 2v2.io, so the pause screen closes and you get back in the round." },
+    { at: "2026-10-15T06:39:00.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "The mouse stays free in the lobby and in menus. It locks during a round, while a gun is out. Escape frees it until you click back in." },
+    { at: "2026-10-15T06:10:03.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "Guest progress stays on this browser. Reloading the page keeps it, and a blank save does not wipe a guest value you already had." },
+    { at: "2026-10-15T06:10:03.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "Space respawn presses the respawn control again, including before the wait is over, and still closes the pause menu." },
+    { at: "2026-10-15T05:28:43.000Z", kind: "fix", game: "Veck.io", href: "../veck/", text: "Instant respawn stays out of the pause menu. The death screen asks to spawn, then you are back in the match." },
+    { at: "2026-10-15T05:16:01.000Z", kind: "hub", game: "Veck.io", href: "../veck/", text: "Respawn can skip the 5 second wait when that option is on. Space does it too, so you can press it again right away. Clicking the respawn button does the same thing. It starts off, the choice is saved, and a small mark shows only while it is on." },
+    { at: "2026-10-15T04:17:11.917Z", kind: "hub", game: "Hub", text: "Each update on this page shows the date and time it went live." },
+    { at: "2026-10-15T03:39:31.255Z", kind: "hub", game: "Hub", text: "This page lists what changed, newest first. Search a game, or filter by new games, fixes, and hub changes." },
+    { at: "2026-10-15T03:32:03.085Z", kind: "fix", game: "Cookie Clicker", href: "../cookie-clicker/", text: "A right-click on the big cookie counts as a click, and the browser menu stays closed while you play." },
+    { at: "2026-10-14T22:05:14.566Z", kind: "fix", game: "Hub", text: "Category buttons hide the games outside that category. Sort still changes the order." },
+    { at: "2026-10-14T21:58:16.600Z", kind: "new", game: "Veck.io", href: "../veck/", text: "Veck.io is on the hub, the current build. Fast matches, stored here. About 40 MB the first time, then maps and skins load as you play. Play as guest if login does not finish. It does not pause when you leave the tab." },
+    { at: "2026-10-14T20:49:57.673Z", kind: "hub", game: "Lavarun.io", href: "../lavarun/", text: "VIP can be unlocked without the 20 minute wait. Guest cash, gems, and coins can be set, and they go back when the page closes. A logged-in account keeps the balance from the server. Rainbow Bisonte Giuppitere can be placed on a guest base. Speed and jump can be set above normal, and the guest save is written while you play." },
+    { at: "2026-10-14T17:46:28.993Z", kind: "new", game: "Netquel", href: "../netquel/", text: "Netquel is hosted on the hub, the current build. Use the mouse to steer, and hover the ship to stop." },
+    { at: "2026-10-14T15:18:20.481Z", kind: "hub", game: "Saves", text: "Saving your progress keeps more of each game, including maps and patterns. Loading a file no longer wipes a database while another tab still has it open. Very large saves and the browser's game cache are left out, and the note says which." },
+    { at: "2026-10-14T14:47:53.887Z", kind: "hub", game: "Password", text: "Letters turn into dots the moment you type them. The page comes back 3 days after you unlock it. Under the title it says hint: 3 unique letters." },
+    { at: "2026-10-14T04:58:31.577Z", kind: "fix", game: "Gladihoppers", href: "../gladihoppers/", text: "Gladihoppers starts. The build was looking for a page address this copy never set, so it stopped on the error and left a grey screen." },
+    { at: "2026-10-14T04:17:52.647Z", kind: "new", game: "PaintSeek.io", href: "../paintseek/", text: "PaintSeek is on the hub. Hide and seek loads, and pressing play stays here instead of sending you to paintseek.io. Play as guest if the spinner does not finish. It does not pause when you leave the tab." },
+    { at: "2026-10-10T02:57:30.740Z", kind: "hub", game: "Monkey Mart", href: "../monkey-mart/", text: "Cash and gems can be set. Cash goes in your pocket, not the register. Stations and hats can be unlocked, boosts can run for 6 hours, and the register can be emptied. Rewarded ads still count as watched. The game no longer sends you to poki.com after the loading screen." },
+    { at: "2026-10-10T02:52:24.828Z", kind: "new", game: "Ragdoll Archers", href: "../ragdoll-archers/", text: "Season 5 is on the hub, with the shotgun and the newer weapons. About 27 MB the first time. Ads are skipped. It pauses when you switch tabs." },
+    { at: "2026-10-10T02:43:55.769Z", kind: "hub", game: "Rocket Soccer Derby", href: "../rocket-soccer-derby/", text: "Infinite nitro can be turned on. The game reloads so the change sticks." },
+    { at: "2026-10-08T04:12:27.620Z", kind: "new", game: "Drive Mad", href: "../drive-mad/", text: "The June 2026 build is on the hub. It pauses when you switch tabs. Gems can be set, and reward buttons stay off until you turn them on." },
+    { at: "2026-10-07T23:35:44.795Z", kind: "hub", game: "Hub", text: "Whip.run, Police vs Thief, and Get on Top are off the hub. Those pages would not start, so the cards are gone." },
+    { at: "2026-10-07T22:55:34.367Z", kind: "new", game: "Sky Riders", href: "../sky-riders/", text: "Sky Riders is on the hub. Ads are skipped and still count, and it pauses when you leave the tab. It leaves the loading screen after the game starts, including on Chromebooks." },
+    { at: "2026-10-07T22:49:52.567Z", kind: "new", game: "Friendly Neighborhood Spider-Man", href: "../spider-man/", text: "Spider-Man is on the hub, with the car and pedestrian files it needs. It pauses when you leave the tab." },
+    { at: "2026-10-02T06:10:29.673Z", kind: "new", game: "BitLife", href: "../bitlife/", text: "BitLife sits in a phone window so New Life stays on screen. Back and Age are large buttons beside the game. Back restores the life from before the last age or choice." },
+    { at: "2026-10-02T04:32:50.132Z", kind: "new", game: "2v2.io", href: "../2v2/", text: "2v2.io is on the hub, using the live matches. Ads are skipped and still count. The mouse locks when you click. It does not pause when you leave the tab. Play as guest if sign-in does not stick. Space can respawn when that option is on. It starts off, the choice is saved, and a small mark shows only while it is on." },
+    { at: "2026-10-01T03:47:15.028Z", kind: "new", game: "EvoWars", href: "../evowars/", text: "EvoWars 1.10 is on the hub. WASD or the arrow keys move, Shift sprints, and Space attacks. Free sprint stays off until you turn it on, and that choice is remembered. The ad warning is gone, and the size bonus still applies." },
+    { at: "2026-10-01T03:47:15.028Z", kind: "new", game: "Deltarune", href: "../deltarune/", text: "Deltarune chapters 1 to 4 are on the hub." },
+    { at: "2026-10-01T03:47:15.028Z", kind: "new", game: "OvO", href: "../ovo/", text: "OvO, OvO 2, Dimensions, and Reverse are on the hub. The menus show. Dimensions is 1.0.2, the newest copy that starts." }
+  ];
+  var LABELS = { new: "New", fix: "Fix", hub: "Hub" };
+  var list = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  var count = document.getElementById("count");
+  var q = document.getElementById("q");
+  var kind = "all";
+  document.getElementById("hub-back").href = new URL("../", location.href).href;
+
+  UPDATES.forEach(function (u) {
+    var art = document.createElement("article");
+    art.className = "entry";
+    art.setAttribute("data-kind", u.kind);
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var badge = document.createElement("span");
+    badge.className = "kind " + u.kind;
+    badge.textContent = LABELS[u.kind] || u.kind;
+    meta.appendChild(badge);
+    var name;
+    if (u.href) {
+      name = document.createElement("a");
+      name.className = "game";
+      name.href = new URL(u.href, location.href).href;
+      name.textContent = u.game;
+    } else {
+      name = document.createElement("span");
+      name.className = "game";
+      name.textContent = u.game;
+    }
+    meta.appendChild(name);
+    var when = document.createElement("time");
+    when.className = "when";
+    when.dateTime = u.at;
+    when.textContent = new Date(u.at).toLocaleString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+      hour: "numeric", minute: "2-digit",
+      timeZone: "America/Los_Angeles",
+      timeZoneName: "short"
+    });
+    meta.appendChild(when);
+    var p = document.createElement("p");
+    p.textContent = u.text;
+    art.appendChild(meta);
+    art.appendChild(p);
+    list.appendChild(art);
+  });
+
+  function apply() {
+    var needle = q.value.trim().toLowerCase();
+    var shown = 0;
+    Array.prototype.forEach.call(list.children, function (art) {
+      var text = art.textContent.toLowerCase();
+      var okKind = kind === "all" || art.getAttribute("data-kind") === kind;
+      var okText = !needle || text.indexOf(needle) !== -1;
+      var show = okKind && okText;
+      art.hidden = !show;
+      if (show) shown++;
+    });
+    var total = UPDATES.length;
+    count.textContent = shown === total ? (total + " updates") : (shown + " of " + total);
+    empty.classList.toggle("show", shown === 0);
+  }
+
+  q.addEventListener("input", apply);
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (btn) {
+    btn.addEventListener("click", function () {
+      kind = btn.getAttribute("data-kind");
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

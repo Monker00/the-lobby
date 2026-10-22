@@ -1,0 +1,177 @@
+saves can download on their own. choose when this page opens, once a day, or every 5 minutes. off still asks once a day.
+
+baseball bros is on the hub, the current build. swing, pitch, and steal, with the latest roster.
+
+run 3 is on the hub. run the space tunnel, jump the gaps, and switch tunnels.
+
+veck aim lock stays on while a gun is out, so turning does not stop at the edge of the screen. the lobby and menus keep a normal cursor. escape frees it until you click.
+
+veck space respawn uses the same resume path as 2v2.io, so the pause screen closes and you get back in the round.
+
+veck mouse lock waits for a round with a gun out. the lobby and menus keep a normal cursor. escape frees it until you click back in.
+
+veck guest progress is saved in this browser. reloading keeps it, and a blank save does not wipe a guest value that is already there.
+
+veck space respawn presses the respawn control, including before the wait is over, and still closes the pause menu.
+
+veck instant respawn only presses the respawn button, closes the pause panel, and locks the mouse again. unlocking the mouse during that moment no longer opens pause.
+
+veck respawn can skip the 5 second wait. space does it too, and so does the respawn button. it starts off, the choice stays saved, and a small mark shows only while it is on.
+
+changelog times are shown in pacific time.
+
+changelog entries show the date and time they went live.
+
+the hub has a changelog page. it lists what changed, newest first, and you can search it.
+
+cookie clicker counts a right-click on the big cookie as a click, and the browser menu stays closed while you play.
+
+category buttons hide the games outside that category. sort still changes the order.
+
+veck.io is on the hub, the current build. fast fps matches, hosted here. about 40 MB on first load, then maps and skins load as you play.
+
+lavarun vip toggle skips the 20 minute wait. it calls the game's own vip unlock.
+
+lavarun give places rainbow bisonte giuppitere on the guest base. set also writes guest cash, and cash goes back when the page closes.
+
+netquel is hosted on the hub, the current build. mouse to steer, hover the ship to stop.
+
+saving your progress keeps more of each game's data, including maps, sets, and patterns. loading a file no longer erases a database when another tab still has it open. oversized saves and the browser's game cache are still left out, and the note says which.
+
+password letters turn into dots the moment you type them.
+
+the password page comes back 3 days after you unlock it.
+
+the password page is on the hub now. same password as before. under the title it says hint: 3 unique letters. the here.now lock is off.
+
+gladihoppers starts now. the unity build was looking for a page address this copy never set, so it stopped on the error and left a grey screen. that address is filled in.
+
+paintseek hide and seek loads now. the map was missing its quest file, so the scene aborted and started over forever. that file is stored on the hub.
+
+paintseek stays on the hub when you press play. the game thought this copy was the wrong site and kept sending the page to paintseek.io. login can still fail, so play as guest if the spinner does not finish.
+
+monkey mart cheats open with shift+c. you type the cash and gem amounts. cash goes in your pocket only, not the register. also unlock stations, unlock hats, 6 hours of boosts, and empty the register. rewarded ads still count as watched.
+
+ragdoll archers is now the season 5 build, with the shotgun and the newer weapons. about 27 MB the first time. ads are skipped. it pauses when you switch tabs.
+monkey mart 6.9 no longer redirects to poki.com after the loading screen.
+rocket soccer derby: the hidden menu toggles infinite nitro. it reloads the game and changes the nitro code, it does not write into memory.
+
+police vs thief is the august 2026 1 and 2 player chase, stored on the site so it does not call crazygames. get on top is the current touch build. both pause when you leave the tab.
+get on top now starts the real game instead of a black page. police vs thief no longer waits on crazygames after the download bar, and reward buttons still skip the ad.
+get on top pictures load from fastly instead of cdn.jsdelivr. police vs thief answers the ad check a moment later so the tab does not freeze.
+get on top uses the real game files and skips the ad box that was covering the screen. police vs thief now includes the car files it was missing, which is why the loading bar never finished.
+removed police vs thief and get on top. neither one would start, so they are off the hub. 34 games.
+added evowars 1.10, deltarune chapters 1 to 4, ovo 1.4.5 plus ovo 2, dimensions, and reverse, and the newest bitlife that runs in a browser. 38 games.
+fixed ovo dimensions by switching to 1.0.2. the 1.0.1 copy never drew a menu. 38 games.
+bitlife now sits in a phone window so the new life button is on screen. evowars draws its menu again. packs like ovo, kirby, granny, and escape road say how many games are inside. 38 games.
+evowars no longer shows the adblock warning. the size bonus still applies. 38 games.
+ovo 1, ovo 2, and reverse now show the menu. dimensions is 1.0.2, the newest one that actually starts. 38 games.
+
+added 2v2.io on the hub so the live legion servers can be checked without opening 2v2.io and without dev tools. the game files are stored here. lava run's server is checked on the same page. ads are skipped and still count. it does not pause. 39 games.
+
+2v2 google sign-in opens again. the server check no longer prints the not-the-website warning. 39 games.
+
+2v2 server box hides with the ` key, left of 1. press it again to show the box. 39 games.
+
+2v2 server check stays hidden. press ` to show it. there is no button. added lavarun.io on the hub with no server check. 40 games.
+
+lavarun login buttons no longer stay on the spinner. the legion sign-in script is on the page. bloxity still only sends the finished login back to lavarun.io, so the account may not stick on this copy. play as guest if it does not. 40 games.
+
+lavarun's server no longer accepts the email and password login that 2v2 still uses. only a legion token works, and bloxity sends that token to lavarun.io only. guest play still works. 40 games.
+
+lavarun menu buttons load again. two shared game files were missing, so every button said failed to load. 40 games.
+
+2v2 mouse lock works again. the page was missing the lock function the game calls when you click. 40 games.
+
+2v2 runs a bit lighter. it draws the same game at a slightly smaller size, skips the extra frame loop, and does not check servers until you press `. 40 games.
+
+2v2 server check is gone. press space to respawn while the mouse is unlocked. space still jumps during a life. 40 games.
+
+2v2 draws again after the loading bar. the smaller picture and the extra webgl settings are gone. the hub label says live, not server test. space still respawns. 40 games.
+
+lavarun mouse lock works on click. the page was missing the lock function the game calls. 40 games.
+
+2v2 has a local score counter on the ` key. it adds 10 points, five times a second, on this page only. the match score does not change. 40 games.
+
+2v2 space tries to respawn immediately instead of waiting out the button timer. if the server keeps the wait, the spawn still happens when the server allows it. 40 games.
+
+2v2 space closes the click-to-play screen and locks the mouse in the same press, then respawns. hold space if it is still up. 40 games.
+
+2v2 space respawn can be turned off and on with the ` key, left of 1. it starts on. 40 games.
+
+2v2 space respawn starts off. turn it on with ctrl+alt+shift+r. that choice is saved if you leave and come back. 40 games.
+
+2v2 space respawn toggles with the hidden menu. it starts off. a small mark shows on the bottom right only while it is on. the choice is still saved. 40 games.
+
+2v2 the hidden menu is caught before the browser menu. space respawn still starts off unless you turned it on, and that choice stays saved. the dot shows only while it is on. 40 games.
+
+bitlife has back, age, and wide buttons. backspace also goes back. wide is saved. 40 games.
+
+bitlife back undoes the last age or choice by restoring the save from before that click. if nothing changed, back leaves the menu. 40 games.
+
+bitlife wide removed. back and age are large bottom buttons. back restores the previous life and reloads. 40 games.
+
+bitlife back and age sit beside the game and do not shrink it. back writes the previous life back with a newer timestamp so the reload keeps it. 40 games.
+
+added paintseek.io. the game is stored on the hub. maps and matches still use paintseek servers. it does not pause when you leave the tab. 41 games.
+
+paintseek login no longer stays on the spinner if bloxity does not answer. the account may still not stick on this copy. 41 games.
+
+paintseek room join uses the shared files stored on the hub, same as lavarun. the adventure bundle is no longer loaded from paintseek.io. 41 games.
+
+paintseek room scenes and api calls now go to paintseek's file server instead of this page. 41 games.
+
+evowars: space attacks, shift sprints, and wasd or arrow keys move. mouse still works. 41 games.
+
+evowars sprint no longer spends xp. space still attacks and shift still sprints. 41 games.
+
+evowars free sprint is off until the hidden menu. the choice is remembered. a short mark shows only while it is on. 41 games.
+
+evowars y8 account button loads the real y8 login script. 41 games.
+
+lavarun player and hub run about twice as fast. other players are unchanged. 41 games.
+
+lavarun stats menu sets extra speed and jump. 0 is normal. the old double speed is removed. 41 games.
+
+lavarun speed and jump menu opens with the hidden menu. nothing shows until it is on. 41 games.
+
+lavarun guest save can be forced to a high gem count from the hidden menu. logged in accounts skip it. 41 games.
+
+lavarun now saves the guest on leave and every 10 seconds. set also sends that save. 41 games.
+
+lavarun guest coins use the same set as gems. 41 games.
+
+lavarun cheats stay off until set, and currency goes back when the page closes. 41 games.
+
+lavarun login test button reports if the guest save was skipped. 41 games.
+
+2v2 currency test is alt c. it does not apply until test is pressed. 41 games.
+
+2v2 currency test now calls UserDataManager instead of the missing listener. 41 games.
+
+added whip.run as a feed page. the games stay on whip.run. it does not pause when you leave the tab. 43 games.
+
+added friendly neighborhood spider-man from the whip feed. the files are stored on the hub, so whip.run is not needed. it pauses when you leave the tab. 44 games.
+
+added sky riders from crazygames. the build is stored on the hub. ads are skipped and still count. it pauses when you leave the tab. 45 games.
+
+removed whip. game cards no longer say where the files came from. 44 games.
+
+sky riders leaves the loading screen after the game starts. spider-man includes the missing car and pedestrian files. 44 games.
+
+sky riders no longer asks the browser for a graphics mode chromebooks reject, and the loading scene is told to continue. 44 games.
+
+lavarun no longer writes an empty save over guest progress when the page loads or the tab closes. 44 games.
+
+added drive mad, the june 2026 build. it pauses when you switch tabs. 45 games.
+drive mad reward buttons stay normal until the hidden menu. that choice is saved. a short mark shows only while it is on.
+drive mad the hidden menu opens a menu. gems stay off until set. rewards is in that menu and stays off until checked.
+reward buttons stay off until they are turned on in the hidden menu. 2v2 is tagged popular. drive mad and ragdoll archers are tagged new. public notes no longer name that menu.
+drive mad gems are written into the live counters after each frame, instead of a call that ran before the game was ready.
+drive mad menu keeps typing, including backspace, and Set says when the number is in the game.
+drive mad redraws the gem and coin counters after Set, and the menu closes again.
+drive mad currency set writes the saved gem balance the game spends. the extra corner counter is gone.
+lavarun rainbow to to to sahurs are placed on the guest base. they are not renamed bats.
+
+
+

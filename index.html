@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimate Game Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310131a'/%3E%3Crect x='0.75' y='0.75' width='30.5' height='30.5' rx='7.25' fill='none' stroke='%23323a4b'/%3E%3Cpath d='M12.5 10.2l10.2 5.8-10.2 5.8z' fill='%23c7d2fe'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="dark">
+  <style>
+:root {
+      --bg:#0b0d12; --bg2:#10131a; --card:#151922; --card2:#1a1f2a; --line:#252b38; --line2:#323a4b;
+      --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --focus:#7aa7ff;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing:border-box; }
+    html { -webkit-text-size-adjust:100%; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font);
+           -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    .wrap { max-width:1240px; margin:0 auto; padding:0 22px; }
+
+    /* ---------- hero ---------- */
+    .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+            background:
+              radial-gradient(900px 380px at 12% -10%, rgba(99,102,241,.28), transparent 60%),
+              radial-gradient(700px 360px at 92% 0%, rgba(236,72,153,.18), transparent 60%),
+              radial-gradient(600px 300px at 55% 120%, rgba(34,211,238,.12), transparent 60%),
+              var(--bg2); }
+    .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+                   background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                                    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+                   background-size:36px 36px; mask-image:linear-gradient(to bottom, #000 30%, transparent); 
+                   -webkit-mask-image:linear-gradient(to bottom, #000 30%, transparent); }
+    .hero .wrap { position:relative; z-index:1; padding-top:46px; padding-bottom:30px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.12em;
+               text-transform:uppercase; color:#b9c3ff; background:rgba(99,102,241,.14); border:1px solid rgba(129,140,248,.35);
+               padding:4px 10px; border-radius:999px; }
+    .eyebrow .dot { width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399; }
+    h1 { margin:14px 0 8px; font-size:clamp(30px, 5vw, 48px); line-height:1.08; font-weight:800; letter-spacing:-.02em;
+         background:linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #f9a8d4 100%); -webkit-background-clip:text; background-clip:text;
+         color:transparent; }
+    .tagline { margin:0; max-width:640px; color:var(--soft); font-size:clamp(15px, 1.8vw, 17px); }
+    .hero-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .req-btn { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px; border-radius:10px; text-decoration:none; white-space:nowrap;
+               font:700 13.5px var(--font); color:#fff; background:rgba(99,102,241,.18); border:1px solid rgba(129,140,248,.45);
+               box-shadow:0 4px 16px -6px rgba(129,90,246,.5); transition:background .15s, border-color .15s, transform .15s; }
+    .req-btn:hover { background:linear-gradient(135deg, #6366f1, #a855f7); border-color:transparent; transform:translateY(-1px); }
+    .req-btn svg { width:14px; height:14px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+    .req-btn.bug { background:rgba(248,113,113,.12); border-color:rgba(248,113,113,.45); box-shadow:none; }
+    .req-btn.bug:hover { background:linear-gradient(135deg, #ef4444, #f97316); border-color:transparent; }
+    .req-btn.idea { background:rgba(56,189,248,.1); border-color:rgba(56,189,248,.45); box-shadow:none; }
+    .req-btn.idea:hover { background:linear-gradient(135deg, #6366f1, #38bdf8); border-color:transparent; }
+    .req-btn.log { background:rgba(250,204,21,.12); border-color:rgba(250,204,21,.5); box-shadow:none; color:#fde68a; }
+    .req-btn.log:hover { background:linear-gradient(135deg, #f59e0b, #eab308); border-color:transparent; color:#1c1404; }
+    .req-btn:focus-visible, .reqcard a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+    /* ---------- controls ---------- */
+    .controls { position:sticky; top:0; z-index:5; background:rgba(11,13,18,.82); backdrop-filter:blur(10px);
+                -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .controls .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding-top:14px; padding-bottom:14px; }
+    .search { position:relative; flex:1 1 260px; max-width:380px; }
+    .search svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--muted); pointer-events:none; }
+    .search input { width:100%; height:40px; padding:0 40px 0 36px; border-radius:10px; border:1px solid var(--line2);
+                    background:#0f1219; color:var(--text); font:14px var(--font); outline:none; transition:border-color .15s, box-shadow .15s; }
+    .search input::placeholder { color:#6b7385; }
+    .search input:focus { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); }
+    .search kbd { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .sortbox { position:relative; }
+    .sortbtn { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px 0 14px; border-radius:10px;
+               border:1px solid var(--line2); background:#0f1219; color:var(--text); font:600 14px var(--font); cursor:pointer; }
+    .sortbtn .k { color:var(--muted); font:700 11px var(--font); letter-spacing:.08em; text-transform:uppercase; }
+    .sortbtn svg { width:12px; height:12px; color:var(--soft); }
+    .sortbtn:hover { border-color:#4b5670; }
+    .sortbox.open .sortbtn, .sortbtn:focus-visible { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); outline:none; }
+    .sortmenu { position:absolute; z-index:30; top:calc(100% + 6px); left:0; min-width:190px; padding:6px;
+                border-radius:12px; border:1px solid var(--line2); background:#151922; box-shadow:0 18px 40px -16px rgba(0,0,0,.75); }
+    .sortmenu[hidden] { display:none; }
+    .sortmenu button { display:block; width:100%; height:36px; padding:0 12px; border:0; border-radius:8px; text-align:left;
+                       background:transparent; color:var(--soft); font:600 13.5px var(--font); cursor:pointer; }
+    .sortmenu button:hover { background:#1c2230; color:#fff; }
+    .sortmenu button[aria-selected="true"] { background:linear-gradient(135deg, #6366f1, #a855f7); color:#fff; }
+    .chip { height:32px; padding:0 13px; border-radius:999px; border:1px solid var(--line2); background:#121620; color:var(--soft);
+            font:500 13px var(--font); cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .15s; }
+    .chip:hover { border-color:#4b5670; color:var(--text); }
+    .chip[aria-pressed="true"] { background:linear-gradient(135deg, #6366f1, #a855f7); border-color:transparent; color:#fff;
+                                 box-shadow:0 4px 16px rgba(129,90,246,.35); }
+    .chip:focus-visible, .search input:focus-visible, .play:focus-visible, .alt:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+    .count { margin-left:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
+
+    /* ---------- grid + cards ---------- */
+    main.wrap { padding-top:24px; padding-bottom:36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
+    .card { --g1:#6366f1; --g2:#a855f7; position:relative; display:flex; flex-direction:column; min-height:100%;
+            background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:16px;
+            overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .card:hover, .card:focus-within { transform:translateY(-4px); border-color:color-mix(in srgb, var(--g1) 55%, var(--line));
+            box-shadow:0 14px 34px -12px color-mix(in srgb, var(--g1) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--g2) 25%, transparent); }
+    .card.pack { margin-bottom:10px;
+      box-shadow: 0 7px 0 0 #0e1118, 0 8px 0 0 #3a4254, 0 14px 0 0 #0b0d12, 0 15px 0 0 #2c3344; }
+    .card.pack:hover, .card.pack:focus-within {
+      box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--g1) 55%, transparent),
+                  0 8px 0 0 #3a4254, 0 15px 0 0 #2c3344; }
+    .badge.multi { background:#fff; color:#111; border-color:#fff; letter-spacing:.04em; }
+    .pack-picks { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px; }
+    .pack-picks span { font:700 11px var(--font); padding:2px 7px; border-radius:999px;
+                       background:#121620; border:1px solid var(--line2); color:#e8edf7; }
+    .grip { position:relative; z-index:3; display:none; align-items:center; justify-content:center; gap:8px;
+            height:38px; margin:0 0 12px; border-radius:10px; border:1px dashed #3c465c; background:#121620;
+            color:var(--soft); font:600 13px var(--font); cursor:grab; touch-action:none; }
+    .grip svg { width:16px; height:16px; display:block; }
+    .grid.mine .grip { display:flex; }
+    .grip:hover { border-color:#7aa7ff; color:#fff; background:rgba(122,167,255,.12); }
+    .grid.mine .card:hover, .grid.mine .card:focus-within { transform:none; }
+    .card.dragging { z-index:6; pointer-events:none; border-color:#7aa7ff; box-shadow:0 18px 40px -14px rgba(0,0,0,.75); }
+    .grid.view-compact { grid-template-columns:repeat(auto-fill, minmax(164px, 1fr)); gap:10px; }
+    .grid.view-compact .banner { height:50px; }
+    .grid.view-compact .mono { font-size:22px; left:12px; bottom:6px; }
+    .grid.view-compact .desc, .grid.view-compact .notes { display:none; }
+    .grid.view-compact .body { padding:10px 12px 12px; }
+    .grid.view-compact h2 { font-size:14.5px; }
+    .grid.view-compact .grip { height:32px; margin-bottom:8px; }
+    .grid.view-compact .actions { margin-top:10px; }
+    .grid.view-list { grid-template-columns:1fr; gap:10px; }
+    .grid.view-list .card { flex-direction:row; min-height:0; align-items:stretch; }
+    .grid.view-list .banner { width:108px; height:auto; min-height:96px; flex:0 0 108px; }
+    .grid.view-list .mono { font-size:26px; }
+    .grid.view-list .desc, .grid.view-list .notes { display:none; }
+    .grid.view-list .body { padding:12px 14px; }
+    .grid.view-list .actions { margin-top:10px; }
+    .card[hidden] { display:none; }
+    .banner { position:relative; height:74px; background:linear-gradient(135deg, var(--g1), var(--g2)); overflow:hidden; }
+    .banner::before { content:""; position:absolute; inset:0;
+                      background:radial-gradient(160px 90px at 85% 20%, rgba(255,255,255,.35), transparent 70%),
+                                 repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 14px); }
+    .banner::after { content:""; position:absolute; left:0; right:0; bottom:0; height:40px; background:linear-gradient(to bottom, transparent, rgba(0,0,0,.25)); }
+    .mono { position:absolute; left:18px; bottom:10px; z-index:1; font-size:32px; font-weight:900; letter-spacing:-.04em; line-height:1;
+            color:rgba(255,255,255,.92); text-shadow:0 2px 12px rgba(0,0,0,.25); }
+    .badges { position:absolute; right:12px; top:12px; z-index:1; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .badge { font:700 10.5px var(--font); letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:6px;
+             background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.25); }
+    .plays { font:600 10.5px var(--font); padding:3px 8px; border-radius:6px; background:rgba(0,0,0,.45); color:#fff;
+             border:1px solid rgba(255,255,255,.22); }
+    .plays[hidden] { display:none; }
+    .sort-note { flex:1 0 100%; margin:0; color:var(--muted); font-size:12.5px; }
+    .body { display:flex; flex-direction:column; flex:1; padding:12px 14px 14px; }
+        .card h2 { margin:0 0 6px; font-size:16.5px; font-weight:700; letter-spacing:-.01em; }
+    .card h2 a { text-decoration:none; }
+    .card h2 a::after { content:""; position:absolute; inset:0; z-index:0; }  /* whole card clickable */
+    .desc { margin:0 0 10px; color:var(--soft); font-size:13px; }
+    .notes { margin:0 0 14px; padding:0; list-style:none; color:var(--muted); font-size:13px; }
+    .notes li { position:relative; padding-left:16px; margin:4px 0; }
+    .notes li::before { content:""; position:absolute; left:3px; top:.6em; width:6px; height:6px; border-radius:2px;
+                        background:linear-gradient(135deg, var(--g1), var(--g2)); }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+    .tag { font:600 11.5px var(--font); padding:3px 9px; border-radius:999px; background:#1f2532; color:#b8c0d0; border:1px solid var(--line2); }
+    .tag.online { background:rgba(52,211,153,.12); color:#6ee7b7; border-color:rgba(52,211,153,.35); }
+    .tag.local  { background:rgba(96,165,250,.12); color:#93c5fd; border-color:rgba(96,165,250,.35); }
+    .tag.big    { background:rgba(251,191,36,.12); color:#fcd34d; border-color:rgba(251,191,36,.35); }
+    .tag.ads    { background:rgba(248,113,113,.12); color:#fca5a5; border-color:rgba(248,113,113,.35); }
+    .tag.pop    { background:rgba(244,114,182,.14); color:#f9a8d4; border-color:rgba(244,114,182,.45); }
+    .tag.fresh  { background:rgba(167,139,250,.16); color:#ddd6fe; border-color:rgba(167,139,250,.45); }
+    .corner { position:absolute; top:0; right:0; z-index:2; width:108px; height:108px; overflow:hidden; pointer-events:none; }
+    .corner span {
+      position:absolute; top:20px; right:-26px; width:132px; padding:5px 0;
+      transform:rotate(45deg); text-align:center; color:#fff;
+      font:800 12px/1.35 var(--font); letter-spacing:.08em; text-transform:uppercase;
+      text-shadow:0 1px 0 rgba(0,0,0,.28);
+      box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -1px 0 rgba(0,0,0,.2) inset, 0 6px 10px rgba(0,0,0,.28);
+    }
+    .corner.fresh span { background:linear-gradient(180deg, #efeaff 0%, #a78bfa 38%, #6d28d9 100%); }
+    .corner.pop span { background:linear-gradient(180deg, #fff1f2 0%, #fb7185 38%, #e11d48 100%); }
+    .card:has(.corner) .badges { top:auto; bottom:8px; right:8px; }
+    .grid.view-compact .corner { width:92px; height:92px; }
+    .grid.view-compact .corner span { top:16px; right:-30px; width:118px; font-size:10px; letter-spacing:.06em; padding:3px 0; }
+    .grid.view-compact .card:has(.corner) .badges { bottom:4px; right:6px; }
+    .grid.view-list .corner { width:96px; height:96px; }
+    .grid.view-list .corner span { top:18px; right:-28px; font-size:10px; }
+    .actions { display:flex; align-items:center; gap:10px; margin-top:14px; position:relative; z-index:1; }
+    .play { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:9px; text-decoration:none;
+            font:700 13px var(--font); color:#fff; background:linear-gradient(135deg, var(--g1), var(--g2));
+            box-shadow:0 4px 14px -4px color-mix(in srgb, var(--g1) 70%, transparent); transition:filter .15s, transform .15s; }
+    .play:hover { filter:brightness(1.1); transform:translateY(-1px); }
+    .play svg { width:12px; height:12px; }
+    .alt { font:600 13px var(--font); color:var(--soft); text-decoration:none; border-bottom:1px dashed #4b5670; }
+    .alt:hover { color:#fff; border-bottom-color:#fff; }
+    kbd { font:11px var(--mono); background:#1d2230; border:1px solid #343c50; border-bottom-width:2px; border-radius:5px;
+          padding:1px 5px; color:#d8deea; }
+    /* "Request a game" tile at the end of the grid (not a .card, so search/count ignore it) */
+    .reqcard { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:8px; min-height:180px; padding:22px 20px;
+               border:1.5px dashed var(--line2); border-radius:16px; background:rgba(21,25,34,.5); transition:border-color .2s, background .2s; }
+    .reqcard:hover, .reqcard:focus-within { border-color:#6366f1; background:rgba(99,102,241,.07); }
+    .reqcard .plus { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font:800 24px/1 var(--font); color:#fff;
+                     background:linear-gradient(135deg, #6366f1, #a855f7); }
+    .reqcard h2 { margin:4px 0 0; font-size:17px; font-weight:700; }
+    .reqcard h2 a { text-decoration:none; }
+    .reqcard p { margin:0; color:var(--muted); font-size:13.5px; }
+    .empty a { color:#c7d2fe; }
+    .empty { display:none; text-align:center; padding:60px 20px; color:var(--muted); }
+    .empty strong { display:block; color:var(--text); font-size:17px; margin-bottom:4px; }
+    .empty button { margin-top:12px; }
+    footer { border-top:1px solid var(--line); color:#6c7488; font-size:12.5px; }
+    footer .wrap { padding-top:18px; padding-bottom:28px; }
+    .saves { display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; }
+    .saves strong { display:block; color:var(--text); font-size:14px; margin-bottom:2px; }
+    .saves p { margin:0; max-width:640px; }
+    .save-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .save-btn { display:inline-flex; align-items:center; height:36px; padding:0 14px; border-radius:10px; cursor:pointer;
+                font:700 13.5px var(--font); color:#fff; background:rgba(99,102,241,.18); border:1px solid rgba(129,140,248,.45); }
+    .save-btn:hover { background:linear-gradient(135deg, #6366f1, #a855f7); border-color:transparent; }
+    .save-btn.ghost { background:#121620; color:var(--soft); border-color:var(--line2); }
+    .save-btn.ghost:hover { color:#fff; border-color:#4b5670; background:#121620; }
+    .save-status { flex-basis:100%; min-height:1.2em; }
+    .save-auto { display:flex; align-items:center; gap:8px; font:600 13px var(--font); color:var(--soft); }
+    .save-auto select { height:36px; max-width:100%; padding:0 10px; border-radius:10px; border:1px solid var(--line2);
+                        background:#121620; color:var(--text); font:600 13px var(--font); }
+    .save-auto select:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+    .remind { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:40; width:min(520px, calc(100% - 24px));
+              display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 12px 12px 14px; border-radius:14px;
+              background:#151922; border:1px solid var(--line2); box-shadow:0 12px 32px rgba(0,0,0,.45); color:var(--soft); }
+    .remind[hidden] { display:none; }
+    .remind p { margin:0; flex:1; font-size:13.5px; }
+    .remind .save-btn { height:32px; flex:0 0 auto; }
+
+    @media (max-width:640px) {
+      .wrap { padding:0 14px; }
+      .hero .wrap { padding-top:32px; padding-bottom:22px; }
+      .hero-top { flex-direction:column; align-items:flex-start; }
+      .hero-actions { justify-content:flex-start; }
+      .search { max-width:none; flex-basis:100%; }
+      .count { margin-left:0; }
+      .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+      .chips::-webkit-scrollbar { display:none; }
+      .chip { flex:0 0 auto; }
+      .grid { grid-template-columns:1fr; gap:14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .card:hover, .card:focus-within { transform:none; } }
+
+  </style>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="eyebrow"><span class="dot"></span>48 games</span>
+        <div class="hero-actions">
+        <a class="req-btn" href="request/" id="req-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>Request a game</a>
+        <a class="req-btn bug" href="bug/" id="bug-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v3M5.5 4.5l-2-1.5M10.5 4.5l2-1.5M3.5 8H2M14 8h-1.5M5 13l-1.5 1.5M11 13l1.5 1.5"/><rect x="5" y="5" width="6" height="7" rx="3"/></svg>Report a bug</a>
+        <a class="req-btn idea" href="suggest/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.6a4.2 4.2 0 0 0-2 7.9c.3.2.5.6.5 1h3c0-.4.2-.8.5-1A4.2 4.2 0 0 0 8 1.6z"/><path d="M6.3 12.2h3.4M6.8 13.8h2.4"/></svg>Suggest an idea</a>
+        <a class="req-btn log" href="changelog/" id="log-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>Changelog</a>
+      </div>
+      </div>
+      <h1>Ultimate Game Hub</h1>
+      <p class="tagline">All the games in one place. Pick one and play right in the browser. Bigger games take a minute to download the first time.</p>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="Filter games">
+    <div class="wrap">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games by name">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="chips" role="group" aria-label="Categories">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="sports" aria-pressed="false">Sports</button>
+        <button class="chip" type="button" data-cat="action" aria-pressed="false">Action / Shooter</button>
+        <button class="chip" type="button" data-cat="adventure" aria-pressed="false">Platformer / Adventure</button>
+        <button class="chip" type="button" data-cat="party" aria-pressed="false">2+ players</button>
+        <button class="chip" type="button" data-cat="online" aria-pressed="false">Online multiplayer</button>
+        <button class="chip" type="button" data-cat="casual" aria-pressed="false">Casual / Idle</button>
+      </div>
+      <div class="sortbox" id="sortbox">
+        <button class="sortbtn" id="sortbtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="k">Sort</span>
+          <span class="v" id="sortval">Newest</span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="sortmenu" id="sortmenu" role="listbox" hidden>
+          <button type="button" role="option" data-sort="recent">Newest</button>
+          <button type="button" role="option" data-sort="popular">Popular</button>
+          <button type="button" role="option" data-sort="az">A–Z</button>
+          <button type="button" role="option" data-sort="mine">My order</button>
+        </div>
+      </div>
+      <div class="sortbox" id="viewbox">
+        <button class="sortbtn" id="viewbtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="k">View</span>
+          <span class="v" id="viewval">Cards</span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="sortmenu" id="viewmenu" role="listbox" hidden>
+          <button type="button" role="option" data-view="cards">Cards</button>
+          <button type="button" role="option" data-view="compact">Compact</button>
+          <button type="button" role="option" data-view="list">List</button>
+        </div>
+      </div>
+      <p class="sort-note" id="sort-note">Newest games added to the hub.</p>
+      <span class="count" id="count" aria-live="polite">48 games</span>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="grid" id="grid">
+      <!-- To add a game: copy one <article> block, change the link, name, text, data-cats and colors. -->
+
+      <article data-added="520" class="card" data-name="baseball bros baseballbros blue wizard" data-cats="sports party online" style="--g1:#1d4ed8;--g2:#b91c1c">
+        <div class="banner"><span class="mono">BA</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="baseball-bros/">Baseball Bros</a></h2>
+          <p class="desc">Fast arcade baseball from the Basket Bros team, with the current 2026 roster.</p>
+          <ul class="notes">
+            <li>Arrows or <kbd>WASD</kbd>. <kbd>Space</kbd> swings, pitches, or steals</li>
+            <li>Online and franchise use the Baseball Bros servers. About 11 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag online">Online multiplayer</span></div>
+          <div class="actions"><a class="play" href="baseball-bros/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="510" class="card" data-name="run 3 runner tunnel space cool math player03" data-cats="action adventure" style="--g1:#7c3aed;--g2:#0f172a">
+        <div class="banner"><span class="mono">R3</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Runner</span></div></div>
+        <div class="body">
+          <h2><a href="run-3/">Run 3</a></h2>
+          <p class="desc">Run along a tunnel in space, jump the gaps, and switch tunnels when the path runs out.</p>
+          <ul class="notes">
+            <li>Arrows or <kbd>A</kbd><kbd>D</kbd> to run. <kbd>Space</kbd> or up to jump</li>
+            <li>Mouse or touch to change tunnels</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span></div>
+          <div class="actions"><a class="play" href="run-3/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="500" class="card" data-name="veck io legion fps shooter crazygames" data-cats="action online" style="--g1:#e11d48;--g2:#1f2937">
+        <div class="banner"><span class="mono">VK</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="veck/">Veck.io</a></h2>
+          <p class="desc">Fast FPS matches with other players. This is the current build, hosted here.</p>
+          <ul class="notes">
+            <li>Click once so the mouse locks. Mouse looks. Click shoots. <kbd>WASD</kbd> moves</li>
+            <li>Other players are online, so it does not pause when you switch tabs. About 40 MB on first load. Maps and skins keep loading after that. If login does not stick, play as guest</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="veck/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="490" class="card" data-name="netquel softbear space io asteroids spacecraft crazygames fleet" data-cats="action online" style="--g1:#818cf8;--g2:#312e81">
+        <div class="banner"><span class="mono">NQ</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="netquel/">Netquel</a></h2>
+          <p class="desc">Mine asteroids and grow a fleet of ships in a live space match. This is the current build, hosted here.</p>
+          <ul class="notes">
+            <li>Mouse to steer. Hover your ship to stop. Hold <kbd>Shift</kbd> to boost, <kbd>X</kbd> to stop</li>
+            <li>Other players are real. The view pauses when you switch tabs, and the match keeps going</li>
+          </ul>
+          <div class="tags"><span class="tag">Online</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="netquel/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="480" class="card" data-name="drive mad fancade monster truck physics driving" data-cats="sports" style="--g1:#f59e0b;--g2:#ea580c">
+        <div class="banner"><span class="mono">DM</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Driving</span></div></div>
+        <div class="body">
+          <h2><a href="drive-mad/">Drive Mad</a></h2>
+          <p class="desc">Balance a truck through short obstacle levels. Speed is less important than staying upright.</p>
+          <ul class="notes">
+            <li>Right arrow, <kbd>D</kbd>, <kbd>W</kbd>, or click to go forward. Left arrow, <kbd>A</kbd>, or <kbd>S</kbd> goes back</li>
+            <li>Pauses when you switch tabs. Progress saves in this browser</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Racing</span></div>
+          <div class="actions"><a class="play" href="drive-mad/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="470" class="card" data-name="sky riders crazygames driving bike car stunt tracks" data-cats="sports" style="--g1:#38bdf8;--g2:#4f46e5">
+        <div class="banner"><span class="mono">SR</span><div class="badges"><span class="badge">Racing</span></div></div>
+        <div class="body">
+          <h2><a href="sky-riders/">Sky Riders</a></h2>
+          <p class="desc">Drive cars and bikes across sky tracks. Stay on the path and finish the courses.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> or the arrow keys drive. <kbd>Space</kbd> is the handbrake. <kbd>R</kbd> restarts the level</li>
+            <li>Pauses when you switch tabs. About 132 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span><span class="tag">Racing</span></div>
+          <div class="actions"><a class="play" href="sky-riders/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="460" class="card" data-name="friendly neighborhood spider-man spider man miles morales comic new york" data-cats="action adventure" style="--g1:#dc2626;--g2:#1e3a8a">
+        <div class="banner"><span class="mono">SM</span><div class="badges"><span class="badge">Action</span></div></div>
+        <div class="body">
+          <h2><a href="spider-man/">Friendly Neighborhood Spider-Man</a></h2>
+          <p class="desc">Swing through a comic-book New York. Stop crimes and fight the Scorpion.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> moves. Mouse looks. Left click punches. <kbd>Shift</kbd> swings. <kbd>X</kbd> shoots a web</li>
+            <li>Pauses when you switch tabs. About 56 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="spider-man/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="440" class="card" data-name="paintseek paint seek chameleon hide and seek legion" data-cats="action online" style="--g1:#16a34a;--g2:#14532d">
+        <div class="banner"><span class="mono">PS</span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="paintseek/">PaintSeek.io</a></h2>
+          <p class="desc">Hide and seek. Paint yourself to blend in, or hunt the hiders.</p>
+          <ul class="notes">
+            <li>Click once so the mouse locks. <kbd>WASD</kbd> moves. <kbd>Space</kbd> jumps. <kbd>E</kbd> paints. <kbd>C</kbd> crouches</li>
+            <li>Other players are online, so it does not pause when you switch tabs. About 59 MB on first load. If login keeps spinning, play as guest</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="paintseek/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="430" class="card" data-name="lavarun lava run io legion survive the lava" data-cats="action online" style="--g1:#ef4444;--g2:#f97316">
+        <div class="banner"><span class="mono">LR</span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="lavarun/">Lavarun.io</a></h2>
+          <p class="desc">Survive the lava with other players. Grab what you can and get back before the floor drops.</p>
+          <ul class="notes">
+            <li>Click the game once so the mouse locks. Mouse looks. Click shoots</li>
+            <li>Other players are online, so it does not pause when you switch tabs. About 42 MB on first load. If login does not stick, play as guest</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="lavarun/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="420" class="card" data-name="2v2 io legion fps building battle royale" data-cats="action online" style="--g1:#f97316;--g2:#111827">
+        <div class="banner"><span class="mono">2V</span><span class="corner pop"><span>Popular</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="2v2/">2v2.io</a></h2>
+          <p class="desc">Building shooter. Drop in, build cover, and fight other players.</p>
+          <ul class="notes">
+            <li>Mouse looks. Click shoots. Other players are online, so it does not pause when you switch tabs</li>
+            <li>Press ` for a local counter. It adds 10, five times a second. The match score on the board does not change. About 43 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="2v2/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="410" class="card" data-name="evowars evo wars io fighting evolution" data-cats="action online" style="--g1:#ef4444;--g2:#f59e0b">
+        <div class="banner"><span class="mono">EW</span><div class="badges"><span class="badge">1.10</span></div></div>
+        <div class="body">
+          <h2><a href="evowars/">EvoWars</a></h2>
+          <p class="desc">The browser version, 1.10. Grow by fighting. The phone game has a few more evolutions, but this is the newest one that runs here.</p>
+          <ul class="notes">
+            <li>Mouse aims. Left click or <kbd>Space</kbd> attacks. Right click or <kbd>Shift</kbd> spends XP to sprint. <kbd>WASD</kbd> or the arrow keys also move</li>
+            <li>The Y8 account button opens the Y8 login</li>
+            <li>Other players are online, so it does not pause when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag">Fighting</span></div>
+          <div class="actions"><a class="play" href="evowars/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="400" class="card" data-name="deltarune undertale kris susie ralsei chapters" data-cats="adventure" style="--g1:#111827;--g2:#facc15">
+        <div class="banner"><span class="mono">DR</span><div class="badges"><span class="badge">Ch 1–4</span></div></div>
+        <div class="body">
+          <h2><a href="deltarune/">Deltarune</a></h2>
+          <p class="desc">Chapters 1 through 4 in the browser. Chapter 5 is on the menu, but its files are not finished in this port yet.</p>
+          <ul class="notes">
+            <li>Arrows move. <kbd>Z</kbd> or Enter confirms. <kbd>X</kbd> cancels</li>
+            <li>Each chapter is a big download the first time</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="deltarune/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="390" class="card pack" data-name="ovo ovo 2 dimensions reverse stickman parkour dedra" data-cats="adventure" style="--g1:#eab308;--g2:#0ea5e9">
+        <div class="banner"><span class="mono">OV</span><div class="badges"><span class="badge multi">4 games</span></div></div>
+        <div class="body">
+          <h2><a href="ovo/">OvO</a></h2>
+          <div class="pack-picks"><span>OvO</span><span>OvO 2</span><span>Dimensions</span><span>Reverse</span></div>
+          <p class="desc">Four stickman parkour games. Pick one on the next page.</p>
+          <ul class="notes">
+            <li>Arrows or <kbd>WASD</kbd> move. <kbd>Space</kbd> jumps. <kbd>Down</kbd> slides. <kbd>R</kbd> restarts</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Parkour</span></div>
+          <div class="actions"><a class="play" href="ovo/">Pick a game</a></div>
+        </div>
+      </article>
+
+      <article data-added="380" class="card" data-name="bitlife bit life simulator career" data-cats="casual" style="--g1:#22c55e;--g2:#14532d">
+        <div class="banner"><span class="mono">BL</span><div class="badges"></div></div>
+        <div class="body">
+          <h2><a href="bitlife/">BitLife</a></h2>
+          <p class="desc">Live a whole life in the browser. This is the newest copy that runs on a Chromebook. The phone app's newer packs are not in it.</p>
+          <ul class="notes">
+            <li>Click the buttons to age, work, and make choices. <b>New Life</b> starts a run</li>
+            <li>Back and Age sit beside the game, not on top of it. Back puts the life back to before the last age or choice, then reloads. Backspace does it too</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Life sim</span></div>
+          <div class="actions"><a class="play" href="bitlife/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="300" class="card" data-name="super smash bros smash remix ssb newer" data-cats="action" style="--g1:#dc2626;--g2:#1d4ed8">
+        <div class="banner"><span class="mono">SB</span><div class="badges"><span class="badge">Newer</span></div></div>
+        <div class="body">
+          <h2><a href="smash-remix/">Smash Remix</a></h2>
+          <p class="desc">The newer Super Smash Bros. A much bigger fighter list than the original.</p>
+          <ul class="notes">
+            <li>Arrow keys move. <kbd>X</kbd> attacks, <kbd>Z</kbd> special, <kbd>A</kbd> shield</li>
+            <li>Pauses when you switch tabs. First load is about 40 MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="smash-remix/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="310" class="card pack" data-name="kirby super star ultra adventure amazing mirror dream land" data-cats="adventure" style="--g1:#ec4899;--g2:#fb7185">
+        <div class="banner"><span class="mono">KB</span><div class="badges"><span class="badge multi">5 games</span></div></div>
+        <div class="body">
+          <h2><a href="kirby/">Kirby</a></h2>
+          <div class="pack-picks"><span>Ultra</span><span>Super Star</span><span>Adventure</span><span>Mirror</span><span>Dream Land 3</span></div>
+          <p class="desc">Five Kirby games. Pick one on the next page. Ultra is the big download.</p>
+          <ul class="notes">
+            <li>Arrow keys move. <kbd>X</kbd> is A, <kbd>Z</kbd> is B, <kbd>Enter</kbd> is Start</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span></div>
+          <div class="actions"><a class="play" href="kirby/">Pick a game</a></div>
+        </div>
+      </article>
+
+      <article data-added="290" class="card pack" data-name="escape road 2 3 police chase driving" data-cats="action" style="--g1:#eab308;--g2:#1f2937">
+        <div class="banner"><span class="mono">ER</span><div class="badges"><span class="badge multi">3 games</span></div></div>
+        <div class="body">
+          <h2><a href="escape-road/">Escape Road</a></h2>
+          <div class="pack-picks"><span>Escape Road</span><span>2</span><span>3</span></div>
+          <p class="desc">Three police chases. Pick one on the next page. Part 3 is the big download.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> or arrows. <kbd>Space</kbd> gets out of the car in the later ones</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="escape-road/">Pick a game</a></div>
+        </div>
+      </article>
+
+      <article data-added="280" class="card pack" data-name="granny horror grandpa slendrina chapter two 2 3" data-cats="adventure" style="--g1:#7f1d1d;--g2:#44403c">
+        <div class="banner"><span class="mono">GR</span><div class="badges"><span class="badge multi">3 games</span></div></div>
+        <div class="body">
+          <h2><a href="granny/">Granny</a></h2>
+          <div class="pack-picks"><span>Granny</span><span>Granny 2</span><span>Granny 3</span></div>
+          <p class="desc">Three houses. Pick one on the next page.</p>
+          <ul class="notes">
+            <li>Click the game, then look with the mouse. <kbd>WASD</kbd> move</li>
+            <li>Pauses when you switch tabs. Each version is a big download the first time</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="granny/">Pick a game</a></div>
+        </div>
+      </article>
+
+
+      <article data-added="65" class="card" data-name="n-gon ngon" data-cats="action adventure" style="--g1:#3b82f6;--g2:#8b5cf6">
+        <div class="banner"><span class="mono">NG</span><div class="badges"><span class="badge">Physics</span></div></div>
+        <div class="body">
+          <h2><a href="n-gon/">n-gon</a></h2>
+          <p class="desc">Physics-based side-scrolling shooter. Collect guns, fields and tech upgrades as you fight through randomized levels.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> move, mouse aims and fires, right-click uses your field</li>
+            <li>New? Try "training" first</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="n-gon/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="70" class="card" data-name="rocket soccer derby car football" data-cats="sports" style="--g1:#f97316;--g2:#facc15">
+        <div class="banner"><span class="mono">RS</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="rocket-soccer-derby/">Rocket Soccer Derby</a></h2>
+          <p class="desc">Car soccer. Drive, boost and jump to smash a giant ball into the other team's goal.</p>
+          <ul class="notes">
+            <li>Double-click the game to go fullscreen</li>
+            <li>About 27 MB on first load</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="rocket-soccer-derby/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="75" class="card" data-name="grim donut pinkbike bike mtb mountain downhill" data-cats="sports action" style="--g1:#dc2626;--g2:#16a34a">
+        <div class="banner"><span class="mono">GD</span><div class="badges"><span class="badge">3D</span></div></div>
+        <div class="body">
+          <h2><a href="grim-donut/">The Grim Donut</a></h2>
+          <p class="desc">Pinkbike's 3D downhill mountain bike game. Pump, jump and flip your way down forest trails and unlock new tracks.</p>
+          <ul class="notes">
+            <li><kbd>&uarr;</kbd> pedal, <kbd>&darr;</kbd> brake, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> lean, <kbd>Shift</kbd> pump, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> tricks, <kbd>Space</kbd> spin, <kbd>R</kbd> reset</li>
+            <li>Press <kbd>Enter</kbd> to close tip boxes. About 72 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="grim-donut/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="80" class="card" data-name="buildnow.gg buildnow gg build now" data-cats="action online" style="--g1:#a855f7;--g2:#ec4899">
+        <div class="banner"><span class="mono">BN</span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="buildnow-gg/">BuildNow.GG</a></h2>
+          <p class="desc">Online third-person shooter where you build walls, ramps and floors in the middle of a fight.</p>
+          <ul class="notes">
+            <li>Needs internet: online multiplayer (Photon and PlayFab servers)</li>
+            <li>Over 100 MB on first load, cached after that</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="buildnow-gg/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="85" class="card" data-name="getaway shootout" data-cats="action party" style="--g1:#f43f5e;--g2:#fb923c">
+        <div class="banner"><span class="mono">GS</span><div class="badges"><span class="badge">2 versions</span></div></div>
+        <div class="body">
+          <h2><a href="getaway-shootout/">Getaway Shootout</a></h2>
+          <p class="desc">Wobbly ragdoll race across rooftops. Grab weapons, knock rivals over and reach the getaway first.</p>
+          <ul class="notes">
+            <li>Opens the newer version; the older one is linked below and from a small corner link in the game</li>
+            <li>Two players can share one keyboard</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">2 players</span></div>
+          <div class="actions">
+            <a class="play" href="getaway-shootout/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a>
+            <a class="alt" href="getaway-shootout/old/">Older version</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-added="90" class="card" data-name="backrooms 2d" data-cats="adventure" style="--g1:#ca8a04;--g2:#65a30d">
+        <div class="banner"><span class="mono">BR</span><div class="badges"><span class="badge">Horror</span></div></div>
+        <div class="body">
+          <h2><a href="backrooms-2d/">Backrooms 2D</a></h2>
+          <p class="desc">Horror exploration through the endless yellow rooms of the Backrooms.</p>
+          <ul class="notes">
+            <li>About 81 MB on first load (from GitHub mirrors), so give it time</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="backrooms-2d/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="95" class="card" data-name="doblox roblox" data-cats="adventure online" style="--g1:#10b981;--g2:#06b6d4">
+        <div class="banner"><span class="mono">DB</span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="body">
+          <h2><a href="doblox/">Doblox</a></h2>
+          <p class="desc">Blocky Roblox-style online game.</p>
+          <ul class="notes">
+            <li>Needs internet: online only (Photon servers)</li>
+            <li>About 84 MB on first load, cached after that</li>
+          </ul>
+          <div class="tags"><span class="tag online">Online multiplayer</span><span class="tag big">Big download</span></div>
+          <div class="actions"><a class="play" href="doblox/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="100" class="card" data-name="ragdoll archers bow arrow" data-cats="action party" style="--g1:#f59e0b;--g2:#ef4444">
+        <div class="banner"><span class="mono">RA</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Season 5</span></div></div>
+        <div class="body">
+          <h2><a href="ragdoll-archers/">Ragdoll Archers</a></h2>
+          <p class="desc">Stickman archery duels. Season 5 adds the newer weapons, including the shotgun.</p>
+          <ul class="notes">
+            <li>Solo against the computer or two players</li>
+            <li>About 27 MB the first time, then it stays cached</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1-2 players</span></div>
+          <div class="actions"><a class="play" href="ragdoll-archers/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="105" class="card" data-name="basketball stars" data-cats="sports party" style="--g1:#ea580c;--g2:#db2777">
+        <div class="banner"><span class="mono">BS</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="basketball-stars/">Basketball Stars</a></h2>
+          <p class="desc">Arcade 1-on-1 basketball against the computer or a friend on the same keyboard.</p>
+          <ul class="notes">
+            <li>Ad breaks are skipped, so the game does not stop for an ad</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="basketball-stars/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="110" class="card" data-name="basket random basketball" data-cats="sports party" style="--g1:#84cc16;--g2:#f97316">
+        <div class="banner"><span class="mono">RB</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="basket-random/">Basket Random</a></h2>
+          <p class="desc">Floppy one-button 2-on-2 basketball. Every point reshuffles the court, the ball and the players.</p>
+          <ul class="notes">
+            <li>One key each: <kbd>W</kbd> for player 1, <kbd>Up</kbd> arrow for player 2</li>
+            <li>Click PLAY, then pick 1p or 2p. An ad may show before a match.</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1-2 players</span></div>
+          <div class="actions"><a class="play" href="basket-random/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="115" class="card" data-name="basketball legends 2020" data-cats="sports party" style="--g1:#dc2626;--g2:#f59e0b">
+        <div class="banner"><span class="mono">BL</span><div class="badges"><span class="badge">2020</span></div></div>
+        <div class="body">
+          <h2><a href="basketball-legends-2020/">Basketball Legends 2020</a></h2>
+          <p class="desc">Big-head arcade basketball with dunks, special moves and pro legends.</p>
+          <ul class="notes">
+            <li>About 8 MB loads first, with progress shown</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1-2 players</span></div>
+          <div class="actions"><a class="play" href="basketball-legends-2020/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="120" class="card" data-name="basketball legends flash ruffle" data-cats="sports party" style="--g1:#b45309;--g2:#7c3aed">
+        <div class="banner"><span class="mono">BL</span><div class="badges"><span class="badge">Flash</span></div></div>
+        <div class="body">
+          <h2><a href="basketball-legends-flash/">Basketball Legends (Flash)</a></h2>
+          <p class="desc">The original Flash version of Basketball Legends, running in the Ruffle Flash emulator.</p>
+          <ul class="notes">
+            <li>Choose "Local Save", then Play</li>
+            <li>Black bars on the sides are normal (4:3 Flash screen)</li>
+            <li>Pauses when you switch tabs</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">Classic</span></div>
+          <div class="actions"><a class="play" href="basketball-legends-flash/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="130" class="card" data-name="hollow knight demake gba" data-cats="adventure" style="--g1:#6366f1;--g2:#0ea5e9">
+        <div class="banner"><span class="mono">HK</span><div class="badges"><span class="badge">GBA</span></div></div>
+        <div class="body">
+          <h2><a href="hollow-knight-demake/">Hollow Knight Demake</a></h2>
+          <p class="desc">A Game Boy Advance remake of Hollow Knight, played in an emulator.</p>
+          <ul class="notes">
+            <li>Click PLAY, then press <kbd>Enter</kbd> to start</li>
+            <li>Arrows move, <kbd>Z</kbd> A, <kbd>X</kbd> B, <kbd>Enter</kbd> Start, <kbd>V</kbd> Select, <kbd>Q</kbd>/<kbd>E</kbd> L/R</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Platformer</span></div>
+          <div class="actions"><a class="play" href="hollow-knight-demake/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="140" class="card" data-name="house of hazards" data-cats="party action" style="--g1:#06b6d4;--g2:#22c55e">
+        <div class="banner"><span class="mono">HH</span><div class="badges"><span class="badge">Party</span></div></div>
+        <div class="body">
+          <h2><a href="house-of-hazards/">House of Hazards</a></h2>
+          <p class="desc">Chaotic party game. Finish everyday chores around the house while setting off traps on everyone else.</p>
+          <ul class="notes">
+            <li>Best with friends on one keyboard</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">Party</span></div>
+          <div class="actions"><a class="play" href="house-of-hazards/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="150" class="card" data-name="gladihoppers gladiator hoppers dreamon" data-cats="action" style="--g1:#b45309;--g2:#dc2626">
+        <div class="banner"><span class="mono">GH</span><div class="badges"><span class="badge">Arena</span></div></div>
+        <div class="body">
+          <h2><a href="gladihoppers/">Gladihoppers</a></h2>
+          <p class="desc">Bouncy gladiator duels. Hop around the arena, switch between high and low stance, and stab, smash or spear your opponent.</p>
+          <ul class="notes">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, arrow keys attack, <kbd>E</kbd> throw javelin, <kbd>Space</kbd> switch stance</li>
+            <li>Start with the tutorial, then Quick Fight. About 23 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="gladihoppers/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="160" class="card" data-name="rooftop snipers 2 sniper" data-cats="action party" style="--g1:#0ea5e9;--g2:#ef4444">
+        <div class="banner"><span class="mono">R2</span><div class="badges"><span class="badge">2 players</span></div></div>
+        <div class="body">
+          <h2><a href="rooftop-snipers-2/">Rooftop Snipers 2</a></h2>
+          <p class="desc">Two-button rooftop shootouts. Jump, aim and knock the other shooter off the building. First to 5 wins.</p>
+          <ul class="notes">
+            <li>Red: <kbd>W</kbd> jump, <kbd>E</kbd> shoot. Blue: <kbd>I</kbd> jump, <kbd>O</kbd> shoot</li>
+            <li>Play against the computer or a friend on one keyboard. About 27 MB on first load</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1-2 players</span></div>
+          <div class="actions"><a class="play" href="rooftop-snipers-2/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="170" class="card" data-name="basket bros basketball bros" data-cats="sports party online" style="--g1:#f97316;--g2:#2563eb">
+        <div class="banner"><span class="mono">BB</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="basket-bros/">Basket Bros</a></h2>
+          <p class="desc">Fast 1-on-1 arcade basketball. Dunk, hit step-back threes or punch the ball loose, against the computer, a friend or online.</p>
+          <ul class="notes">
+            <li>2 players same PC: left <kbd>A</kbd>/<kbd>D</kbd> move, <kbd>W</kbd> jump/shoot, <kbd>G</kbd> punch; right arrows, <kbd>&uarr;</kbd> jump/shoot, <kbd>L</kbd> punch</li>
+            <li>Solo: arrows or <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd>, <kbd>Space</kbd> punch. Online play uses the basketbros.io servers</li>
+            <li>Pauses when you switch tabs. Online, the server keeps the match going</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag online">Online multiplayer</span></div>
+          <div class="actions"><a class="play" href="basket-bros/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="180" class="card" data-name="football bros american football nfl" data-cats="sports party online" style="--g1:#16a34a;--g2:#1d4ed8">
+        <div class="banner"><span class="mono">FB</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="football-bros/">Football Bros</a></h2>
+          <p class="desc">Arcade American football from the Basket Bros team. Pick a play, hike and run, pass or tackle your way to the end zone.</p>
+          <ul class="notes">
+            <li>2 players same PC: left <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>G</kbd>, right arrows + <kbd>L</kbd> (hike, pass, dive, stiff arm)</li>
+            <li>Pick plays with your move keys. Quick Play and Host/Join are online</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag online">Online multiplayer</span></div>
+          <div class="actions"><a class="play" href="football-bros/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="190" class="card" data-name="idle breakout brick breaker kodiqi clicker incremental" data-cats="casual" style="--g1:#38bdf8;--g2:#eab308">
+        <div class="banner"><span class="mono">IB</span><div class="badges"><span class="badge">Idle</span></div></div>
+        <div class="body">
+          <h2><a href="idle-breakout/">Idle Breakout</a></h2>
+          <p class="desc">Idle brick breaker by Kodiqi. Buy balls that smash bricks for you, upgrade their speed and power, and clear level after level.</p>
+          <ul class="notes">
+            <li>Mouse or touchscreen only: tap/click bricks for cash, tap a ball at the top left to buy it, Upgrades for speed, power and Click X</li>
+            <li>Keeps running when you switch tabs. Progress saves in this browser automatically</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Idle / Clicker</span></div>
+          <div class="actions"><a class="play" href="idle-breakout/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="200" class="card" data-name="monkey mart supermarket idle tycoon tinydobbins" data-cats="casual" style="--g1:#16a34a;--g2:#eab308">
+        <div class="banner"><span class="mono">MM</span><div class="badges"><span class="badge">Idle</span></div></div>
+        <div class="body">
+          <h2><a href="monkey-mart/">Monkey Mart</a></h2>
+          <p class="desc">Run a supermarket as a monkey. Pick crops, stock shelves, and ring up customers, then hire staff so the store keeps earning.</p>
+          <ul class="notes">
+            <li>Arrow keys or <kbd>WASD</kbd> to move. On a touchscreen, drag. Stand next to a crop, shelf, or register and it happens on its own</li>
+            <li>Keeps running when you switch tabs, and starts again when you come back. The first load downloads a few MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Idle / Clicker</span></div>
+          <div class="actions"><a class="play" href="monkey-mart/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="210" class="card" data-name="cookie clicker orteil bakery idle" data-cats="casual" style="--g1:#d97706;--g2:#facc15">
+        <div class="banner"><span class="mono">CC</span><div class="badges"><span class="badge">Idle</span></div></div>
+        <div class="body">
+          <h2><a href="cookie-clicker/">Cookie Clicker</a></h2>
+          <p class="desc">Orteil's bakery. Click the big cookie, buy buildings and upgrades, and let the bakery keep making cookies for you.</p>
+          <ul class="notes">
+            <li>Click or tap the big cookie. A right-click counts as a click, and it does not open the browser menu. Buy from the store on the right. Version 2.058</li>
+            <li>Keeps baking when you switch tabs. Your bakery saves in this browser</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Idle / Clicker</span></div>
+          <div class="actions"><a class="play" href="cookie-clicker/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="220" class="card" data-name="pokemon emerald gba hoenn" data-cats="adventure" style="--g1:#059669;--g2:#34d399">
+        <div class="banner"><span class="mono">PE</span><div class="badges"><span class="badge">GBA</span></div></div>
+        <div class="body">
+          <h2><a href="pokemon-emerald/">Pokemon Emerald</a></h2>
+          <p class="desc">The Hoenn adventure. Catch Pokemon, battle gyms, and explore the region on a Game Boy Advance emulator.</p>
+          <ul class="notes">
+            <li>Arrow keys to move. <kbd>X</kbd> is A, <kbd>Z</kbd> is B, Enter is Start. On a touchscreen, use the buttons on the screen</li>
+            <li>Pauses when you switch tabs. Save in-game, and use the emulator menu for save states. The first load downloads about 16 MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">GBA</span></div>
+          <div class="actions"><a class="play" href="pokemon-emerald/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="320" class="card" data-name="pokemon heartgold hgss johto ds" data-cats="adventure" style="--g1:#eab308;--g2:#b45309">
+        <div class="banner"><span class="mono">HG</span><div class="badges"><span class="badge">DS</span></div></div>
+        <div class="body">
+          <h2><a href="pokemon-heartgold/">Pokemon HeartGold</a></h2>
+          <p class="desc">The Johto adventure on DS. Catch Pokemon, battle gyms, and follow the story after you get to Kanto.</p>
+          <ul class="notes">
+            <li>Arrow keys to move. <kbd>X</kbd> is A, <kbd>Z</kbd> is B, Enter is Start. Click the bottom screen when a menu needs it</li>
+            <li>Pauses when you switch tabs. Save in-game. The first load downloads about 128 MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">DS</span></div>
+          <div class="actions"><a class="play" href="pokemon-heartgold/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="330" class="card" data-name="pokemon soulsilver hgss johto ds" data-cats="adventure" style="--g1:#94a3b8;--g2:#38bdf8">
+        <div class="banner"><span class="mono">SS</span><div class="badges"><span class="badge">DS</span></div></div>
+        <div class="body">
+          <h2><a href="pokemon-soulsilver/">Pokemon SoulSilver</a></h2>
+          <p class="desc">The same Johto journey as HeartGold, with Lugia on the box and a few differences along the way.</p>
+          <ul class="notes">
+            <li>Arrow keys to move. <kbd>X</kbd> is A, <kbd>Z</kbd> is B, Enter is Start. Click the bottom screen when a menu needs it</li>
+            <li>Pauses when you switch tabs. Save in-game. The first load downloads about 128 MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">DS</span></div>
+          <div class="actions"><a class="play" href="pokemon-soulsilver/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="340" class="card" data-name="pokemon unbound gba firered hack" data-cats="adventure" style="--g1:#7c3aed;--g2:#f97316">
+        <div class="banner"><span class="mono">PU</span><div class="badges"><span class="badge">GBA</span></div></div>
+        <div class="body">
+          <h2><a href="pokemon-unbound/">Pokemon Unbound</a></h2>
+          <p class="desc">A FireRed hack with a new region, a new story, and difficulty you can pick at the start.</p>
+          <ul class="notes">
+            <li>Arrow keys to move. <kbd>X</kbd> is A, <kbd>Z</kbd> is B, Enter is Start. On a touchscreen, use the buttons on the screen</li>
+            <li>Pauses when you switch tabs. Save in-game. The first load downloads about 19 MB</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">GBA</span></div>
+          <div class="actions"><a class="play" href="pokemon-unbound/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+
+      <article data-added="230" class="card" data-name="fortzone battle royale fps shooter" data-cats="action" style="--g1:#f97316;--g2:#ef4444">
+        <div class="banner"><span class="mono">FZ</span><div class="badges"><span class="badge">Battle royale</span></div></div>
+        <div class="body">
+          <h2><a href="fortzone/">Fortzone Battle Royale</a></h2>
+          <p class="desc">Drop in, loot, and fight to be the last one standing in this browser battle royale.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> to move, mouse to look, click to shoot. Click the game once so the mouse locks</li>
+            <li>Pauses when you switch tabs. The first load is a large download</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Shooter</span></div>
+          <div class="actions"><a class="play" href="fortzone/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="240" class="card" data-name="retro bowl football new star" data-cats="sports" style="--g1:#16a34a;--g2:#b45309">
+        <div class="banner"><span class="mono">RB</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="retro-bowl/">Retro Bowl</a></h2>
+          <p class="desc">Coach a retro football team. Call plays, throw the ball, and manage your roster through the season.</p>
+          <ul class="notes">
+            <li>Mouse or touch to play. Drag to aim throws and kicks. Arrow keys move when you have the ball</li>
+            <li>Pauses when you switch tabs. Your season saves in this browser</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="retro-bowl/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="250" class="card" data-name="retro bowl college football ncaa" data-cats="sports" style="--g1:#1d4ed8;--g2:#facc15">
+        <div class="banner"><span class="mono">RC</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="retro-bowl-college/">Retro Bowl College</a></h2>
+          <p class="desc">The college version of Retro Bowl. Recruit players, pick a school, and play for a championship.</p>
+          <ul class="notes">
+            <li>Mouse or touch to play. Drag to aim throws and kicks. Arrow keys move when you have the ball</li>
+            <li>Pauses when you switch tabs. Your season saves in this browser</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="retro-bowl-college/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="260" class="card" data-name="iron snout wolf pigs snoutup" data-cats="action" style="--g1:#ea580c;--g2:#78716c">
+        <div class="banner"><span class="mono">IS</span><div class="badges"><span class="badge">Action</span></div></div>
+        <div class="body">
+          <h2><a href="iron-snout/">Iron Snout</a></h2>
+          <p class="desc">A pig against a crowd of wolves. Punch, kick, and bite in every direction to keep the score going. This is the newer version.</p>
+          <ul class="notes">
+            <li>Arrow keys or <kbd>WASD</kbd> attack in that direction. On a touchscreen, swipe</li>
+            <li>Pauses when you switch tabs. Your best score saves in this browser</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="iron-snout/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="270" class="card" data-name="polytrack poly track kodub racing time trial" data-cats="sports" style="--g1:#22d3ee;--g2:#6366f1">
+        <div class="banner"><span class="mono">PT</span><div class="badges"><span class="badge">0.6.3</span></div></div>
+        <div class="body">
+          <h2><a href="polytrack/">PolyTrack</a></h2>
+          <p class="desc">Low-poly time trials by Kodub. Race the clock on loops and jumps, then try to beat your own time. Version 0.6.3.</p>
+          <ul class="notes">
+            <li><kbd>WASD</kbd> or arrow keys to drive. <kbd>R</kbd> resets the car. Click the game once if there is no sound</li>
+            <li>Pauses when you switch tabs. Your times save in this browser. The built-in tracks work offline. Online times need the game's server</li>
+          </ul>
+          <div class="tags"><span class="tag local">Single player</span><span class="tag">Racing</span></div>
+          <div class="actions"><a class="play" href="polytrack/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <div class="reqcard" id="reqcard">
+        <span class="plus" aria-hidden="true">+</span>
+        <h2><a href="request/" id="req-card-link">Request a game</a></h2>
+        <p>Can't find what you want? Check if it's in the game stash doc and send a request.</p>
+      </div>
+      <div class="reqcard">
+        <span class="plus" aria-hidden="true">+</span>
+        <h2><a href="suggest/">Suggest an idea</a></h2>
+        <p>Touch controls, pause when you leave the tab, loading, or anything else. If it can be changed, ask.</p>
+      </div>
+    </div>
+
+    <div class="empty" id="empty">
+      <strong>No games match</strong>
+      Try a different name or category, <a href="request/" id="req-empty-link">request a game</a>, or <a href="suggest/">suggest a change</a>.
+      <br><button class="chip" type="button" id="reset">Show all games</button>
+    </div>
+  </main>
+
+  <div class="remind" id="save-remind" hidden>
+    <p>Download your progress once a day, in case this site gets blocked.</p>
+    <button class="save-btn" type="button" id="save-remind-go">Download</button>
+    <button class="save-btn ghost" type="button" id="save-remind-x">Not now</button>
+  </div>
+
+  <footer>
+    <div class="wrap saves">
+      <div>
+        <strong>Move your progress</strong>
+        <p>Download a file of your progress from this browser. It leaves out the big game downloads the browser keeps for faster loading, so the file stays small. On a new copy of the site, load that file and your games should pick up where you left off. Auto download uses the same file.</p>
+      </div>
+      <div class="save-actions">
+        <button class="save-btn" type="button" id="save-export">Download my saves</button>
+        <label class="save-btn ghost">Load a save file<input id="save-import" type="file" accept="application/json,.json" hidden></label>
+        <label class="save-auto">Auto download
+          <select id="save-auto" aria-label="When to download saves automatically">
+            <option value="off">Off</option>
+            <option value="open">When I open this page</option>
+            <option value="day">Once a day</option>
+            <option value="5">Every 5 minutes</option>
+          </select>
+        </label>
+      </div>
+      <p class="save-status" id="save-status" role="status"></p>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+      if (window.__ughBound) return;
+      window.__ughBound = true;
+      var q = document.getElementById("q");
+      var grid = document.getElementById("grid");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-cat]"));
+      var count = document.getElementById("count");
+      var empty = document.getElementById("empty");
+      var sortNote = document.getElementById("sort-note");
+      var sortBtn = document.getElementById("sortbtn");
+      var sortMenu = document.getElementById("sortmenu");
+      var sortVal = document.getElementById("sortval");
+      var sortBox = document.getElementById("sortbox");
+      var req = document.getElementById("reqcard");
+      var cat = "all";
+      var SORT_KEY = "ugh-sort";
+      var ORDER_KEY = "ugh-order";
+      var sort = "recent";
+      try { sort = localStorage.getItem(SORT_KEY) || "recent"; } catch (e) {}
+      if (["recent", "popular", "az", "mine"].indexOf(sort) < 0) sort = "recent";
+      function paintSort() {
+        sortVal.textContent = { recent: "Newest", popular: "Popular", az: "A–Z", mine: "My order" }[sort];
+        Array.prototype.forEach.call(sortMenu.querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-sort") === sort ? "true" : "false");
+        });
+      }
+      function closeSort() {
+        sortMenu.hidden = true;
+        sortBox.classList.remove("open");
+        sortBtn.setAttribute("aria-expanded", "false");
+      }
+      function chooseSort(next) {
+        sort = next;
+        try { localStorage.setItem(SORT_KEY, sort); } catch (e) {}
+        paintSort();
+        closeSort();
+        apply();
+      }
+      paintSort();
+      var viewBtn = document.getElementById("viewbtn");
+      var viewMenu = document.getElementById("viewmenu");
+      var viewVal = document.getElementById("viewval");
+      var viewBox = document.getElementById("viewbox");
+      var VIEW_KEY = "ugh-view";
+      var view = "cards";
+      try { view = localStorage.getItem(VIEW_KEY) || "cards"; } catch (e) {}
+      if (["cards", "compact", "list"].indexOf(view) < 0) view = "cards";
+      function paintView() {
+        viewVal.textContent = { cards: "Cards", compact: "Compact", list: "List" }[view];
+        grid.classList.remove("view-compact", "view-list");
+        if (view !== "cards") grid.classList.add("view-" + view);
+        Array.prototype.forEach.call(viewMenu.querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-view") === view ? "true" : "false");
+        });
+      }
+      function closeView() {
+        viewMenu.hidden = true;
+        viewBox.classList.remove("open");
+        viewBtn.setAttribute("aria-expanded", "false");
+      }
+      function chooseView(next) {
+        view = next;
+        try { localStorage.setItem(VIEW_KEY, view); } catch (e) {}
+        paintView();
+        closeView();
+      }
+      paintView();
+      var PLAY_KEY = "ugh-plays";
+      var plays = {};
+      try { plays = JSON.parse(localStorage.getItem(PLAY_KEY) || "{}") || {}; } catch (e) { plays = {}; }
+      function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+      function keyOf(c) {
+        var a = c.querySelector("h2 a");
+        return a ? a.getAttribute("href") : c.dataset.name;
+      }
+      function savePlays() {
+        try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) {}
+      }
+      var COUNT_API = "https://script.google.com/macros/s/AKfycbw8PucQQ3ekOMHHDbBK4INtzg97FVr8jSuEi-mG49ZDpL9ole2-gL0EXaXJJT-C7-C0/exec";
+      var PENDING_KEY = "ugh-pending";
+      var CLIENT_KEY = "ugh-client";
+      var LAST_KEY = "ugh-last-hit";
+      var TWO_MIN = 2 * 60 * 1000;
+      var TEN_MIN = 4 * 60 * 1000;
+      var globalPlays = null;
+
+      function clientId() {
+        var id = "";
+        try { id = localStorage.getItem(CLIENT_KEY) || ""; } catch (e) {}
+        if (!id) {
+          id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+          try { localStorage.setItem(CLIENT_KEY, id); } catch (e) {}
+        }
+        return id;
+      }
+      function readJson(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
+      }
+      function countOf(c) {
+        var key = keyOf(c);
+        if (globalPlays && typeof globalPlays[key] === "number") return globalPlays[key];
+        return (plays[key] || {}).n || 0;
+      }
+      function jsonp(params) {
+        return new Promise(function (resolve, reject) {
+          var cb = "ugh_" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+          var q = [];
+          Object.keys(params || {}).forEach(function (k) {
+            q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+          });
+          q.push("callback=" + cb);
+          var s = document.createElement("script");
+          var done = false;
+          function cleanup() {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+            if (s.parentNode) s.parentNode.removeChild(s);
+          }
+          var timer = setTimeout(function () { cleanup(); reject(new Error("timeout")); }, 12000);
+          window[cb] = function (data) { cleanup(); resolve(data); };
+          s.onerror = function () { cleanup(); reject(new Error("script")); };
+          s.src = COUNT_API + "?" + q.join("&");
+          document.head.appendChild(s);
+        });
+      }
+      function applyGlobal(data) {
+        if (!data || data.error || typeof data !== "object") return;
+        globalPlays = data;
+        paintCounts();
+        apply();
+      }
+      function commit(game) {
+        var last = readJson(LAST_KEY) || {};
+        if (last[game] && Date.now() - last[game] < TEN_MIN) return;
+        jsonp({ action: "hit", game: game, id: clientId() }).then(function (data) {
+          if (!data || data.error) return;
+          last[game] = Date.now();
+          try { localStorage.setItem(LAST_KEY, JSON.stringify(last)); } catch (e) {}
+          var rec = plays[game] || { n: 0, t: 0 };
+          if (typeof data[game] === "number") rec.n = data[game];
+          else rec.n = (rec.n || 0) + 1;
+          rec.t = Date.now();
+          plays[game] = rec;
+          savePlays();
+          applyGlobal(data);
+        }).catch(function () {});
+      }
+      function considerPending() {
+        var p = readJson(PENDING_KEY);
+        if (!p || !p.game) return;
+        var wait = TWO_MIN - (Date.now() - p.t);
+        if (wait <= 0) {
+          try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+          commit(p.game);
+        } else {
+          setTimeout(considerPending, wait + 50);
+        }
+      }
+      function notePlay(game) {
+        var now = Date.now();
+        var p = readJson(PENDING_KEY);
+        if (p && p.game && p.game !== game) {
+          if (now - p.t >= TWO_MIN) commit(p.game);
+          p = null;
+        }
+        var last = readJson(LAST_KEY) || {};
+        if (p && p.game === game) return;
+        if (last[game] && now - last[game] < TEN_MIN) {
+          try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+          return;
+        }
+        try { localStorage.setItem(PENDING_KEY, JSON.stringify({ game: game, t: now })); } catch (e) {}
+        setTimeout(considerPending, TWO_MIN + 50);
+      }
+      function paintCounts() {
+        cards.forEach(function (c) {
+          var n = countOf(c);
+          var el = c.querySelector(".plays");
+          if (!el) {
+            el = document.createElement("span");
+            el.className = "plays";
+            var badges = c.querySelector(".badges");
+            if (badges) badges.appendChild(el);
+          }
+          if (n > 0) {
+            el.hidden = false;
+            el.textContent = n === 1 ? "1 play" : n + " plays";
+          } else el.hidden = true;
+        });
+      }
+      cards.forEach(function (c) { c._hay = norm(c.dataset.name + " " + c.querySelector("h2").textContent); });
+      function addedOf(c) { return parseInt(c.getAttribute("data-added") || "0", 10) || 0; }
+      function readOrder() {
+        try { return JSON.parse(localStorage.getItem(ORDER_KEY) || "[]") || []; } catch (e) { return []; }
+      }
+      function saveOrder() {
+        var keys = [];
+        Array.prototype.forEach.call(grid.children, function (n) {
+          if (n.classList && n.classList.contains("card")) keys.push(keyOf(n));
+        });
+        try { localStorage.setItem(ORDER_KEY, JSON.stringify(keys)); } catch (e) {}
+      }
+      function reorder() {
+        var list = cards.slice();
+        if (sort === "popular") {
+          list.sort(function (a, b) { return countOf(b) - countOf(a) || addedOf(b) - addedOf(a); });
+        } else if (sort === "recent") {
+          list.sort(function (a, b) { return addedOf(b) - addedOf(a); });
+        } else if (sort === "az") {
+          list.sort(function (a, b) {
+            return a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent);
+          });
+        } else {
+          var order = readOrder();
+          list.sort(function (a, b) {
+            var ia = order.indexOf(keyOf(a));
+            var ib = order.indexOf(keyOf(b));
+            if (ia < 0 && ib < 0) return addedOf(b) - addedOf(a);
+            if (ia < 0) return -1;
+            if (ib < 0) return 1;
+            return ia - ib;
+          });
+        }
+        list.forEach(function (c) { grid.insertBefore(c, req); });
+      }
+      function apply() {
+        reorder();
+        var terms = norm(q.value).split(" ").filter(Boolean), shown = 0;
+        cards.forEach(function (c) {
+          var okCat = cat === "all" || (" " + c.dataset.cats + " ").indexOf(" " + cat + " ") >= 0;
+          var okText = terms.every(function (t) { return c._hay.indexOf(t) >= 0; });
+          var show = okCat && okText;
+          c.hidden = !show; if (show) shown++;
+        });
+        count.textContent = shown === cards.length ? cards.length + " games" : shown + " of " + cards.length + " games";
+        empty.style.display = shown ? "none" : "block";
+        grid.classList.toggle("mine", sort === "mine");
+        sortNote.textContent = sort === "popular"
+          ? "Most played across every device."
+          : sort === "az"
+          ? "Alphabetical."
+          : sort === "mine"
+          ? "Use Drag to move on a tile. This order stays saved if you switch to another sort."
+          : "Newest games added to the hub.";
+        var rq = "request/" + (q.value.trim() ? "?q=" + encodeURIComponent(q.value.trim()) : "");
+        ["req-btn", "req-card-link", "req-empty-link"].forEach(function (id) { var a = document.getElementById(id); if (a) a.href = rq; });
+        paintCounts();
+      }
+      chips.forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.dataset.cat;
+          chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          apply();
+        });
+      });
+      sortBtn.addEventListener("click", function () {
+        var open = sortMenu.hidden;
+        sortMenu.hidden = !open;
+        sortBox.classList.toggle("open", open);
+        sortBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      sortMenu.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("button") : null;
+        if (!b) return;
+        chooseSort(b.getAttribute("data-sort"));
+      });
+      sortBtn.addEventListener("click", function () { closeView(); }, true);
+      viewBtn.addEventListener("click", function () {
+        closeSort();
+        var open = viewMenu.hidden;
+        viewMenu.hidden = !open;
+        viewBox.classList.toggle("open", open);
+        viewBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      viewMenu.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("button") : null;
+        if (!b) return;
+        chooseView(b.getAttribute("data-view"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!sortBox.contains(e.target)) closeSort();
+        if (!viewBox.contains(e.target)) closeView();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeSort();
+      });
+      grid.addEventListener("click", function (e) {
+        var card = e.target.closest ? e.target.closest(".card") : null;
+        var link = e.target.closest ? e.target.closest("a") : null;
+        if (!card || !link || !grid.contains(card)) return;
+        if (link.getAttribute("href") === "request/" || link.getAttribute("href") === "suggest/") return;
+        notePlay(keyOf(card));
+      });
+      q.addEventListener("input", apply);
+      q.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { q.value = ""; apply(); }
+        if (e.key === "Enter") {
+          var first = null;
+          for (var i = 0; i < grid.children.length; i++) {
+            var el = grid.children[i];
+            if (el.classList && el.classList.contains("card") && !el.hidden) { first = el; break; }
+          }
+          if (first) location.href = first.querySelector("h2 a").href;
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+      });
+      document.getElementById("reset").addEventListener("click", function () {
+        q.value = "";
+        chips[0].click();
+        chooseSort("recent");
+      });
+      var gripSvg = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="10" cy="3.5" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="10" cy="12.5" r="1.2"/></svg>';
+      cards.forEach(function (card) {
+        var g = document.createElement("button");
+        g.type = "button";
+        g.className = "grip";
+        g.setAttribute("aria-label", "Drag to move");
+        g.innerHTML = gripSvg + "<span>Drag to move</span>";
+        var body = card.querySelector(".body");
+        body.insertBefore(g, body.firstChild);
+        g.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
+        g.addEventListener("pointerdown", function (e) {
+          if (sort !== "mine" || e.button) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var pid = e.pointerId;
+          try { g.setPointerCapture(pid); } catch (err) {}
+          card.classList.add("dragging");
+          var moved = false;
+          function nearest(x, y) {
+            var best = null, bestD = 1e9;
+            cards.forEach(function (c) {
+              if (c === card || c.hidden) return;
+              var r = c.getBoundingClientRect();
+              var cx = Math.max(r.left, Math.min(x, r.right));
+              var cy = Math.max(r.top, Math.min(y, r.bottom));
+              var d = Math.abs(x - cx) + Math.abs(y - cy);
+              if (d < bestD) { best = c; bestD = d; }
+            });
+            return bestD < 80 ? best : null;
+          }
+          function place(ev) {
+            if (ev.pointerId !== pid) return;
+            var over = nearest(ev.clientX, ev.clientY);
+            if (!over) return;
+            var r = over.getBoundingClientRect();
+            var after = ev.clientY > r.top + r.height * 0.5;
+            var ref = after ? over.nextSibling : over;
+            if (ref === card || card.nextSibling === ref) return;
+            moved = true;
+            var first = cards.map(function (c) { return [c, c.getBoundingClientRect()]; });
+            grid.insertBefore(card, ref);
+            first.forEach(function (pair) {
+              var c = pair[0], box = pair[1], now = c.getBoundingClientRect();
+              var dx = box.left - now.left, dy = box.top - now.top;
+              if (!dx && !dy) return;
+              c.style.transition = "none";
+              c.style.transform = "translate(" + dx + "px," + dy + "px)";
+              requestAnimationFrame(function () {
+                c.style.transition = "transform .18s ease";
+                c.style.transform = "";
+              });
+            });
+          }
+          function up(ev) {
+            if (ev.pointerId !== pid) return;
+            g.removeEventListener("pointermove", place);
+            g.removeEventListener("pointerup", up);
+            g.removeEventListener("pointercancel", up);
+            card.classList.remove("dragging");
+            if (moved) saveOrder();
+          }
+          g.addEventListener("pointermove", place);
+          g.addEventListener("pointerup", up);
+          g.addEventListener("pointercancel", up);
+        });
+      });
+      paintCounts();
+      apply();
+      jsonp({}).then(applyGlobal).catch(function () {});
+      considerPending();
+    })();
+
+    (function () {
+      var status = document.getElementById("save-status");
+      var remind = document.getElementById("save-remind");
+      var REMIND_KEY = "ugh-save-remind";
+      var AUTO_MODE = "ugh-save-auto";
+      var AUTO_AT = "ugh-save-auto-at";
+      var EVERY = 24 * 60 * 60 * 1000;
+      var EVERY_FEW = 5 * 60 * 1000;
+      var MAX_RECORD = 4 * 1024 * 1024;
+      var CHUNK = 8192;
+      var BATCH = 40;
+      var busy = false;
+      var skip = { cache: 0, oversized: 0, broken: 0, failed: 0 };
+      function snooze() {
+        try { localStorage.setItem(REMIND_KEY, String(Date.now())); } catch (e) {}
+        remind.hidden = true;
+      }
+      function say(text) { status.textContent = text; }
+      function bufToB64(buf) {
+        var bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        var parts = new Array(Math.ceil(bytes.length / CHUNK) || 0);
+        for (var i = 0, p = 0; i < bytes.length; i += CHUNK, p++) {
+          parts[p] = String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+        }
+        return btoa(parts.join(""));
+      }
+      function b64ToBuf(text) {
+        var bin = atob(text);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+      var views = { Uint8Array: Uint8Array, Uint8ClampedArray: Uint8ClampedArray, Uint16Array: Uint16Array, Uint32Array: Uint32Array, Int8Array: Int8Array, Int16Array: Int16Array, Int32Array: Int32Array, Float32Array: Float32Array, Float64Array: Float64Array, DataView: DataView };
+      function isPromise(v) { return !!v && typeof v.then === "function"; }
+      function encode(value, seen, box) {
+        if (value === null || typeof value === "boolean" || typeof value === "string") return value;
+        if (typeof value === "number") return isFinite(value) ? value : { __t: "num", v: String(value) };
+        if (typeof value === "undefined") return { __t: "und" };
+        if (typeof value === "bigint") return { __t: "big", v: value.toString() };
+        if (typeof value !== "object") return null;
+        if (seen.has(value)) return null;
+        if (value instanceof Date) return { __t: "date", v: value.toISOString() };
+        if (value instanceof RegExp) return { __t: "re", v: value.source, f: value.flags };
+        if (value instanceof ArrayBuffer) return { __t: "ab", v: bufToB64(value) };
+        if (ArrayBuffer.isView(value)) return { __t: "view", n: value.constructor.name, v: bufToB64(new Uint8Array(value.buffer, value.byteOffset, value.byteLength)) };
+        if (typeof Blob !== "undefined" && value instanceof Blob) {
+          box.async = true;
+          return value.arrayBuffer().then(function (buf) { return { __t: "blob", type: value.type || "", v: bufToB64(buf) }; });
+        }
+        seen.add(value);
+        try {
+          if (value instanceof Map) {
+            var entries = [];
+            value.forEach(function (v, k) { entries.push([encode(k, seen, box), encode(v, seen, box)]); });
+            return { __t: "map", v: entries };
+          }
+          if (value instanceof Set) {
+            var items = [];
+            value.forEach(function (v) { items.push(encode(v, seen, box)); });
+            return { __t: "set", v: items };
+          }
+          if (Array.isArray(value)) {
+            var arr = new Array(value.length);
+            for (var i = 0; i < value.length; i++) arr[i] = encode(value[i], seen, box);
+            return arr;
+          }
+          var out = {};
+          var keys = Object.keys(value);
+          for (var j = 0; j < keys.length; j++) out[keys[j]] = encode(value[keys[j]], seen, box);
+          return out;
+        } finally {
+          seen.delete(value);
+        }
+      }
+      function hasAsync(node) {
+        if (isPromise(node)) return true;
+        if (!node || typeof node !== "object") return false;
+        if (Array.isArray(node)) {
+          for (var i = 0; i < node.length; i++) if (hasAsync(node[i])) return true;
+          return false;
+        }
+        if (node.__t === "map" || node.__t === "set") return hasAsync(node.v);
+        if (node.__t) return false;
+        var keys = Object.keys(node);
+        for (var k = 0; k < keys.length; k++) if (hasAsync(node[keys[k]])) return true;
+        return false;
+      }
+      function settle(node) {
+        if (isPromise(node)) return node.then(settle);
+        if (Array.isArray(node)) {
+          if (!hasAsync(node)) return node;
+          return Promise.all(node.map(settle));
+        }
+        if (node && typeof node === "object") {
+          if (node.__t === "map") {
+            return Promise.all(node.v.map(function (pair) {
+              return Promise.all([settle(pair[0]), settle(pair[1])]);
+            })).then(function (pairs) { node.v = pairs; return node; });
+          }
+          if (node.__t === "set") {
+            return Promise.all(node.v.map(settle)).then(function (items) { node.v = items; return node; });
+          }
+          if (node.__t) return node;
+          var keys = Object.keys(node);
+          if (!hasAsync(node)) return node;
+          return Promise.all(keys.map(function (key) {
+            return Promise.resolve(settle(node[key])).then(function (v) { node[key] = v; });
+          })).then(function () { return node; });
+        }
+        return node;
+      }
+      function pack(value) {
+        var box = { async: false };
+        var node = encode(value, new WeakSet(), box);
+        return box.async ? settle(node) : node;
+      }
+      function decode(value) {
+        if (!value || typeof value !== "object" || !value.__t) {
+          if (Array.isArray(value)) return value.map(decode);
+          if (value && typeof value === "object") {
+            var out = {};
+            Object.keys(value).forEach(function (k) { out[k] = decode(value[k]); });
+            return out;
+          }
+          return value;
+        }
+        if (value.__t === "und") return undefined;
+        if (value.__t === "num") return Number(value.v);
+        if (value.__t === "big") return BigInt(value.v);
+        if (value.__t === "date") return new Date(value.v);
+        if (value.__t === "re") return new RegExp(value.v, value.f || "");
+        if (value.__t === "ab") return b64ToBuf(value.v);
+        if (value.__t === "view") {
+          var Ctor = views[value.n] || Uint8Array;
+          return new Ctor(b64ToBuf(value.v));
+        }
+        if (value.__t === "blob") return new Blob([b64ToBuf(value.v)], { type: value.type || "" });
+        if (value.__t === "map") {
+          var map = new Map();
+          var pairs = Array.isArray(value.v) ? value.v : [];
+          for (var i = 0; i < pairs.length; i++) map.set(decode(pairs[i] && pairs[i][0]), decode(pairs[i] && pairs[i][1]));
+          return map;
+        }
+        if (value.__t === "set") {
+          var set = new Set();
+          var items = Array.isArray(value.v) ? value.v : [];
+          for (var s = 0; s < items.length; s++) set.add(decode(items[s]));
+          return set;
+        }
+        return value;
+      }
+      function byteSize(value, seen) {
+        if (value == null || typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return 8;
+        if (typeof value === "string") return value.length;
+        if (typeof value !== "object") return 0;
+        if (seen.has(value)) return 0;
+        seen.add(value);
+        if (value instanceof ArrayBuffer) return value.byteLength;
+        if (ArrayBuffer.isView(value)) return value.byteLength;
+        if (typeof Blob !== "undefined" && value instanceof Blob) return value.size;
+        if (value instanceof Date || value instanceof RegExp) return 32;
+        var n = 0;
+        if (value instanceof Map) {
+          value.forEach(function (v, k) { n += byteSize(k, seen) + byteSize(v, seen); });
+          return n;
+        }
+        if (value instanceof Set) {
+          value.forEach(function (v) { n += byteSize(v, seen); });
+          return n;
+        }
+        if (Array.isArray(value)) {
+          for (var i = 0; i < value.length; i++) n += byteSize(value[i], seen);
+          return n;
+        }
+        var keys = Object.keys(value);
+        for (var j = 0; j < keys.length; j++) n += keys[j].length + byteSize(value[keys[j]], seen);
+        return n;
+      }
+      function encodeRecords(records) {
+        return new Promise(function (resolve, reject) {
+          var out = [];
+          var i = 0;
+          function step() {
+            var end = Math.min(i + BATCH, records.length);
+            var jobs = [];
+            try {
+              for (; i < end; i++) {
+                (function (rec) {
+                  var key, val;
+                  try {
+                    key = pack(rec.key);
+                    val = pack(rec.value);
+                  } catch (e) {
+                    skip.broken++;
+                    return;
+                  }
+                  if (isPromise(key) || isPromise(val)) {
+                    jobs.push(Promise.all([Promise.resolve(key), Promise.resolve(val)]).then(function (pair) {
+                      out.push({ key: pair[0], value: pair[1] });
+                    }, function () { skip.broken++; }));
+                  } else {
+                    out.push({ key: key, value: val });
+                  }
+                })(records[i]);
+              }
+            } catch (e) { reject(e); return; }
+            var rest = function () {
+              if (i < records.length) setTimeout(step, 0);
+              else resolve(out);
+            };
+            if (jobs.length) Promise.all(jobs).then(rest, reject);
+            else rest();
+          }
+          step();
+        });
+      }
+      function dumpStore(db, storeName, keepBig) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(storeName, "readonly");
+          var store = tx.objectStore(storeName);
+          var indexes = [];
+          for (var i = 0; i < store.indexNames.length; i++) {
+            var idx = store.index(store.indexNames[i]);
+            indexes.push({ name: idx.name, keyPath: idx.keyPath, unique: !!idx.unique, multiEntry: !!idx.multiEntry });
+          }
+          var meta = { name: storeName, keyPath: store.keyPath, autoIncrement: !!store.autoIncrement, indexes: indexes };
+          var records = [];
+          var req = store.openCursor();
+          req.onsuccess = function () {
+            var cursor = req.result;
+            if (!cursor) return;
+            var tooBig = false;
+            if (!keepBig) {
+              try {
+                tooBig = byteSize(cursor.key, new WeakSet()) > MAX_RECORD || byteSize(cursor.value, new WeakSet()) > MAX_RECORD;
+              } catch (e) { tooBig = true; }
+            }
+            if (tooBig) skip.oversized++;
+            else records.push({ key: cursor.key, value: cursor.value });
+            cursor.continue();
+          };
+          req.onerror = function () { reject(req.error || new Error("Could not read " + storeName)); };
+          tx.oncomplete = function () {
+            encodeRecords(records).then(function (encoded) {
+              records = null;
+              meta.records = encoded;
+              resolve(meta);
+            }, reject);
+          };
+          tx.onerror = function () { reject(tx.error || new Error("Could not read " + storeName)); };
+          tx.onabort = function () { reject(tx.error || new Error("Could not read " + storeName)); };
+        });
+      }
+      function dumpDB(info) {
+        if (!info || !info.name) return Promise.resolve(null);
+        if (info.name === "UnityCache") { skip.cache++; return Promise.resolve(null); }
+        var keepBig = info.name === "worlds" || info.name === "resourcePacks";
+        return new Promise(function (resolve) {
+          var req;
+          try { req = indexedDB.open(info.name); }
+          catch (e) { skip.failed++; resolve(null); return; }
+          req.onerror = function () { skip.failed++; resolve(null); };
+          req.onsuccess = function () {
+            var db = req.result;
+            var names = [];
+            for (var i = 0; i < db.objectStoreNames.length; i++) names.push(db.objectStoreNames[i]);
+            Promise.all(names.map(function (name) { return dumpStore(db, name, keepBig); })).then(function (stores) {
+              db.close();
+              resolve({ name: db.name, version: db.version, stores: stores });
+            }, function () {
+              try { db.close(); } catch (e) {}
+              skip.failed++;
+              resolve(null);
+            });
+          };
+        });
+      }
+      function joinList(bits) {
+        if (bits.length < 2) return bits[0] || "";
+        return bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1];
+      }
+      function autoMode() {
+        var mode = "off";
+        try { mode = localStorage.getItem(AUTO_MODE) || "off"; } catch (e) {}
+        if (["off", "open", "day", "5"].indexOf(mode) < 0) mode = "off";
+        return mode;
+      }
+      function lastAuto() {
+        try { return Number(localStorage.getItem(AUTO_AT) || 0); } catch (e) { return 0; }
+      }
+      function due(kind) {
+        var mode = autoMode();
+        var age = Date.now() - lastAuto();
+        if (mode === "open") return kind === "load";
+        if (mode === "day") return age >= EVERY;
+        if (mode === "5") return age >= EVERY_FEW;
+        return false;
+      }
+      function finishMessage(pack, auto) {
+        var rows = 0;
+        (pack.indexedDB || []).forEach(function (db) {
+          (db.stores || []).forEach(function (store) { rows += (store.records || []).length; });
+        });
+        var bits = [];
+        if (skip.cache) bits.push("the browser's game cache");
+        if (skip.oversized) bits.push(skip.oversized + " oversized save" + (skip.oversized === 1 ? "" : "s"));
+        if (skip.broken) bits.push(skip.broken + " unreadable record" + (skip.broken === 1 ? "" : "s"));
+        if (skip.failed) bits.push(skip.failed + " database" + (skip.failed === 1 ? "" : "s") + " that could not be opened");
+        var extra = bits.length ? " Left out " + joinList(bits) + "." : "";
+        say((auto ? "Auto download. " : "") + "Downloaded " + Object.keys(pack.localStorage || {}).length + " saved items and " + rows + " extra records." + extra + " Keep that file, then use Load a save file on the new site.");
+      }
+      function anchorDownload(json) {
+        var blob = new Blob([json], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "game-hub-saves.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
+      function startExport(auto) {
+        if (busy) return;
+        busy = true;
+        if (auto === true) {
+          try { localStorage.setItem(AUTO_AT, String(Date.now())); } catch (e) {}
+        }
+        say(auto === true ? "Auto download. Collecting saves…" : "Collecting saves…");
+        skip.cache = 0;
+        skip.oversized = 0;
+        skip.broken = 0;
+        skip.failed = 0;
+        setTimeout(function () {
+          var local = {};
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var key = localStorage.key(i);
+              var val = localStorage.getItem(key);
+              if (val && val.length > MAX_RECORD) { skip.oversized++; continue; }
+              local[key] = val;
+            }
+          } catch (e) {
+            busy = false;
+            say("Could not read the saves. " + (e && e.message ? e.message : ""));
+            return;
+          }
+          var listed;
+          try { listed = indexedDB.databases ? indexedDB.databases() : Promise.resolve([]); }
+          catch (e) { listed = Promise.reject(e); }
+          listed.then(function (dbs) {
+            return Promise.all((dbs || []).filter(function (d) { return d && d.name; }).map(dumpDB));
+          }).then(function (databases) {
+            var pack = {
+              kind: "ultimate-game-hub-saves",
+              version: 1,
+              exportedAt: new Date().toISOString(),
+              localStorage: local,
+              indexedDB: databases.filter(Boolean)
+            };
+            anchorDownload(JSON.stringify(pack));
+            snooze();
+            finishMessage(pack, auto === true);
+          }).catch(function (err) {
+            say("Could not read the saves. Close other tabs of this site and try again. " + (err && err.message ? err.message : ""));
+          }).then(function () { busy = false; });
+        }, 0);
+      }
+      function keyJson(value) { return JSON.stringify(value == null ? null : value); }
+      function sameSchema(db, info) {
+        var stores = Array.isArray(info.stores) ? info.stores : [];
+        if (info.version && db.version !== info.version) return { match: false, tx: null };
+        if (db.objectStoreNames.length !== stores.length) return { match: false, tx: null };
+        var names = [];
+        for (var i = 0; i < stores.length; i++) {
+          if (!stores[i] || typeof stores[i].name !== "string" || !db.objectStoreNames.contains(stores[i].name)) return { match: false, tx: null };
+          names.push(stores[i].name);
+        }
+        if (!names.length) return { match: true, tx: null };
+        var tx;
+        try { tx = db.transaction(names, "readonly"); }
+        catch (e) { return { match: false, tx: null }; }
+        for (var s = 0; s < stores.length; s++) {
+          var want = stores[s];
+          var os = tx.objectStore(want.name);
+          if (keyJson(os.keyPath) !== keyJson(want.keyPath)) return { match: false, tx: tx };
+          if (!!os.autoIncrement !== !!want.autoIncrement) return { match: false, tx: tx };
+          var indexes = want.indexes || [];
+          if (os.indexNames.length !== indexes.length) return { match: false, tx: tx };
+          for (var j = 0; j < indexes.length; j++) {
+            var idx = indexes[j];
+            if (!idx || !os.indexNames.contains(idx.name)) return { match: false, tx: tx };
+            var live = os.index(idx.name);
+            if (keyJson(live.keyPath) !== keyJson(idx.keyPath)) return { match: false, tx: tx };
+            if (!!live.unique !== !!idx.unique) return { match: false, tx: tx };
+            if (!!live.multiEntry !== !!idx.multiEntry) return { match: false, tx: tx };
+          }
+        }
+        return { match: true, tx: tx };
+      }
+      function writeStores(db, info, clearFirst) {
+        return new Promise(function (resolve, reject) {
+          var stores = Array.isArray(info.stores) ? info.stores : [];
+          var done = false;
+          function finish(err) {
+            if (done) return;
+            done = true;
+            try { db.close(); } catch (e) {}
+            if (err) reject(err); else resolve();
+          }
+          if (!stores.length) { finish(); return; }
+          var tx;
+          try { tx = db.transaction(stores.map(function (s) { return s.name; }), "readwrite"); }
+          catch (e) { finish(e); return; }
+          var reason = null;
+          tx.oncomplete = function () { finish(); };
+          tx.onerror = function () { finish(reason || tx.error || new Error("Could not write " + info.name)); };
+          tx.onabort = function () { finish(reason || tx.error || new Error("Could not write " + info.name)); };
+          try {
+            stores.forEach(function (store) {
+              var os = tx.objectStore(store.name);
+              if (clearFirst) os.clear();
+              (store.records || []).forEach(function (rec) {
+                var value = decode(rec.value);
+                if (store.keyPath == null) os.put(value, decode(rec.key));
+                else os.put(value);
+              });
+            });
+          } catch (e) {
+            reason = e;
+            try { tx.abort(); } catch (err) {}
+            finish(e);
+          }
+        });
+      }
+      function replaceDatabase(info) {
+        return new Promise(function (resolve, reject) {
+          var del = indexedDB.deleteDatabase(info.name);
+          del.onerror = function () { reject(del.error || new Error("Could not replace " + info.name)); };
+          del.onblocked = function () { say("Close other tabs of this site so saves can load…"); };
+          del.onsuccess = function () {
+            var req = indexedDB.open(info.name, info.version || 1);
+            req.onerror = function () { reject(req.error || new Error("Could not create " + info.name)); };
+            req.onblocked = function () { say("Close other tabs of this site so saves can load…"); };
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              (info.stores || []).forEach(function (store) {
+                if (db.objectStoreNames.contains(store.name)) return;
+                var opts = { autoIncrement: !!store.autoIncrement };
+                if (store.keyPath != null) opts.keyPath = store.keyPath;
+                var os = db.createObjectStore(store.name, opts);
+                (store.indexes || []).forEach(function (idx) {
+                  os.createIndex(idx.name, idx.keyPath, { unique: !!idx.unique, multiEntry: !!idx.multiEntry });
+                });
+              });
+            };
+            req.onsuccess = function () { writeStores(req.result, info, false).then(resolve, reject); };
+          };
+        });
+      }
+      function restoreDB(info) {
+        if (!info || typeof info.name !== "string" || !info.name) return Promise.reject(new Error("That file is not a game hub save."));
+        return new Promise(function (resolve, reject) {
+          var req = indexedDB.open(info.name);
+          req.onerror = function () { reject(req.error || new Error("Could not open " + info.name)); };
+          req.onsuccess = function () {
+            var db = req.result;
+            var checked = { match: false, tx: null };
+            try { checked = sameSchema(db, info); } catch (e) { checked = { match: false, tx: null }; }
+            if (checked.match) {
+              writeStores(db, info, true).then(resolve, reject);
+              return;
+            }
+            var started = false;
+            var go = function () {
+              if (started) return;
+              started = true;
+              try { db.close(); } catch (e) {}
+              replaceDatabase(info).then(resolve, reject);
+            };
+            if (checked.tx) {
+              checked.tx.oncomplete = go;
+              checked.tx.onerror = go;
+              checked.tx.onabort = go;
+            } else go();
+          };
+        });
+      }
+      function applyLocal(local) {
+        Object.keys(local).forEach(function (key) {
+          if (typeof local[key] !== "string") return;
+          localStorage.setItem(key, local[key]);
+        });
+      }
+      document.getElementById("save-export").addEventListener("click", function () { startExport(false); });
+      document.getElementById("save-import").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (!file || busy) return;
+        busy = true;
+        say("Loading the file…");
+        file.text().then(function (text) {
+          var pack = JSON.parse(text);
+          if (!pack || pack.kind !== "ultimate-game-hub-saves") throw new Error("That file is not a game hub save.");
+          if (pack.localStorage && (typeof pack.localStorage !== "object" || Array.isArray(pack.localStorage))) throw new Error("That file is not a game hub save.");
+          if (pack.indexedDB && !Array.isArray(pack.indexedDB)) throw new Error("That file is not a game hub save.");
+          var databases = pack.indexedDB || [];
+          var chain = Promise.resolve();
+          databases.forEach(function (info) {
+            chain = chain.then(function () { return restoreDB(info); });
+          });
+          return chain.then(function () {
+            applyLocal(pack.localStorage || {});
+            say("Saves loaded. Reloading…");
+            setTimeout(function () { location.reload(); }, 700);
+          });
+        }).catch(function (err) {
+          say("Could not load that file. " + (err && err.message ? err.message : ""));
+        }).then(function () { busy = false; });
+      });
+      document.getElementById("save-remind-go").addEventListener("click", function () { startExport(false); });
+      document.getElementById("save-remind-x").addEventListener("click", snooze);
+      var autoSelect = document.getElementById("save-auto");
+      autoSelect.value = autoMode();
+      autoSelect.addEventListener("change", function () {
+        var next = autoSelect.value;
+        if (["off", "open", "day", "5"].indexOf(next) < 0) next = "off";
+        try { localStorage.setItem(AUTO_MODE, next); } catch (e) {}
+        if (next === "off") {
+          say("Auto download is off. A reminder still shows once a day.");
+          return;
+        }
+        if (next === "open" || due("tick")) startExport(true);
+        else say(next === "day" ? "A save file will download once a day." : "A save file will download every 5 minutes while this page is open.");
+      });
+      window.addEventListener("pageshow", function () {
+        if (due("load") || due("tick")) setTimeout(function () { startExport(true); }, 800);
+      });
+      setInterval(function () {
+        if (due("tick")) startExport(true);
+      }, 60 * 1000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && due("tick")) startExport(true);
+      });
+      var lastRemind = 0;
+      try { lastRemind = Number(localStorage.getItem(REMIND_KEY) || 0); } catch (e) {}
+      if (autoMode() === "off" && (!lastRemind || Date.now() - lastRemind >= EVERY)) {
+        setTimeout(function () { remind.hidden = false; }, 1500);
+      }
+    })();
+
+
+  </script>
+</body>
+</html>

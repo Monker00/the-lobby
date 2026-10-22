@@ -17,6 +17,12 @@ Delete the other copies of this hub (the 2nd and 3rd). `astral-beacon-hs7d` and 
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 
+## Source
+
+The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, and `.herenow/proxy.json`.
+
+On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
+
 ## Project
 
 TODO: One sentence on what this project is, who it is for, and the stack it uses.

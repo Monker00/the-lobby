@@ -1,0 +1,12 @@
+{
+  "proxies": {
+    "/nq-live/*": {
+      "upstream": "https://netquel.com",
+      "headers": {
+        "Origin": "https://netquel.com",
+        "Referer": "https://netquel.com/"
+      },
+      "rateLimit": "500/minute/ip"
+    }
+  }
+}

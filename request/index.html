@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a game · Ultimate Game Hub</title>
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="dark">
+  <script>
+    /* =====================================================================
+       GOOGLE FORM CONFIG  (fill these in to turn requests on)
+       - FORM_ACTION_URL: the form's .../formResponse URL
+         (a .../viewform URL is fine too, it gets rewritten to formResponse)
+       - ENTRY_*: the "entry.NNNNNNNNN" field ids (see NOTES.md, "Request page")
+       Leave FORM_ACTION_URL or ENTRY_GAME empty and the page says
+       "Requests aren't connected yet" instead of sending anything.
+       ===================================================================== */
+    var FORM_CONFIG = {
+      FORM_ACTION_URL: "https://docs.google.com/forms/d/e/1FAIpQLScBByAg7CJkp75sYxnMP0AaRAKBSNhnIEPdMuzP7h7rMpx_4g/formResponse",
+      ENTRY_GAME:      "entry.798968186",   // "Game name" (required)
+      ENTRY_NAME:      "entry.630709607",   // "Your name"
+      ENTRY_INDOC:     "entry.710032257"    // "In doc?"  ("Yes: <doc title>" or "No")
+    };
+  </script>
+  <style>
+    :root {
+      --bg:#0b0d12; --bg2:#10131a; --card:#151922; --card2:#1a1f2a; --line:#252b38; --line2:#323a4b;
+      --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --focus:#7aa7ff;
+      --ok:#34d399; --no:#f87171; --warn:#fbbf24; --hub:#60a5fa;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing:border-box; }
+    html { -webkit-text-size-adjust:100%; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font);
+           -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    .wrap { max-width:760px; margin:0 auto; padding:0 22px; }
+
+    /* ---------- hero (same look as the hub home) ---------- */
+    .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+            background:
+              radial-gradient(900px 380px at 12% -10%, rgba(99,102,241,.28), transparent 60%),
+              radial-gradient(700px 360px at 92% 0%, rgba(236,72,153,.18), transparent 60%),
+              radial-gradient(600px 300px at 55% 120%, rgba(34,211,238,.12), transparent 60%),
+              var(--bg2); }
+    .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+                   background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                                    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+                   background-size:36px 36px; mask-image:linear-gradient(to bottom, #000 30%, transparent);
+                   -webkit-mask-image:linear-gradient(to bottom, #000 30%, transparent); }
+    .hero .wrap { position:relative; z-index:1; padding-top:28px; padding-bottom:26px; }
+    .back { display:inline-flex; align-items:center; gap:6px; font:600 13px var(--font); color:var(--soft); text-decoration:none;
+            padding:5px 11px; border-radius:999px; border:1px solid var(--line2); background:rgba(15,18,25,.6); }
+    .back:hover { color:#fff; border-color:#4b5670; }
+    .back svg { width:12px; height:12px; }
+    h1 { margin:18px 0 6px; font-size:clamp(28px, 5vw, 42px); line-height:1.08; font-weight:800; letter-spacing:-.02em;
+         background:linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #f9a8d4 100%); -webkit-background-clip:text; background-clip:text;
+         color:transparent; }
+    .tagline a { color:#93c5fd; }
+    .tagline { margin:0; color:var(--soft); font-size:clamp(15px, 1.8vw, 16.5px); }
+
+    /* ---------- form panel ---------- */
+    main.wrap { padding-top:26px; padding-bottom:40px; }
+    .panel { background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    label.lbl { display:block; font:600 13px var(--font); color:var(--soft); margin:0 0 7px; }
+    label.lbl .opt { color:var(--muted); font-weight:500; }
+    .field { position:relative; margin-bottom:16px; }
+    .field input { width:100%; height:46px; padding:0 14px; border-radius:10px; border:1px solid var(--line2);
+                   background:#0f1219; color:var(--text); font:15px var(--font); outline:none; transition:border-color .15s, box-shadow .15s; }
+    .field input::placeholder { color:#6b7385; }
+    .field input:focus { border-color:var(--focus); box-shadow:0 0 0 3px rgba(122,167,255,.2); }
+    #game { height:52px; font-size:17px; padding-left:42px; }
+    .inp { position:relative; }
+    .inp .ico { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none; }
+
+    /* ---------- live check ---------- */
+    .check { margin:-4px 0 18px; min-height:24px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; font-size:14px; }
+    .pill { display:inline-flex; align-items:center; gap:6px; font:700 12px var(--font); letter-spacing:.04em; text-transform:uppercase;
+            padding:4px 10px; border-radius:999px; border:1px solid; white-space:nowrap; }
+    .pill .d { width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; }
+    .pill.ok  { color:#6ee7b7; background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.4); }
+    .pill.no  { color:#fca5a5; background:rgba(248,113,113,.12); border-color:rgba(248,113,113,.4); }
+    .pill.hub { color:#93c5fd; background:rgba(96,165,250,.12); border-color:rgba(96,165,250,.4); }
+    .pill.idle{ color:var(--muted); background:#141821; border-color:var(--line2); }
+    .names { color:var(--text); font-weight:600; }
+    .names .more { color:var(--muted); font-weight:500; }
+    .sec { font:600 10.5px var(--font); color:#b8c0d0; background:#1f2532; border:1px solid var(--line2); border-radius:5px; padding:1px 6px;
+           margin-left:4px; vertical-align:1px; white-space:nowrap; }
+    .play { display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:8px; text-decoration:none;
+            font:700 12.5px var(--font); color:#fff; background:linear-gradient(135deg, #3b82f6, #8b5cf6); }
+    .play:hover { filter:brightness(1.12); }
+    .play svg { width:10px; height:10px; }
+    .close-h { font-size:12.5px; color:var(--muted); margin:12px 0 7px; }
+    .sugs { display:flex; flex-wrap:wrap; gap:7px; }
+    .sug { display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line2);
+           background:#121620; color:var(--soft); font:500 13px var(--font); cursor:pointer; transition:border-color .15s, color .15s; }
+    .sug:hover { border-color:#6366f1; color:#fff; }
+    .sug .sec { margin-left:2px; }
+    .hint { color:var(--muted); font-size:13px; }
+
+    /* ---------- submit + messages ---------- */
+    .actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .btn { height:44px; padding:0 22px; border:0; border-radius:10px; cursor:pointer; font:700 15px var(--font); color:#fff;
+           background:linear-gradient(135deg, #6366f1, #a855f7); box-shadow:0 6px 18px -6px rgba(129,90,246,.6); transition:filter .15s, transform .15s; }
+    .btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+    .btn:disabled { opacity:.55; cursor:default; transform:none; filter:none; }
+    .btn:focus-visible, .sug:focus-visible, .back:focus-visible, .play:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+    .msg { display:none; margin-top:16px; padding:12px 14px; border-radius:10px; font-size:14px; border:1px solid; }
+    .msg.show { display:block; }
+    .msg.ok   { color:#a7f3d0; background:rgba(52,211,153,.10); border-color:rgba(52,211,153,.35); }
+    .msg.warn { color:#fde68a; background:rgba(251,191,36,.10); border-color:rgba(251,191,36,.35); }
+    .msg.err  { color:#fecaca; background:rgba(248,113,113,.10); border-color:rgba(248,113,113,.35); }
+    .meta { margin-top:18px; color:#6c7488; font-size:12.5px; }
+    kbd { font:11px var(--mono); background:#1d2230; border:1px solid #343c50; border-bottom-width:2px; border-radius:5px; padding:1px 5px; color:#d8deea; }
+    #hub-back { position:fixed; left:4px; bottom:3px; z-index:20; font:11px sans-serif; color:rgba(255,255,255,.55); text-decoration:none;
+                background:rgba(0,0,0,.25); padding:1px 5px; border-radius:3px; }
+    @media (max-width:640px) { .wrap { padding:0 14px; } .panel { padding:16px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="../"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7.5 2L3.5 6l4 4"/></svg>All games</a>
+      <h1>Request a game</h1>
+      <p class="tagline">Type the game you want. You'll see right away if it's in the game stash doc or already in the hub. For a change to a game that's already here, like touch controls or pausing when you leave the tab, <a href="../suggest/">suggest an idea</a>.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form class="panel" id="form" novalidate autocomplete="off">
+      <div class="field">
+        <label class="lbl" for="game">Game name</label>
+        <div class="inp">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="game" name="game" type="text" maxlength="120" placeholder="e.g. Kour.io, Hollow Knight, Pokemon Emerald" spellcheck="false" required>
+        </div>
+      </div>
+
+      <div class="check" id="check" aria-live="polite">
+        <div class="row"><span class="pill idle"><span class="d"></span>Start typing</span><span class="hint">Checks as you type. Small typos are fine.</span></div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="who">Your name <span class="opt">(optional)</span></label>
+        <input id="who" name="who" type="text" maxlength="60" placeholder="So we know who asked">
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="submit" type="submit">Submit request</button>
+        <span class="hint">Press <kbd>Enter</kbd> to send</span>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="meta" id="meta"></div>
+    </form>
+  </main>
+
+  <a id="hub-back" href="../">all games</a>
+
+  <script src="doc-games.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var DOC = window.DOC_GAMES || [], META = window.DOC_META || {}, HUB = window.HUB_GAMES || [];
+    var IN_DOC = 0.84;      // score needed to say "In the doc"
+    var CLOSE = 0.45;       // score needed to show as a close match
+    var IN_HUB = 0.84, NEAR_HUB = 0.62;
+
+    /* ---------- text normalising ---------- */
+    var ROMAN = { ii:"2", iii:"3", iv:"4", vi:"6", vii:"7", viii:"8", ix:"9" };
+    var STOP = { the:1, of:1, a:1, an:1, and:1, vs:1, game:1, games:1, in:1, to:1, "for":1 };
+    // Short names the doc (and players) use. Matching tries both the short and the long form.
+    var ABBR = { fnaf:"five nights at freddys", fnf:"friday night funkin", gta:"grand theft auto", pvz:"plants vs zombies",
+                 btd:"bloons td", smb:"super mario bros", btts:"big tower tiny square", ffaf:"five fights at freddies",
+                 cod:"call of duty", botw:"breath of the wild", loz:"legend of zelda", sm64:"super mario 64",
+                 mk:"mortal kombat", sf:"street fighter", kof:"king of fighters", ddlc:"doki doki literature club",
+                 ovo:"ovo", bfdi:"battle for dream island", tboi:"binding of isaac" };
+    function expand(tok) {
+      var out = [], hit = false;
+      tok.forEach(function (t) { if (ABBR[t] && ABBR[t] !== t) { hit = true; out = out.concat(ABBR[t].split(" ")); } else out.push(t); });
+      return hit ? out : null;
+    }
+    function fold(s) {
+      s = String(s || "");
+      if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+      return s.toLowerCase().replace(/&/g, " and ").replace(/['\u2019\u2018`\u00b4]/g, "");
+    }
+    function tokens(s) {
+      return fold(s).split(/[^a-z0-9]+/).filter(Boolean).map(function (t) { return ROMAN[t] || t; });
+    }
+    function lev(a, b, max) {             // Levenshtein distance with early exit above max
+      var m = a.length, n = b.length;
+      if (Math.abs(m - n) > max) return max + 1;
+      var prev = new Array(n + 1), cur = new Array(n + 1), i, j;
+      for (j = 0; j <= n; j++) prev[j] = j;
+      for (i = 1; i <= m; i++) {
+        cur[0] = i; var best = i;
+        for (j = 1; j <= n; j++) {
+          var c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+          if (cur[j] < best) best = cur[j];
+        }
+        if (best > max) return max + 1;
+        var t = prev; prev = cur; cur = t;
+      }
+      return prev[n];
+    }
+    function prep(name, aliasStr, extra) {
+      var tok = tokens(name);
+      var o = { name: name, tok: tok, key: tok.join(""), keys: [tok.join("")] };
+      if (aliasStr) aliasStr.split(" ").forEach(function (a) { if (a && o.keys.indexOf(a) < 0) o.keys.push(a); });
+      var ex = expand(tok);
+      if (ex) o.alt = { tok: ex, keys: [ex.join("")] };        // e.g. "FNAF 2" also as "five nights at freddys 2"
+      for (var k in extra) o[k] = extra[k];
+      return o;
+    }
+
+    /* ---------- scoring: 1 = exact, ~0.85+ = same game, lower = related ---------- */
+    function tokScore(qt, e, lenient) {
+      var qw = qt.filter(function (t) { return !STOP[t]; });
+      if (!qw.length) qw = qt;
+      if (!qw.length) return 0;
+      var sum = 0, used = {};
+      for (var i = 0; i < qw.length; i++) {
+        var q = qw[i], best = 0, bj = -1;
+        for (var j = 0; j < e.tok.length; j++) {
+          var t = e.tok[j], s = 0;
+          if (t === q) s = 1;
+          else if (q.length >= 3 && t.indexOf(q) === 0) s = 0.9;                      // typing in progress
+          else {
+            var allow = Math.min(q.length, t.length) >= 8 ? 2 : Math.min(q.length, t.length) >= 5 ? 1 : 0;
+            if (allow) {
+              var d = lev(q, t, allow);
+              if (d <= allow) s = 1 - 1.2 * d / Math.max(q.length, t.length);          // typo
+            }
+          }
+          if (s > best) { best = s; bj = j; }
+        }
+        if (bj >= 0) used[bj] = 1;
+        sum += best;
+      }
+      var cover = sum / qw.length;
+      if (cover < 0.5) return cover * 0.6;
+      var ew = 0, eu = 0;
+      for (var k = 0; k < e.tok.length; k++) { if (!STOP[e.tok[k]]) { ew++; if (used[k]) eu++; } }
+      var ratio = ew ? eu / ew : 1;
+      return cover * (lenient ? 0.85 + 0.15 * ratio : 0.75 + 0.25 * ratio);
+    }
+    function score(qk, qt, e, lenient, qx) {
+      var s = score1(qk, qt, e, lenient);
+      if (s < 1 && e.alt) s = Math.max(s, score1(qk, qt, e.alt, lenient));
+      if (s < 1 && qx) s = Math.max(s, score1(qx.join(""), qx, e, lenient));
+      return s;
+    }
+    function score1(qk, qt, e, lenient) {
+      if (qk.length < 2) return 0;
+      var s = 0;
+      for (var i = 0; i < e.keys.length; i++) {
+        var k = e.keys[i];
+        if (k === qk) return 1;
+        if (qk.length >= 3 && k.indexOf(qk) === 0) s = Math.max(s, 0.6 + 0.4 * qk.length / k.length);
+        else if (qk.length >= 4 && k.indexOf(qk) > 0) s = Math.max(s, 0.5 + 0.3 * qk.length / k.length);
+        var L = Math.max(qk.length, k.length), max = Math.min(3, Math.floor(L / 5));
+        if (max >= 1) {                                                            // whole-name typo check
+          var d = lev(qk, k, max);
+          if (d <= max) s = Math.max(s, 1 - d / L);
+        }
+      }
+      return Math.max(s, tokScore(qt, e, lenient));
+    }
+
+    /* ---------- data ---------- */
+    var docList = DOC.map(function (r) { return prep(r[0], r[2], { sec: r[1] }); });
+    var hubList = [];
+    function setHub(list) {
+      hubList = list.map(function (h) { return prep(h.name, "", { href: h.href, alias: tokens(h.alias || "") }); });
+    }
+    setHub(HUB);
+    // Refresh the hub list from the live home page, so new cards count without rerunning the build script.
+    try {
+      if (window.fetch && window.DOMParser && location.protocol !== "file:") {
+        fetch("../", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+          if (!t) return;
+          var d = new DOMParser().parseFromString(t, "text/html"), out = [];
+          Array.prototype.forEach.call(d.querySelectorAll("article.card"), function (c) {
+            var a = c.querySelector("h2 a");
+            if (a) out.push({ name: a.textContent.trim(), href: a.getAttribute("href"), alias: c.getAttribute("data-name") || "" });
+          });
+          if (out.length) { setHub(out); run(); }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+
+    function rank(list, qk, qt, lenient) {
+      var out = [], qx = expand(qt);
+      for (var i = 0; i < list.length; i++) {
+        var s = score(qk, qt, list[i], lenient, qx);
+        if (lenient && list[i].alias && list[i].alias.length) {          // hub cards also have search words (data-name)
+          var hitAll = qt.length && qt.every(function (q) { return STOP[q] || list[i].alias.indexOf(q) >= 0; });
+          if (hitAll) s = Math.max(s, 0.7);
+        }
+        if (s >= CLOSE) out.push({ e: list[i], s: s });
+      }
+      out.sort(function (a, b) { return b.s - a.s || a.e.name.length - b.e.name.length || (a.e.name < b.e.name ? -1 : 1); });
+      return out;
+    }
+
+    /* ---------- UI ---------- */
+    var $ = function (id) { return document.getElementById(id); };
+    var game = $("game"), who = $("who"), check = $("check"), msg = $("msg"), btn = $("submit"), form = $("form");
+    var last = { inDoc: null, value: "" };
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+    function secTag(e) { return e.sec ? ' <span class="sec">' + esc(e.sec) + "</span>" : ""; }
+
+    function evaluate(v) {
+      var qt = tokens(v), qk = qt.join("");
+      var docHits = rank(docList, qk, qt, false), hubHits = rank(hubList, qk, qt, true);
+      var top = docHits.length ? docHits[0].s : 0;
+      var matched = top >= IN_DOC ? docHits.filter(function (h) { return h.s >= IN_DOC && h.s >= top - 0.12; }) : [];
+      var hubIn = hubHits.filter(function (h) { return h.s >= IN_HUB; });
+      var hubNear = hubIn.length ? [] : hubHits.filter(function (h) { return h.s >= NEAR_HUB; });
+      var primary = matched.filter(function (h) { return top === 1 ? h.s === 1 : h.s >= top - 0.04; }).slice(0, 3);
+      var shown = {}; primary.forEach(function (h) { shown[h.e.name] = 1; });
+      var also = matched.filter(function (h) { return !shown[h.e.name]; });
+      var alsoSet = {}; also.forEach(function (h) { alsoSet[h.e.name] = 1; });
+      var close = also.concat(docHits.filter(function (h) { return !shown[h.e.name] && !alsoSet[h.e.name]; })).slice(0, 5);
+      return { qk: qk, matched: primary, also: also, close: close, hubIn: hubIn.slice(0, 3), hubNear: hubNear.slice(0, 3) };
+    }
+
+    function render() {
+      var v = game.value.trim();
+      if (tokens(v).join("").length < 2) {
+        last = { inDoc: null, value: v };
+        check.innerHTML = '<div class="row"><span class="pill idle"><span class="d"></span>Start typing</span><span class="hint">Checks as you type. Small typos are fine.</span></div>';
+        return;
+      }
+      var r = evaluate(v), h = "";
+      if (r.matched.length) {
+        var names = r.matched.map(function (m) { return esc(m.e.name) + secTag(m.e); }).join(", ");
+        h += '<div class="row"><span class="pill ok"><span class="d"></span>In the doc</span><span class="names">' + names + "</span></div>";
+      } else {
+        h += '<div class="row"><span class="pill no"><span class="d"></span>Not in the doc</span><span class="hint">No game in the stash doc matches that name.</span></div>';
+      }
+      if (r.hubIn.length || r.hubNear.length) {
+        var list = r.hubIn.length ? r.hubIn : r.hubNear;
+        h += '<div class="row"><span class="pill hub"><span class="d"></span>' + (r.hubIn.length ? "Already in the hub" : "Similar in the hub") + "</span>" +
+             list.map(function (m) {
+               return '<span class="names">' + esc(m.e.name) + '</span> <a class="play" href="../' + esc(m.e.href) + '"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a>';
+             }).join(" ") + "</div>";
+      }
+      if (r.close.length) {
+        h += '<div class="close-h">' + (r.also.length ? "Also in the doc (" + r.also.length + ")" : r.matched.length ? "Other close matches" : "Did you mean") + '</div><div class="sugs">' +
+             r.close.map(function (m) { return '<button type="button" class="sug" data-name="' + esc(m.e.name) + '">' + esc(m.e.name) + secTag(m.e) + "</button>"; }).join("") + "</div>";
+      }
+      check.innerHTML = h;
+      last = { inDoc: r.matched.length ? r.matched[0].e.name : "", value: v, result: r };
+    }
+
+    var timer = 0;
+    game.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 70); hideMsg(); });
+    check.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".sug") : null;
+      if (!b) return;
+      game.value = b.getAttribute("data-name"); render(); game.focus();
+    });
+
+    function showMsg(kind, html) { msg.className = "msg show " + kind; msg.innerHTML = html; }
+    function hideMsg() { if (!/ok/.test(msg.className)) msg.className = "msg"; }
+    function configured() {
+      return !!(FORM_CONFIG.FORM_ACTION_URL && FORM_CONFIG.ENTRY_GAME);
+    }
+    function actionUrl() {
+      return String(FORM_CONFIG.FORM_ACTION_URL).trim().replace(/\/viewform.*$/, "/formResponse");
+    }
+    function entryName(x) { x = String(x || "").trim(); return !x ? "" : /^entry\./.test(x) ? x : "entry." + x; }
+
+    function postIframe(url, fields) {        // fallback when fetch isn't available
+      return new Promise(function (resolve) {
+        var name = "gf" + Date.now(), ifr = document.createElement("iframe"), f = document.createElement("form");
+        ifr.name = name; ifr.style.display = "none"; f.style.display = "none";
+        f.method = "POST"; f.action = url; f.target = name;
+        Object.keys(fields).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = fields[k]; f.appendChild(i); });
+        ifr.onload = function () { setTimeout(function () { ifr.remove(); f.remove(); }, 1000); resolve(); };
+        document.body.appendChild(ifr); document.body.appendChild(f); f.submit();
+        setTimeout(resolve, 4000);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = game.value.trim();
+      if (!v) { showMsg("err", "Type a game name first."); game.focus(); return; }
+      if (last.value !== v) render();
+      if (!configured()) {
+        showMsg("warn", "<strong>Requests aren't connected yet.</strong> Nothing was sent for <em>" + esc(v) + "</em>. Check back soon.");
+        return;
+      }
+      var inDocText = last.inDoc ? "Yes: " + last.inDoc : "No";
+      var fields = {};
+      fields[entryName(FORM_CONFIG.ENTRY_GAME)] = v;
+      if (FORM_CONFIG.ENTRY_NAME) fields[entryName(FORM_CONFIG.ENTRY_NAME)] = who.value.trim();
+      if (FORM_CONFIG.ENTRY_INDOC) fields[entryName(FORM_CONFIG.ENTRY_INDOC)] = inDocText;
+      btn.disabled = true; btn.textContent = "Sending…";
+      var body = new URLSearchParams(); Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });
+      var p = window.fetch
+        ? fetch(actionUrl(), { method: "POST", mode: "no-cors", body: body })      // opaque reply; a resolved promise means it went out
+        : postIframe(actionUrl(), fields);
+      p.then(function () {
+        showMsg("ok", "<strong>Thanks!</strong> Your request for <em>" + esc(v) + "</em> was sent.");
+        form.reset(); render();
+      }).catch(function () {
+        showMsg("err", "<strong>Couldn't send the request.</strong> Google Forms may be blocked on this network. Try again later.");
+      }).then(function () {
+        setTimeout(function () { btn.disabled = false; btn.textContent = "Submit request"; }, 1500);
+      });
+    });
+
+    function run() { if (game.value.trim()) render(); }
+    $("meta").textContent = "Checking against " + (META.count || docList.length).toLocaleString() + " games from the stash doc" +
+      (META.generated ? " (list updated " + META.generated.split(" ")[0] + ")" : "") + " and " + hubList.length + " games in the hub.";
+    var qp = /[?&]q=([^&]*)/.exec(location.search);
+    if (qp) { try { game.value = decodeURIComponent(qp[1].replace(/\+/g, " ")); } catch (e) {} }
+    run();
+    game.focus();
+    window.__requestCheck = function (v) { var r = evaluate(v); return {
+      inDoc: r.matched.map(function (m) { return m.e.name + " (" + m.s.toFixed(2) + ")"; }),
+      close: r.close.map(function (m) { return m.e.name + " (" + m.s.toFixed(2) + ")"; }),
+      hub: r.hubIn.map(function (m) { return m.e.name; }), hubNear: r.hubNear.map(function (m) { return m.e.name; }) }; };
+  })();
+  </script>
+</body>
+</html>
