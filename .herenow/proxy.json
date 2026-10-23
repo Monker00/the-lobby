@@ -7,6 +7,14 @@
         "Referer": "https://netquel.com/"
       },
       "rateLimit": "500/minute/ip"
+    },
+    "/venge/files/*": {
+      "upstream": "https://venge.io/files",
+      "headers": {
+        "Origin": "https://venge.io",
+        "Referer": "https://venge.io/"
+      },
+      "rateLimit": "5000/minute/ip"
     }
   }
 }
