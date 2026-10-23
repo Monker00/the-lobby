@@ -5,7 +5,7 @@ Pages for the game hub. The site people open is on here.now. Game builds stay on
 ## Live sites
 
 - https://blissful-halo-5ara.here.now/
-- https://brisk-trellis-3vrg.here.now/
+- https://ground-quiche-t39f.here.now/
 
 ## In this repository
 
@@ -16,4 +16,4 @@ Pages for the game hub. The site people open is on here.now. Game builds stay on
 
 ## Updates
 
-Publish the full site to both here.now addresses, then commit the same hub pages here. Leave game files and credentials out of git.
+Publish the full site to both here.now addresses, then commit the same hub pages here. Leave game files and credentials out of git. Sites in the BLOCKED folder stay where they are.

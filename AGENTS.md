@@ -6,14 +6,14 @@ The copy at the repository root applies to the whole project. An `AGENTS.md` ins
 
 ## Hosting
 
-The game hub is published on here.now. Securly blocked the original address, so the hub was duplicated. Four copies exist. Keep two of them, and delete the rest.
+The game hub is published on here.now. Some addresses were blocked, so the hub was duplicated. Sites filed in the BLOCKED folder are old blocked copies. Do not publish to them, and do not delete them. `brisk-trellis-3vrg` is in that folder.
 
 On every update, publish the same full site to both of these and leave both up:
 
 - Original: `blissful-halo-5ara` at https://blissful-halo-5ara.here.now/
-- Current, the 4th copy: `brisk-trellis-3vrg` at https://brisk-trellis-3vrg.here.now/ (here.now names this site Brisk Trellis). If a newer copy replaces it, look that site up with `GET /api/v1/publishes` instead of guessing a slug.
+- Current: `ground-quiche-t39f` at https://ground-quiche-t39f.here.now/ (here.now names this site Ground Quiche). If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED.
 
-Delete the other copies of this hub (the 2nd and 3rd). `astral-beacon-hs7d` and `sentient-cobble-3gem` were those extra copies and have been deleted. Do not delete the original blissful-halo site or the current Brisk Trellis site. If a newer copy becomes the one people use, write its slug here, keep publishing to that copy and to blissful-halo, and delete the copies that are no longer current.
+`astral-beacon-hs7d` and `sentient-cobble-3gem` were extra copies and have been deleted. Do not delete the original blissful-halo site or Ground Quiche. If a newer copy becomes the one people use, write its slug here and keep publishing to that copy and to blissful-halo.
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 
