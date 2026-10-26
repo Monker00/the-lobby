@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bloxd.io</title>
+<meta name="description" content="Bloxd.io on the hub. Block games with other players, including bedwars, and a party code for your own lobby.">
+<link rel="icon" href="/bloxd/live/favicon.svg">
+<link rel="stylesheet" href="/bloxd/live/static/css/bvxepi.main.0655b0fc.css">
+<style>
+html, body { margin:0; height:100%; background:#0e1116; }
+#hub-back {
+  position:fixed; left:4px; bottom:3px; z-index:80; font:11px sans-serif;
+  color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45);
+  padding:1px 5px; border-radius:3px;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<a id="hub-back" href="../">All games</a>
+<script src="boot.js"></script>
+<script src="client.js"></script>
+<script>document.getElementById("hub-back").href = new URL("../", location.href).href;</script>
+</body>
+</html>

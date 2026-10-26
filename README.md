@@ -5,7 +5,9 @@ Pages for the game hub. The site people open is on here.now. Game builds stay on
 ## Live sites
 
 - https://blissful-halo-5ara.here.now/
-- https://ground-quiche-t39f.here.now/
+- https://mindful-coral-w5ng.here.now/
+
+Ground Quiche (`ground-quiche-t39f`) is an older copy in the BLOCKED folder. Leave it up, and publish new updates to the two sites above.
 
 ## In this repository
 

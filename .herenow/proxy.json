@@ -15,6 +15,326 @@
         "Referer": "https://venge.io/"
       },
       "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/live/*": {
+      "upstream": "https://bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/cdn/*": {
+      "upstream": "https://cdn.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/pack/*": {
+      "upstream": "https://raw.githubusercontent.com",
+      "headers": {
+        "Origin": "https://raw.githubusercontent.com",
+        "Referer": "https://raw.githubusercontent.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s1/*": {
+      "upstream": "https://static1.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s2/*": {
+      "upstream": "https://static2.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s3/*": {
+      "upstream": "https://static3.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s4/*": {
+      "upstream": "https://static4.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s5/*": {
+      "upstream": "https://static5.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s6/*": {
+      "upstream": "https://static6.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s7/*": {
+      "upstream": "https://static7.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/s8/*": {
+      "upstream": "https://static8.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc1/*": {
+      "upstream": "https://social1.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc2/*": {
+      "upstream": "https://social2.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc3/*": {
+      "upstream": "https://social3.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc4/*": {
+      "upstream": "https://social4.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc5/*": {
+      "upstream": "https://social5.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc6/*": {
+      "upstream": "https://social6.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc7/*": {
+      "upstream": "https://social7.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc8/*": {
+      "upstream": "https://social8.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc9/*": {
+      "upstream": "https://social9.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc10/*": {
+      "upstream": "https://social10.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc11/*": {
+      "upstream": "https://social11.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc12/*": {
+      "upstream": "https://social12.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc13/*": {
+      "upstream": "https://social13.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc14/*": {
+      "upstream": "https://social14.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc15/*": {
+      "upstream": "https://social15.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc16/*": {
+      "upstream": "https://social16.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc17/*": {
+      "upstream": "https://social17.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc18/*": {
+      "upstream": "https://social18.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc19/*": {
+      "upstream": "https://social19.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc20/*": {
+      "upstream": "https://social20.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc21/*": {
+      "upstream": "https://social21.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc22/*": {
+      "upstream": "https://social22.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc23/*": {
+      "upstream": "https://social23.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc24/*": {
+      "upstream": "https://social24.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc25/*": {
+      "upstream": "https://social25.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc26/*": {
+      "upstream": "https://social26.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc27/*": {
+      "upstream": "https://social27.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc28/*": {
+      "upstream": "https://social28.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/bloxd/soc29/*": {
+      "upstream": "https://social29.bloxd.io",
+      "headers": {
+        "Origin": "https://bloxd.io",
+        "Referer": "https://bloxd.io/"
+      },
+      "rateLimit": "5000/minute/ip"
     }
   }
 }
