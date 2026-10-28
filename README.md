@@ -1,13 +1,13 @@
-# Ultimate Game Hub
+# The Lobby
 
 Pages for the game hub. The site people open is on here.now. Game builds stay on those live sites and are not stored in this repository.
 
 ## Live sites
 
 - https://blissful-halo-5ara.here.now/
-- https://mindful-coral-w5ng.here.now/
+- https://placid-sketch-6w2m.here.now/
 
-Ground Quiche (`ground-quiche-t39f`) is an older copy in the BLOCKED folder. Leave it up, and publish new updates to the two sites above.
+Mindful Coral (`mindful-coral-w5ng`) and Ground Quiche (`ground-quiche-t39f`) are older copies in the BLOCKED folder. Leave them up, and publish new updates to the two sites above.
 
 ## In this repository
 

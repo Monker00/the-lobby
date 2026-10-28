@@ -11,10 +11,10 @@ The game hub is published on here.now. Some addresses were blocked, so the hub w
 On every update, publish the same full site to both of these and leave both up:
 
 - Original: `blissful-halo-5ara` at https://blissful-halo-5ara.here.now/
-- Current: `mindful-coral-w5ng` at https://mindful-coral-w5ng.here.now/ If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED.
-- If one of the current sites has been moved to the BLOCKED folder during an update and there is no other ultimate game hub besides blissful-halo, update blissful-halo and then duplicate the site so there is a new fully updated current one.
+- Current: `placid-sketch-6w2m` at https://placid-sketch-6w2m.here.now/ If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED.
+- If one of the current sites has been moved to the BLOCKED folder during an update and there is no other copy of this hub besides blissful-halo, update blissful-halo and then duplicate the site so there is a new fully updated current one.
 
-`ground-quiche-t39f` (Ground Quiche) and `placid-koan-grw3` are in the BLOCKED folder, along with `brisk-trellis-3vrg`. Do not publish to them, and do not delete them. `astral-beacon-hs7d` and `sentient-cobble-3gem` were extra copies and have been deleted. Do not delete the original blissful-halo site, Ground Quiche, or mindful-coral. If a newer copy becomes the one people use, write its slug here and keep publishing to that copy and to blissful-halo.
+`mindful-coral-w5ng`, `ground-quiche-t39f` (Ground Quiche), `placid-koan-grw3`, `liminal-fable-634p`, and `brisk-trellis-3vrg` are in the BLOCKED folder. Do not publish to them, and do not delete them. `astral-beacon-hs7d` and `sentient-cobble-3gem` were extra copies and have been deleted. Do not delete the original blissful-halo site, Ground Quiche, mindful-coral, or placid-sketch. If a newer copy becomes the one people use, write its slug here and keep publishing to that copy and to blissful-halo.
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 

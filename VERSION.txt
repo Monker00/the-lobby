@@ -1,3 +1,5 @@
+the heading at the top of the home page is the lobby.
+
 bloxd.io is on the hub, the current build. block games with other people, including bedwars, and a party code for your own lobby.
 
 venge.io is on the hub, the current build. move, shoot, and play matches with other people.
