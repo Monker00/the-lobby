@@ -5,9 +5,9 @@ Pages for the game hub. The site people open is on here.now. Game builds stay on
 ## Live sites
 
 - https://blissful-halo-5ara.here.now/
-- https://placid-sketch-6w2m.here.now/
+- https://earthy-vision-356z.here.now/
 
-Mindful Coral (`mindful-coral-w5ng`) and Ground Quiche (`ground-quiche-t39f`) are older copies in the BLOCKED folder. Leave them up, and publish new updates to the two sites above.
+Mindful Coral (`mindful-coral-w5ng`) and Ground Quiche (`ground-quiche-t39f`) are older copies in the BLOCKED folder. Leave them up. `placid-sketch-6w2m` is another copy that stays up. Publish new updates to blissful-halo and to the unblocked hub the user already made.
 
 ## In this repository
 
