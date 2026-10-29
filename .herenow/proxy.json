@@ -1,5 +1,13 @@
 {
   "proxies": {
+    "/twerk/cg/*": {
+      "upstream": "https://games.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/nq-live/*": {
       "upstream": "https://netquel.com",
       "headers": {
