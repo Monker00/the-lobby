@@ -1,3 +1,5 @@
+twerk race 3d has an inf coins switch on the game page. it stays on until you turn it off.
+
 twerk race 3d is on the hub, the current crazygames build. a newer build loads the next time you open it.
 
 the heading at the top of the home page is the lobby.

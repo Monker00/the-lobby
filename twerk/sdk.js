@@ -8,6 +8,9 @@
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
   }
   function noop() {}
+  function infCoins() {
+    try { return localStorage.getItem("ugh-twerk-cheat") === "1"; } catch (e) { return false; }
+  }
 
   window.CrazyGames = {
     SDK: {
@@ -28,15 +31,18 @@
       analytics: { trackOrder: noop },
       data: {
         getItem: function (key) {
+          if (key === "SoftCurrency" && infCoins()) return "999999999";
           var data = load();
           return Object.prototype.hasOwnProperty.call(data, key) ? String(data[key]) : null;
         },
         setItem: function (key, value) {
+          if (key === "SoftCurrency" && infCoins()) value = "999999999";
           var data = load();
           data[key] = String(value);
           save(data);
         },
         removeItem: function (key) {
+          if (key === "SoftCurrency" && infCoins()) return;
           var data = load();
           delete data[key];
           save(data);
