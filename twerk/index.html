@@ -52,9 +52,24 @@ html, body { margin:0; height:100%; background:#140818; overflow:hidden; color:#
     return getContext.call(this, type, attrs);
   };
   var PLAY = "https://games.crazygames.com/en_US/twerk-race-3d----fun-run-game/index.html";
+  var FILES = "https://files.crazygames.com";
+  function hubFile(url) {
+    if (typeof url !== "string" || url.indexOf(FILES) !== 0) return url;
+    return location.origin + "/twerk/files" + url.slice(FILES.length);
+  }
+  window.__twerkFile = hubFile;
+  var origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") input = hubFile(input);
+      else if (input && typeof input.url === "string" && input.url.indexOf(FILES) === 0) input = new Request(hubFile(input.url), input);
+      return origFetch.call(this, input, init);
+    };
+  }
   var desc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, "src");
   function rewriteSrc(value, el, apply) {
     if (typeof value !== "string") return apply(value);
+    value = hubFile(value);
     if (value.indexOf("sdk.crazygames.com") !== -1) {
       return apply(new URL("sdk.js", location.href).href);
     }
@@ -159,12 +174,13 @@ document.getElementById("hub-back").href = new URL("../", location.href).href;
   var xhrOpen = XMLHttpRequest.prototype.open;
   var xhrSend = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function (method, url) {
+    if (typeof url === "string" && window.__twerkFile) url = window.__twerkFile(url);
     this.__dl = String(url || "");
     return xhrOpen.apply(this, arguments);
   };
   XMLHttpRequest.prototype.send = function () {
     var xhr = this;
-    if (xhr.__dl.indexOf("crazygames.com") !== -1) {
+    if (xhr.__dl.indexOf("/twerk/files/") !== -1 || xhr.__dl.indexOf("crazygames.com") !== -1) {
       xhr.addEventListener("progress", function (e) {
         if (!e.loaded) return;
         received.set(xhr.__dl, e.loaded);
@@ -219,6 +235,13 @@ document.getElementById("hub-back").href = new URL("../", location.href).href;
     var config = loader.unityConfigOptions || {};
     if (!loader.unityLoaderUrl || !config.dataUrl || !config.codeUrl || !config.frameworkUrl) {
       throw new Error("build urls missing");
+    }
+    if (window.__twerkFile) {
+      loader.unityLoaderUrl = window.__twerkFile(loader.unityLoaderUrl);
+      config.dataUrl = window.__twerkFile(config.dataUrl);
+      config.codeUrl = window.__twerkFile(config.codeUrl);
+      config.frameworkUrl = window.__twerkFile(config.frameworkUrl);
+      if (config.streamingAssetsUrl) config.streamingAssetsUrl = window.__twerkFile(config.streamingAssetsUrl);
     }
     config.companyName = "FreePlay LLC";
     config.productName = options.gameName || "Twerk Race 3D";

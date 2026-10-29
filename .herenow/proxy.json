@@ -8,6 +8,14 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/twerk/files/*": {
+      "upstream": "https://files.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/nq-live/*": {
       "upstream": "https://netquel.com",
       "headers": {
