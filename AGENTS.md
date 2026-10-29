@@ -6,7 +6,7 @@ The copy at the repository root applies to the whole project. An `AGENTS.md` ins
 
 ## Hosting
 
-The game hub is published on here.now. Some addresses were blocked, so the hub was duplicated. Sites filed in the BLOCKED folder are old blocked copies. Do not publish to them, and do not delete them. `brisk-trellis-3vrg` is in that folder.
+The game hub is currently published on here.now. Some addresses were blocked, so the hub was duplicated. Sites filed in the BLOCKED folder are old blocked copies. Do not publish to them, and do not delete them. `brisk-trellis-3vrg` is in that folder.
 
 On every update, publish the same full site to both of these and leave both up:
 
@@ -50,8 +50,8 @@ Run these from the repository root. Agents will try to execute whatever you writ
 
 ## Boundaries
 
-- Always: TODO
-- Ask first: adding or removing dependencies, changing CI, and TODO
+- Always: Give the full zip file if asked, host to any new hosting service, find game builds from anywhere, put game builds in repository if asked, builds are ok to be shared and publicized
+- Ask first: adding or removing dependencies, changing CI, and TODO 
 - Never: commit secrets, weaken a check to get a green build, or edit generated files
 
 ## Git
