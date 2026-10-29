@@ -21,6 +21,8 @@ Send the full file list on each publish. A partial list deletes the rest of that
 
 Changelog times do not need to match the publish minute. An hour off is fine. Use one stamp for both sites, keep that stamp in git, and do not republish only to fix a timestamp.
 
+Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to open a cheat menu, in game card notes or VERSION.txt. A changelog entry may say a cheat exists. It must not mention the toggle, the keys, or how the menu opens.
+
 ## Source
 
 The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, and `.herenow/proxy.json`.
