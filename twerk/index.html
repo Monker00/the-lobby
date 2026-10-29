@@ -132,11 +132,47 @@ document.getElementById("hub-back").href = new URL("../", location.href).href;
   var pct = document.getElementById("pct");
   var load = document.getElementById("load");
 
+  var received = new Map();
+  function receivedBytes() {
+    var total = 0;
+    received.forEach(function (n) { total += n; });
+    return total;
+  }
+  function paintReceived() {
+    var total = receivedBytes();
+    if (!total) {
+      pct.textContent = "Starting download…";
+      return;
+    }
+    pct.textContent = "Downloading… " + (total / 1048576).toFixed(1) + " MB";
+    bar.style.width = Math.min(90, 12 + total / 1048576 * 2) + "%";
+  }
   function setProgress(p) {
     var n = Math.max(0, Math.min(100, Math.round(p * 100)));
+    if (!n) {
+      paintReceived();
+      return;
+    }
     bar.style.width = n + "%";
-    pct.textContent = n ? ("Downloading… " + n + "%") : "Starting download…";
+    pct.textContent = "Downloading… " + n + "%";
   }
+  var xhrOpen = XMLHttpRequest.prototype.open;
+  var xhrSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__dl = String(url || "");
+    return xhrOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    var xhr = this;
+    if (xhr.__dl.indexOf("crazygames.com") !== -1) {
+      xhr.addEventListener("progress", function (e) {
+        if (!e.loaded) return;
+        received.set(xhr.__dl, e.loaded);
+        if ((pct.textContent || "").indexOf("%") === -1) paintReceived();
+      });
+    }
+    return xhrSend.apply(this, arguments);
+  };
   function fail(msg) { pct.textContent = msg; }
 
   function parseOptions(html) {
