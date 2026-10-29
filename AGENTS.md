@@ -19,6 +19,8 @@ On every update, publish the same full site to both of these and leave both up:
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 
+Changelog times do not need to match the publish minute. An hour off is fine. Use one stamp for both sites, keep that stamp in git, and do not republish only to fix a timestamp.
+
 ## Source
 
 The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, and `.herenow/proxy.json`.
