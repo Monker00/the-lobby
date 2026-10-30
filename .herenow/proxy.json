@@ -1,5 +1,13 @@
 {
   "proxies": {
+    "/krillion/live/*": {
+      "upstream": "https://playdaily.org",
+      "headers": {
+        "Origin": "https://playdaily.org",
+        "Referer": "https://playdaily.org/krillion"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/twerk/cg/*": {
       "upstream": "https://games.crazygames.com",
       "headers": {
