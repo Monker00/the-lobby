@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Ragdoll Hit</title>
+<link rel="icon" href="data:,">
+<script id="hub-focus-pause">
+(function () {
+  if (window.__hubFocusPause) return;
+  window.__hubFocusPause = true;
+  var raf = window.requestAnimationFrame.bind(window);
+  var realPerf = performance.now.bind(performance);
+  var RealDate = Date;
+  var origSetTimeout = window.setTimeout.bind(window);
+  var origSetInterval = window.setInterval.bind(window);
+  var offsetPerf = 0, offsetDate = 0;
+  var paused = false, holdPerf = 0, holdDate = 0;
+  var pending = [], deferred = [], audio = [];
+
+  function perfNow() {
+    if (paused) return holdPerf - offsetPerf;
+    return realPerf() - offsetPerf;
+  }
+  function dateNow() {
+    if (paused) return holdDate - offsetDate;
+    return RealDate.now() - offsetDate;
+  }
+  try { performance.now = perfNow; } catch (e) {}
+
+  function HubDate(a, b, c, d, e, f, g) {
+    if (!(this instanceof HubDate)) return new RealDate(dateNow()).toString();
+    switch (arguments.length) {
+      case 0: return new RealDate(dateNow());
+      case 1: return new RealDate(a);
+      case 2: return new RealDate(a, b);
+      case 3: return new RealDate(a, b, c);
+      case 4: return new RealDate(a, b, c, d);
+      case 5: return new RealDate(a, b, c, d, e);
+      case 6: return new RealDate(a, b, c, d, e, f);
+      default: return new RealDate(a, b, c, d, e, f, g);
+    }
+  }
+  HubDate.prototype = RealDate.prototype;
+  HubDate.now = dateNow;
+  HubDate.parse = RealDate.parse;
+  HubDate.UTC = RealDate.UTC;
+  window.Date = HubDate;
+
+  var NativeAC = window.AudioContext || window.webkitAudioContext;
+  if (NativeAC) {
+    var WrappedAC = function WrappedAC() {
+      var ctx = Reflect.construct(NativeAC, arguments, WrappedAC);
+      audio.push(ctx);
+      if (paused) { try { ctx.suspend(); } catch (err) {} }
+      return ctx;
+    };
+    WrappedAC.prototype = NativeAC.prototype;
+    try { Object.setPrototypeOf(WrappedAC, NativeAC); } catch (err) {}
+    if (window.AudioContext) window.AudioContext = WrappedAC;
+    if (window.webkitAudioContext) window.webkitAudioContext = WrappedAC;
+  }
+
+  window.requestAnimationFrame = function (cb) {
+    if (paused) { pending.push(cb); return 0; }
+    return raf(function () { cb(perfNow()); });
+  };
+  window.setTimeout = function (fn, ms) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    if (typeof fn !== "function") return origSetTimeout.apply(window, arguments);
+    return origSetTimeout(function () {
+      if (paused) { deferred.push(function () { fn.apply(window, args); }); return; }
+      fn.apply(window, args);
+    }, ms || 0);
+  };
+  window.setInterval = function (fn, ms) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    if (typeof fn !== "function") return origSetInterval.apply(window, arguments);
+    return origSetInterval(function () {
+      if (paused) return;
+      fn.apply(window, args);
+    }, ms || 0);
+  };
+
+  function eachUnity(fn) {
+    ["unityInstance", "gameInstance", "myGameInstance", "unityGame"].forEach(function (name) {
+      var u = window[name];
+      if (u && u.Module) { try { fn(u.Module); } catch (err) {} }
+    });
+  }
+  function pause() {
+    if (paused) return;
+    paused = true;
+    holdPerf = realPerf();
+    holdDate = RealDate.now();
+    audio.forEach(function (ctx) { try { if (ctx.state === "running") ctx.suspend(); } catch (err) {} });
+    eachUnity(function (m) { if (m.pauseMainLoop) m.pauseMainLoop(); });
+  }
+  function resume() {
+    if (!paused) return;
+    offsetPerf += realPerf() - holdPerf;
+    offsetDate += RealDate.now() - holdDate;
+    paused = false;
+    audio.forEach(function (ctx) { try { if (ctx.state === "suspended") ctx.resume(); } catch (err) {} });
+    eachUnity(function (m) { if (m.resumeMainLoop) m.resumeMainLoop(); });
+    var late = deferred.splice(0);
+    var frames = pending.splice(0);
+    late.forEach(function (fn) { try { fn(); } catch (err) {} });
+    if (frames.length) raf(function () { frames.forEach(function (cb) { try { cb(perfNow()); } catch (err) {} }); });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pause(); else resume();
+  });
+})();
+</script>
+<script>
+window.config = {
+  loader: "unity-2020",
+  debug: false,
+  maxRatio: 24 / 9,
+  minRatio: 9 / 24,
+  title: "Ragdoll Hit",
+  thumbnail: "thumb.png",
+  numScreenshots: 3,
+  unityVersion: "2022.3.36f1",
+  unityWebglBuildUrl: "",
+  fileSize: 40,
+  cachedDecompressedFileSizes: {
+    "1aedb70085073113e2b55ca86f37e2e8.wasm.unityweb": 20048102,
+    "3338c1fab0254118d94e7278963be9f4.data.unityweb": 20182531,
+    "ae7e3b4bdec4176bd62c24dfc2799d25.framework.js.unityweb": 348101,
+    "d9d605cb1c18b4ed9fb179406f02ceab.loader.js": 114169
+  },
+  metadata: {
+    poki_template_version: 1,
+    background_color: "#4D4D4D",
+    code_filename: "1aedb70085073113e2b55ca86f37e2e8.wasm.unityweb",
+    company_name: "Ericetto",
+    data_filename: "3338c1fab0254118d94e7278963be9f4.data.unityweb",
+    decompression_fallback: "Brotli",
+    development_player: "false",
+    framework_filename: "ae7e3b4bdec4176bd62c24dfc2799d25.framework.js.unityweb",
+    height: "600",
+    loader_filename: "d9d605cb1c18b4ed9fb179406f02ceab.loader.js",
+    product_name: "Ragdoll Hit",
+    product_version: "0.1",
+    splash_screen_style: "Dark",
+    unity_version: "2022.3.36f1",
+    use_data_caching: "true",
+    use_threads: "false",
+    use_wasm: "true",
+    use_webgl_1_0: "true",
+    use_webgl_2_0: "true",
+    width: "960"
+  }
+};
+</script>
+<style>
+  html, body { margin:0; height:100%; background:#4D4D4D; overflow:hidden; }
+  #hub-back {
+    position:fixed; left:4px; bottom:3px; z-index:90; font:11px sans-serif;
+    color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45);
+    padding:1px 5px; border-radius:3px;
+  }
+</style>
+</head>
+<body>
+<a id="hub-back" href="../">all games</a>
+<script>document.getElementById("hub-back").href = new URL("../", location.href).href;</script>
+<script src="poki-sdk.js"></script>
+<script src="unity-2020.js"></script>
+<script>window.UGH_REWARD_KEY="ugh-rh-reward";var s=document.createElement("script");s.src=new URL("../hub-reward.js",location.href).href;document.body.appendChild(s);</script>
+</body>
+</html>

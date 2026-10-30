@@ -11,11 +11,11 @@ The game hub is currently published on here.now. Some addresses were blocked, so
 On every update, publish the same full site to both of these and leave both up:
 
 - Original: `blissful-halo-5ara` at https://blissful-halo-5ara.here.now/
-- Current: `devoted-dory-mjr7` at https://devoted-dory-mjr7.here.now/ If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED. `earthy-vision-356z` is no longer on the account. Do not publish to it. `lapis-ether-t4hg` is the previous current copy. Leave it up.
+- Current: `scarlet-pagoda-5njc` at https://scarlet-pagoda-5njc.here.now/ If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED. `earthy-vision-356z` and `devoted-dory-mjr7` are no longer on the account. Do not publish to them. `lapis-ether-t4hg` is a previous copy. Leave it up if it is still on the account.
 - Before duplicating, call `GET /api/v1/publishes`. Skip every site in the BLOCKED folder and skip blissful-halo. If another copy of this hub is already outside that folder, the user made it. Publish the update to that site and to blissful-halo. Do not duplicate a new one. A copy of this hub has the hub files (`index.html`, `.herenow/proxy.json`, and the games) or the display name The Lobby or Ultimate Game Hub. Ignore other sites on the account, and ignore an empty site with no files. If more than one hub copy is outside the folder, update the newest one, write its slug here, and leave the others up.
 - If the current site has been moved to the BLOCKED folder and no other copy of this hub is outside that folder besides blissful-halo, update blissful-halo and then duplicate the site so there is a new fully updated current one.
 
-`mindful-coral-w5ng`, `ground-quiche-t39f` (Ground Quiche), `placid-koan-grw3`, `liminal-fable-634p`, and `brisk-trellis-3vrg` are in the BLOCKED folder. Do not publish to them, and do not delete them. `placid-sketch-6w2m` is an extra unblocked copy. Leave it up. `bright-hazel-e45a` is an empty unblocked duplicate with no files. Do not treat it as the hub. `astral-beacon-hs7d` and `sentient-cobble-3gem` were extra copies and have been deleted. Do not delete the original blissful-halo site, Ground Quiche, mindful-coral, placid-sketch, lapis-ether, or devoted-dory. If a newer copy becomes the one people use, write its slug here and keep publishing to that copy and to blissful-halo.
+`mindful-coral-w5ng`, `ground-quiche-t39f` (Ground Quiche), `placid-koan-grw3`, `liminal-fable-634p`, and `brisk-trellis-3vrg` are in the BLOCKED folder. Do not publish to them, and do not delete them. `placid-sketch-6w2m` is an extra unblocked copy. Leave it up. `bright-hazel-e45a` is an empty unblocked duplicate with no files. Do not treat it as the hub. `astral-beacon-hs7d` and `sentient-cobble-3gem` were extra copies and have been deleted. Do not delete the original blissful-halo site, Ground Quiche, mindful-coral, placid-sketch, lapis-ether, or scarlet-pagoda. If a newer copy becomes the one people use, write its slug here and keep publishing to that copy and to blissful-halo.
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. Leave access as anyone with the link, and do not turn on cross-origin isolation.
 
@@ -25,7 +25,7 @@ Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to ope
 
 ## Source
 
-The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, and `.herenow/proxy.json`.
+The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`. The Ragdoll Hit build files stay on the live sites.
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
 

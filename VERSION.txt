@@ -1,3 +1,5 @@
+ragdoll hit is on the hub, the current build. it pauses when you switch tabs. reward buttons stay off until they are turned on. that choice is saved.
+
 krillion unlimited is on the hub, the free playdaily.org version. it loads through the hub, so it still opens when that site is blocked. the game fills the window.
 
 venge.io is off the hub for now. that frees about 1,008 files.
