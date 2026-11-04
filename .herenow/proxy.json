@@ -1,5 +1,13 @@
 {
   "proxies": {
+    "/cork7/live/*": {
+      "upstream": "https://cork7.com",
+      "headers": {
+        "Origin": "https://cork7.com",
+        "Referer": "https://cork7.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/granny/ohd/*": {
       "upstream": "https://cdn.jsdelivr.net/gh/gru6nny/ohd@7f5d35f798453258384eefb31fc6ee3227b2fd75",
       "rateLimit": "5000/minute/ip"

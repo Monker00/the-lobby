@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Cork7</title>
+<meta name="description" content="Cork7 on the hub. The current build, loaded through this site.">
+<style>
+html, body { margin:0; height:100%; background:#071018; color:#e0f2fe; }
+#boot {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font:600 15px/1.4 system-ui, sans-serif; padding:24px; text-align:center;
+}
+</style>
+</head>
+<body>
+<p id="boot">Opening Cork7…</p>
+<script>
+(function () {
+  var boot = document.getElementById("boot");
+  function fail(text) {
+    if (boot) boot.textContent = text;
+  }
+  function start() {
+    if (!navigator.serviceWorker) {
+      fail("This browser cannot open Cork7 through the hub.");
+      return;
+    }
+    var reloaded = false;
+    function reloadOnce() {
+      if (reloaded) return;
+      reloaded = true;
+      if (sessionStorage.getItem("c7-sw-reload") === "1") {
+        fail("Cork7 did not open. Reload the page.");
+        return;
+      }
+      sessionStorage.setItem("c7-sw-reload", "1");
+      location.reload();
+    }
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function (reg) {
+      navigator.serviceWorker.addEventListener("controllerchange", reloadOnce);
+      var worker = reg.installing || reg.waiting;
+      if (worker) {
+        worker.addEventListener("statechange", function () {
+          if (worker.state === "activated") reloadOnce();
+        });
+      }
+      if (navigator.serviceWorker.controller) reloadOnce();
+    }).catch(function () {
+      fail("Cork7 did not open. Reload the page.");
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+cork7 is on the hub, the current build. a solo run loads through the hub. a room or a 1v1 uses cork7's own connection, so it may not join from here.
+
 the hub uses the here.now password page again. the page we built is saved and no longer shown.
 
 granny's first house loads again. the game file it was waiting on now comes through.
