@@ -1,5 +1,5 @@
 /* Krillion tunnel. Only /krillion, /_next, and the Krillion APIs are fetched through the hub. */
-var VERSION = "krillion-2";
+var VERSION = "krillion-3";
 var LIVE = "/krillion/live";
 
 self.addEventListener("install", function (event) {
@@ -35,9 +35,6 @@ function serveGame() {
   return fetch(LIVE + "/krillion", { credentials: "same-origin" }).then(function (res) {
     return res.text();
   }).then(function (html) {
-    var gate = "<" + "script>(function(){try{var v=localStorage.getItem(\"ugh-gate\"),t=+v;if(v===\"1\"){localStorage.setItem(\"ugh-gate\",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}"
-      + "var c=document.createElement(\"style\");c.textContent=\"html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}\";document.documentElement.appendChild(c);"
-      + "var s=document.createElement(\"script\");s.src=location.origin+\"/gate.js\";document.documentElement.appendChild(s);})();</" + "script>";
     var style = "<style>html,body{margin:0;height:100%;background:#041018!important;overflow:hidden}"
       + "body>*{visibility:hidden!important}"
       + "[data-game-viewport],[data-game-viewport] *{visibility:visible!important}"
@@ -46,8 +43,8 @@ function serveGame() {
       + "#hub-back{visibility:visible!important;position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
     var update = "<" + "script>navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})</" + "script>";
     var back = '<a id="hub-back" href="/">all games</a>';
-    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + gate + style + update; });
-    else html = gate + style + update + html;
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + update; });
+    else html = style + update + html;
     if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
     else html += back;
     return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });

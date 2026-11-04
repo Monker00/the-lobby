@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>(function(){try{var v=localStorage.getItem("ugh-gate"),t=+v;if(v==="1"){localStorage.setItem("ugh-gate",String(Date.now()));return}if(t&&Date.now()-t<259200000)return}catch(e){}var c=document.createElement("style");c.textContent="html{background:#fff}@media (prefers-color-scheme:dark){html{background:#131316}}";document.documentElement.appendChild(c);document.write('<script src="'+location.origin+'/gate.js"><\/script>')})();</script>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Krillion Unlimited</title>
 <meta name="description" content="Krillion Unlimited on the hub. The free playdaily.org version, loaded through this site.">
@@ -17,25 +16,11 @@ html, body { margin:0; height:100%; background:#041018; color:#d7f6ff; }
 <p id="boot">Opening Krillion…</p>
 <script>
 (function () {
-  var THREE_DAYS = 259200000;
   var boot = document.getElementById("boot");
-  function unlocked() {
-    try {
-      var v = localStorage.getItem("ugh-gate");
-      var t = +v;
-      if (v === "1") return true;
-      if (t && Date.now() - t < THREE_DAYS) return true;
-    } catch (e) {}
-    return false;
-  }
   function fail(text) {
     if (boot) boot.textContent = text;
   }
   function start() {
-    if (!unlocked()) {
-      setTimeout(start, 300);
-      return;
-    }
     if (!navigator.serviceWorker) {
       fail("This browser cannot open Krillion through the hub.");
       return;

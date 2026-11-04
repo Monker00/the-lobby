@@ -1,3 +1,4 @@
+/* Saved copy of the hub password page. Pages no longer load this. */
 (function () {
   var KEY = "ugh-gate";
   var THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
