@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-6";
+var VERSION = "hub-sw-7";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -40,6 +40,31 @@ function proxy(request, path, base) {
   });
 }
 
+function krillionPause() {
+  return "<" + "script id=\"hub-focus-pause\">(function(){if(window.__hubFocusPause)return;window.__hubFocusPause=true;"
+    + "var raf=window.requestAnimationFrame.bind(window),realPerf=performance.now.bind(performance),RealDate=Date;"
+    + "var origSetTimeout=window.setTimeout.bind(window),origSetInterval=window.setInterval.bind(window);"
+    + "var offsetPerf=0,offsetDate=0,paused=false,holdPerf=0,holdDate=0,pending=[],deferred=[],audio=[];"
+    + "var seenFocus=document.hasFocus(),away={hide:document.hidden,blur:false};"
+    + "function perfNow(){return (paused?holdPerf:realPerf())-offsetPerf;}"
+    + "function dateNow(){return (paused?holdDate:RealDate.now())-offsetDate;}"
+    + "try{performance.now=perfNow;}catch(e){}"
+    + "function HubDate(a,b,c,d,e,f,g){if(!(this instanceof HubDate))return new RealDate(dateNow()).toString();"
+    + "switch(arguments.length){case 0:return new RealDate(dateNow());case 1:return new RealDate(a);case 2:return new RealDate(a,b);case 3:return new RealDate(a,b,c);case 4:return new RealDate(a,b,c,d);case 5:return new RealDate(a,b,c,d,e);case 6:return new RealDate(a,b,c,d,e,f);default:return new RealDate(a,b,c,d,e,f,g);}}"
+    + "HubDate.prototype=RealDate.prototype;HubDate.now=dateNow;HubDate.parse=RealDate.parse;HubDate.UTC=RealDate.UTC;window.Date=HubDate;"
+    + "var NativeAC=window.AudioContext||window.webkitAudioContext;if(NativeAC){var WrappedAC=function WrappedAC(){var ctx=Reflect.construct(NativeAC,arguments,WrappedAC);audio.push(ctx);if(paused){try{ctx.suspend();}catch(err){}}return ctx;};WrappedAC.prototype=NativeAC.prototype;try{Object.setPrototypeOf(WrappedAC,NativeAC);}catch(err){}if(window.AudioContext)window.AudioContext=WrappedAC;if(window.webkitAudioContext)window.webkitAudioContext=WrappedAC;}"
+    + "window.requestAnimationFrame=function(cb){if(paused){pending.push(cb);return 0;}return raf(function(){cb(perfNow());});};"
+    + "window.setTimeout=function(fn,ms){var args=Array.prototype.slice.call(arguments,2);if(typeof fn!==\"function\")return origSetTimeout.apply(window,arguments);return origSetTimeout(function(){if(paused){deferred.push(function(){fn.apply(window,args);});return;}fn.apply(window,args);},ms||0);};"
+    + "window.setInterval=function(fn,ms){var args=Array.prototype.slice.call(arguments,2);if(typeof fn!==\"function\")return origSetInterval.apply(window,arguments);return origSetInterval(function(){if(paused)return;fn.apply(window,args);},ms||0);};"
+    + "function pause(){if(paused)return;paused=true;holdPerf=realPerf();holdDate=RealDate.now();audio.forEach(function(ctx){try{if(ctx.state===\"running\")ctx.suspend();}catch(err){}});}"
+    + "function resume(){if(!paused)return;offsetPerf+=realPerf()-holdPerf;offsetDate+=RealDate.now()-holdDate;paused=false;audio.forEach(function(ctx){try{if(ctx.state===\"suspended\")ctx.resume();}catch(err){}});var late=deferred.splice(0),frames=pending.splice(0);late.forEach(function(fn){try{fn();}catch(err){}});if(frames.length)raf(function(){frames.forEach(function(cb){try{cb(perfNow());}catch(err){}});});}"
+    + "function sync(){if(away.hide||away.blur)pause();else resume();}"
+    + "document.addEventListener(\"visibilitychange\",function(){away.hide=document.hidden;sync();});"
+    + "window.addEventListener(\"blur\",function(){if(!seenFocus)return;away.blur=true;sync();});"
+    + "window.addEventListener(\"focus\",function(){seenFocus=true;away.blur=false;away.hide=document.hidden;sync();});"
+    + "sync();})();</" + "script>";
+}
+
 function serveGame() {
   return fetch(LIVE + "/krillion", { credentials: "same-origin" }).then(function (res) {
     return res.text();
@@ -52,8 +77,8 @@ function serveGame() {
       + "#hub-back{visibility:visible!important;position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
     var update = "<" + "script>navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})</" + "script>";
     var back = '<a id="hub-back" href="/">all games</a>';
-    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + update; });
-    else html = style + update + html;
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + krillionPause() + style + update; });
+    else html = krillionPause() + style + update + html;
     if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
     else html += back;
     return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
