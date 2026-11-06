@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+
+<!-- Ultimate Game Stash file--> 
+<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
+
+
+<html lang="en-us">
+<head><script id="hub-focus-pause">
+(function () {
+  if (window.__hubFocusPause) return;
+  window.__hubFocusPause = true;
+  var raf = window.requestAnimationFrame.bind(window);
+  var realPerf = performance.now.bind(performance);
+  var RealDate = Date;
+  var origSetTimeout = window.setTimeout.bind(window);
+  var origSetInterval = window.setInterval.bind(window);
+  var offsetPerf = 0, offsetDate = 0;
+  var paused = false, holdPerf = 0, holdDate = 0;
+  var pending = [], deferred = [], audio = [];
+
+  function perfNow() {
+    if (paused) return holdPerf - offsetPerf;
+    return realPerf() - offsetPerf;
+  }
+  function dateNow() {
+    if (paused) return holdDate - offsetDate;
+    return RealDate.now() - offsetDate;
+  }
+  try { performance.now = perfNow; } catch (e) {}
+
+  function HubDate(a, b, c, d, e, f, g) {
+    if (!(this instanceof HubDate)) return new RealDate(dateNow()).toString();
+    switch (arguments.length) {
+      case 0: return new RealDate(dateNow());
+      case 1: return new RealDate(a);
+      case 2: return new RealDate(a, b);
+      case 3: return new RealDate(a, b, c);
+      case 4: return new RealDate(a, b, c, d);
+      case 5: return new RealDate(a, b, c, d, e);
+      case 6: return new RealDate(a, b, c, d, e, f);
+      default: return new RealDate(a, b, c, d, e, f, g);
+    }
+  }
+  HubDate.prototype = RealDate.prototype;
+  HubDate.now = dateNow;
+  HubDate.parse = RealDate.parse;
+  HubDate.UTC = RealDate.UTC;
+  window.Date = HubDate;
+
+  var NativeAC = window.AudioContext || window.webkitAudioContext;
+  if (NativeAC) {
+    var WrappedAC = function WrappedAC() {
+      var ctx = Reflect.construct(NativeAC, arguments, WrappedAC);
+      audio.push(ctx);
+      if (paused) { try { ctx.suspend(); } catch (err) {} }
+      return ctx;
+    };
+    WrappedAC.prototype = NativeAC.prototype;
+    try { Object.setPrototypeOf(WrappedAC, NativeAC); } catch (err) {}
+    if (window.AudioContext) window.AudioContext = WrappedAC;
+    if (window.webkitAudioContext) window.webkitAudioContext = WrappedAC;
+  }
+
+  window.requestAnimationFrame = function (cb) {
+    if (paused) { pending.push(cb); return 0; }
+    return raf(function () { cb(perfNow()); });
+  };
+  window.setTimeout = function (fn, ms) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    if (typeof fn !== "function") return origSetTimeout.apply(window, arguments);
+    return origSetTimeout(function () {
+      if (paused) { deferred.push(function () { fn.apply(window, args); }); return; }
+      fn.apply(window, args);
+    }, ms || 0);
+  };
+  window.setInterval = function (fn, ms) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    if (typeof fn !== "function") return origSetInterval.apply(window, arguments);
+    return origSetInterval(function () {
+      if (paused) return;
+      fn.apply(window, args);
+    }, ms || 0);
+  };
+
+  function eachUnity(fn) {
+    ["unityInstance", "gameInstance", "myGameInstance"].forEach(function (name) {
+      var u = window[name];
+      if (u && u.Module) { try { fn(u.Module); } catch (err) {} }
+    });
+  }
+  function pause() {
+    if (paused) return;
+    paused = true;
+    holdPerf = realPerf();
+    holdDate = RealDate.now();
+    audio.forEach(function (ctx) { try { if (ctx.state === "running") ctx.suspend(); } catch (err) {} });
+    eachUnity(function (m) { if (m.pauseMainLoop) m.pauseMainLoop(); });
+  }
+  function resume() {
+    if (!paused) return;
+    offsetPerf += realPerf() - holdPerf;
+    offsetDate += RealDate.now() - holdDate;
+    paused = false;
+    audio.forEach(function (ctx) { try { if (ctx.state === "suspended") ctx.resume(); } catch (err) {} });
+    eachUnity(function (m) { if (m.resumeMainLoop) m.resumeMainLoop(); });
+    var late = deferred.splice(0);
+    var frames = pending.splice(0);
+    late.forEach(function (fn) { try { fn(); } catch (err) {} });
+    if (frames.length) raf(function () { frames.forEach(function (cb) { try { cb(perfNow()); } catch (err) {} }); });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pause(); else resume();
+  });
+})();
+</script>
+<script id="hub-yagames">
+window.YaGames = window.YaGames || { init: function () {
+  function finish(opts, rewarded) {
+    var cb = (opts && opts.callbacks) || {};
+    try { if (cb.onOpen) cb.onOpen(); } catch (e) {}
+    try { if (rewarded && cb.onRewarded) cb.onRewarded(); } catch (e) {}
+    try { if (cb.onClose) cb.onClose(true); } catch (e) {}
+  }
+  var ysdk = {
+    deviceInfo: { type: "desktop" },
+    environment: { i18n: { lang: "en" }, payload: null },
+    adv: {
+      showFullscreenAdv: function (opts) { finish(opts, false); },
+      showRewardedVideo: function (opts) {
+        var on = false;
+        try { on = localStorage.getItem("ugh-granny-reward") === "1"; } catch (e) {}
+        finish(opts, on);
+      }
+    },
+    getPlayer: function () {
+      return Promise.resolve({
+        getData: function () { return Promise.resolve({}); },
+        setData: function () { return Promise.resolve(); },
+        getUniqueID: function () { return "local"; }
+      });
+    },
+    features: { LoadingAPI: { ready: function () {} } }
+  };
+  return Promise.resolve(ysdk);
+}};
+</script>
+
+
+    <title>Granny, one life</title>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="stylesheet" href="https://fastly.jsdelivr.net/gh/bubbls/granny@212c543a85b243c4a0b92211f557e760d83d2292/TemplateData/style.css">
+        <!-- GameMonetize SDK Entegrasyonu -->
+    <script type="text/javascript">
+        window.SDK_OPTIONS = {
+            gameId: "jp112o3o4hzgrnc7zaewjkrfk282pul8",
+            onEvent: function (a) {
+                switch (a.name) {
+                    case "SDK_GAME_PAUSE":
+                        console.log("Oyun duraklatıldı, ses kapatılıyor...");
+                        if (typeof myGameInstance !== 'undefined' && myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'MuteAudio');
+                        }
+                        break;
+                    case "SDK_GAME_START":
+                        console.log("Reklam bitti, oyun devam ediyor...");
+                        if (typeof myGameInstance !== 'undefined' && myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'UnmuteAudio');
+                        }
+                        break;
+                    case "SDK_READY":
+                        console.log("SDK hazır.");
+                        break;
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #0e1116;
+        }
+        #unity-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+        #unity-loading-bar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            display: block;
+        }
+        #unity-logo {
+            position: absolute;
+            top: calc(50% - 100px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: auto;
+        }
+        #unity-logo img {
+            max-width: 100%;
+            height: auto;
+        }
+        #unity-progress-bar-empty {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        #unity-progress-bar-full {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: #4caf50;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+        #unity-warning {
+            position: absolute;
+            left: 50%;
+            top: 5%;
+            transform: translate(-50%);
+            background: white;
+            padding: 10px;
+            display: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+<meta property="og:title" content="The Lobby" />
+<meta property="og:description" content="A browser based hub featuring a curated collection of action sports puzzle and classic retro games." />
+<meta property="og:url" content="https://blissful-halo-5ara.here.now/granny/1.html" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://here.now/og/blissful-halo-5ara.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:image" content="https://here.now/og/blissful-halo-5ara.jpg" />
+<meta name="twitter:card" content="summary_large_image" /></head>
+<body>
+<a id="hub-back" href="../" style="position:fixed;left:4px;bottom:3px;z-index:2147483647;font:11px sans-serif;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px">versions</a><script>document.getElementById("hub-back").href=new URL("../",location.href).href;</script>
+
+    <div id="unity-container">
+        <canvas id="unity-canvas" style="position: absolute; width: 100%; height: 100%"></canvas>
+        <div id="unity-loading-bar">
+            <div id="unity-logo">
+            </div>
+            <div id="unity-progress-bar-empty">
+                <div id="unity-progress-bar-full"></div>
+            </div>
+        </div>
+        <div id="unity-warning"></div>
+    </div>
+    <script>
+        var GRANNY_COMMIT = "7f5d35f798453258384eefb31fc6ee3227b2fd75";
+        var GRANNY_MIRRORS = [
+            "https://cdn.jsdelivr.net/gh/gru6nny/ohd@" + GRANNY_COMMIT,
+            "https://fastly.jsdelivr.net/gh/gru6nny/ohd@" + GRANNY_COMMIT,
+            "https://raw.githubusercontent.com/gru6nny/ohd/" + GRANNY_COMMIT
+        ];
+        try {
+            GRANNY_MIRRORS.unshift(new URL("ohd/", location.href).href.replace(/\/$/, ""));
+        } catch (e) {}
+
+        async function fetchMirror(path) {
+            var errors = [];
+            for (var i = 0; i < GRANNY_MIRRORS.length; i++) {
+                var url = GRANNY_MIRRORS[i] + path;
+                try {
+                    var response = await fetch(url);
+                    if (response.ok) return response;
+                    errors.push(response.status + " " + url);
+                } catch (err) {
+                    errors.push(String(err && err.message || err));
+                }
+            }
+            throw new Error(errors.join(" | ") || ("Failed to load " + path));
+        }
+
+        async function mergeUnityWebFiles(filePrefix, totalParts, extension) {
+            var buffers = [];
+            for (var i = 1; i <= totalParts; i++) {
+                var response = await fetchMirror("/Build/" + filePrefix + "_part" + i + "." + extension);
+                buffers.push(await response.arrayBuffer());
+                document.querySelector("#unity-progress-bar-full").style.width = ((i / totalParts) * 100) + "%";
+            }
+            var totalLength = buffers.reduce(function (acc, buffer) { return acc + buffer.byteLength; }, 0);
+            var combinedBuffer = new Uint8Array(totalLength);
+            var offset = 0;
+            buffers.forEach(function (buffer) {
+                combinedBuffer.set(new Uint8Array(buffer), offset);
+                offset += buffer.byteLength;
+            });
+            return combinedBuffer;
+        }
+
+        var container = document.querySelector("#unity-container");
+        var canvas = document.querySelector("#unity-canvas");
+        var loadingBar = document.querySelector("#unity-loading-bar");
+        var progressBarFull = document.querySelector("#unity-progress-bar-full");
+        var warningBanner = document.querySelector("#unity-warning");
+
+        let myGameInstance = null;
+        let isAdShown = false;
+
+        function unityShowBanner(msg, type) {
+            function updateBannerVisibility() {
+                warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+            }
+            var div = document.createElement("div");
+            div.innerHTML = msg;
+            warningBanner.appendChild(div);
+            if (type == "error") div.style = "background: red; padding: 10px;";
+            else {
+                if (type == "warning") div.style = "background: yellow; padding: 10px;";
+                setTimeout(function () {
+                    warningBanner.removeChild(div);
+                    updateBannerVisibility();
+                }, 5000);
+            }
+            updateBannerVisibility();
+        }
+
+        function showAdOnClick() {
+            if (!isAdShown && typeof sdk !== "undefined" && typeof sdk.showBanner !== "undefined") {
+                sdk.showBanner();
+                isAdShown = true;
+            }
+        }
+
+        async function blobUrl(path, type) {
+            var response = await fetchMirror(path);
+            return URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: type }));
+        }
+
+        async function initializeGame() {
+            try {
+                const dataBuffer = await mergeUnityWebFiles("Granny", 2, "data");
+                const wasmBuffer = await mergeUnityWebFiles("Granny", 2, "wasm");
+                const dataBlobUrl = URL.createObjectURL(new Blob([dataBuffer], { type: "application/octet-stream" }));
+                const wasmBlobUrl = URL.createObjectURL(new Blob([wasmBuffer], { type: "application/wasm" }));
+                const frameworkUrl = await blobUrl("/Build/Granny.framework.js", "text/javascript");
+                const loaderUrl = await blobUrl("/Build/Granny.loader.js", "text/javascript");
+
+                var config = {
+                    dataUrl: dataBlobUrl,
+                    frameworkUrl: frameworkUrl,
+                    codeUrl: wasmBlobUrl,
+                    streamingAssetsUrl: "https://cdn.jsdelivr.net/gh/gru6nny/ohd@" + GRANNY_COMMIT + "/StreamingAssets",
+                    companyName: "Anastasia Kazantseva",
+                    productName: "Granny",
+                    productVersion: "1.0",
+                    showBanner: unityShowBanner,
+                };
+
+                var script = document.createElement("script");
+                script.src = loaderUrl;
+                script.onload = () => {
+                    createUnityInstance(canvas, config, (progress) => {
+                        progressBarFull.style.width = 100 * progress + "%";
+                    }).then((unityInstance) => {
+                        myGameInstance = unityInstance;
+                        window.myGameInstance = unityInstance;
+                        loadingBar.style.display = "none";
+                        canvas.addEventListener("pointerdown", showAdOnClick);
+                        canvas.addEventListener("touchstart", showAdOnClick);
+                    }).catch((message) => {
+                        unityShowBanner(String(message), "error");
+                    });
+                };
+                script.onerror = () => {
+                    unityShowBanner("Granny's loader did not start.", "error");
+                };
+                document.body.appendChild(script);
+            } catch (error) {
+                console.error("Game initialization failed:", error);
+                unityShowBanner(String(error && error.message || error), "error");
+            }
+        }
+
+        initializeGame();
+    </script>
+<script>window.UGH_REWARD_KEY="ugh-granny-reward";var s=document.createElement("script");s.src=new URL("../hub-reward.js",location.href).href;document.body.appendChild(s);</script>
+</body>
+</html>
