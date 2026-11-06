@@ -1,3 +1,5 @@
+smash karts is on the hub. drive, fire rockets, and blow up other karts. the match keeps going when you leave the tab.
+
 abstract points at the newer page. game cards now describe the game.
 
 granny 1.2.2 keeps going after continue. day 1 was running out of memory, so the screen went black.

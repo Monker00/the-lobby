@@ -1,5 +1,29 @@
 {
   "proxies": {
+    "/smash-karts/live/*": {
+      "upstream": "https://smashkarts.io",
+      "headers": {
+        "Origin": "https://smashkarts.io",
+        "Referer": "https://smashkarts.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/smash-karts/gc/*": {
+      "upstream": "https://smashkartsgc.b-cdn.net",
+      "headers": {
+        "Origin": "https://smashkarts.io",
+        "Referer": "https://smashkarts.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/smash-karts/cdn/*": {
+      "upstream": "https://cdn.tall.team",
+      "headers": {
+        "Origin": "https://smashkarts.io",
+        "Referer": "https://smashkarts.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/cork7/live/*": {
       "upstream": "https://cork7.com",
       "headers": {

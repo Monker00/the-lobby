@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Smash Karts</title>
+<meta name="description" content="Smash Karts. Drive fast, fire rockets, and blow up other karts.">
+<style>
+html, body { margin:0; height:100%; background:#140806; color:#ffe7c2; }
+#boot {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font:600 15px/1.4 system-ui, sans-serif; padding:24px; text-align:center;
+}
+</style>
+</head>
+<body>
+<p id="boot">Opening Smash Karts…</p>
+<script>
+(function () {
+  var boot = document.getElementById("boot");
+  function fail(text) {
+    if (boot) boot.textContent = text;
+  }
+  function start() {
+    if (!navigator.serviceWorker) {
+      fail("This browser cannot open Smash Karts.");
+      return;
+    }
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () {
+      if (navigator.serviceWorker.controller) {
+        if (sessionStorage.getItem("sk-sw-reload") === "1") {
+          fail("Smash Karts did not open. Reload the page.");
+          return;
+        }
+        sessionStorage.setItem("sk-sw-reload", "1");
+        location.reload();
+        return;
+      }
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        location.reload();
+      });
+    }).catch(function () {
+      fail("Smash Karts did not open. Reload the page.");
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

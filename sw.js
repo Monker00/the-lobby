@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-7";
+var VERSION = "hub-sw-8";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -85,6 +85,34 @@ function serveGame() {
   });
 }
 
+function smashNav(pathname) {
+  return pathname === "/smash-karts" || pathname === "/smash-karts/" || pathname === "/smash-karts/index.html";
+}
+
+function serveSmash() {
+  return fetch("/smash-karts/live/index.html", { credentials: "same-origin" }).then(function (res) {
+    if (!res.ok) throw new Error("status");
+    return res.text();
+  }).then(function (html) {
+    var patch = "<base href=\"/smash-karts/live/\">"
+      + "<" + "script>(function(){var pairs=[[\"https://smashkartsgc.b-cdn.net\",location.origin+\"/smash-karts/gc\"],[\"https://cdn.tall.team\",location.origin+\"/smash-karts/cdn\"],[\"https://www.smashkarts.io\",location.origin+\"/smash-karts/live\"],[\"https://smashkarts.io\",location.origin+\"/smash-karts/live\"]];"
+      + "function fix(url){if(typeof url!==\"string\")return url;for(var i=0;i<pairs.length;i++)if(url.indexOf(pairs[i][0])===0)return pairs[i][1]+url.slice(pairs[i][0].length);return url;}"
+      + "var origFetch=window.fetch;if(origFetch)window.fetch=function(input,init){if(typeof input===\"string\")input=fix(input);else if(input&&typeof input.url===\"string\"){var next=fix(input.url);if(next!==input.url)input=new Request(next,input);}return origFetch.call(this,input,init);};"
+      + "var open=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url){arguments[1]=fix(url);return open.apply(this,arguments);};"
+      + "var reg=navigator.serviceWorker&&navigator.serviceWorker.register.bind(navigator.serviceWorker);if(reg)navigator.serviceWorker.register=function(url,opts){if(String(url).indexOf(\"service-worker2\")!==-1)return Promise.resolve();return reg(\"/sw.js\",opts);};"
+      + "navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){});})();</" + "script>";
+    var style = "<style>#hub-back{position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.8);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
+    var back = '<a id="hub-back" href="/">all games</a>';
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + patch + style; });
+    else html = patch + style + html;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
+    else html += back;
+    return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }).catch(function () {
+    return new Response("<!doctype html><title>Smash Karts</title><p style=\"font:16px sans-serif;padding:24px\">Smash Karts did not open. Reload the page.</p>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  });
+}
+
 function corkNav(pathname) {
   return pathname === "/cork7" || pathname === "/cork7/" || pathname === "/cork7/index.html";
 }
@@ -125,6 +153,10 @@ function serveCork(url) {
 self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (smashNav(url.pathname) && event.request.mode === "navigate") {
+    event.respondWith(serveSmash());
+    return;
+  }
   if (corkNav(url.pathname) && event.request.mode === "navigate" && url.search.indexOf("_rsc") === -1) {
     event.respondWith(serveCork(url));
     return;
