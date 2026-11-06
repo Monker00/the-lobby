@@ -194,27 +194,22 @@ function loadScript(url) {
     if (!base) throw new Error("UnityLoader.js");
     await loadScript(base + "Build/UnityLoader.js");
 
-    var chunks = [];
+    var pieces = [];
     var got = 0;
     for (var part = 1; part <= PARTS; part++) {
       var response = await fetchFirst("Build/GrannyPortButBetter.data.unityweb.part" + part);
-      var buffer = await response.arrayBuffer();
-      chunks.push(buffer);
-      got += buffer.byteLength;
-      var mb = (got / 1048576).toFixed(0);
-      statusEl.textContent = "Downloading the house… " + mb + " MB";
+      var piece = await response.blob();
+      pieces.push(piece);
+      got += piece.size;
+      statusEl.textContent = "Downloading the house… " + (got / 1048576).toFixed(0) + " MB";
       fillEl.style.width = Math.min(92, (part / PARTS) * 92) + "%";
     }
-    var merged = new Uint8Array(got);
-    var offset = 0;
-    chunks.forEach(function (buffer) {
-      merged.set(new Uint8Array(buffer), offset);
-      offset += buffer.byteLength;
-    });
-    if (String.fromCharCode.apply(null, merged.subarray(0, 15)) !== "UnityWebData1.0") {
-      throw new Error("The house file is incomplete.");
-    }
-    var dataUrl = URL.createObjectURL(new Blob([merged]));
+    var head = new Uint8Array(await pieces[0].slice(0, 15).arrayBuffer());
+    var magic = "";
+    for (var c = 0; c < head.length; c++) magic += String.fromCharCode(head[c]);
+    if (magic !== "UnityWebData1.0") throw new Error("The house file is incomplete.");
+    var dataUrl = URL.createObjectURL(new Blob(pieces, { type: "application/octet-stream" }));
+    pieces = null;
     var realOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (method, url) {
       var next = String(url);
@@ -227,16 +222,21 @@ function loadScript(url) {
     statusEl.textContent = "Starting Granny…";
     fillEl.style.width = "96%";
     var instance = UnityLoader.instantiate("unityContainer", base + "Build/GrannyPortButBetter.json", {
+      Module: { TOTAL_MEMORY: 805306368 },
       onProgress: function (gameInstance, progress) {
         if (typeof progress === "number" && progress > 0) {
           fillEl.style.width = Math.min(100, 96 + progress * 4) + "%";
         }
-        if (progress === 1) {
-          document.getElementById("hub-load").style.display = "none";
-        }
+        if (progress === 1) document.getElementById("hub-load").style.display = "none";
         window.gameInstance = gameInstance;
       }
     });
+    var hideLoad = setInterval(function () {
+      if (document.querySelector("#unityContainer canvas")) {
+        document.getElementById("hub-load").style.display = "none";
+        clearInterval(hideLoad);
+      }
+    }, 400);
     window.gameInstance = instance;
   } catch (err) {
     console.error(err);
