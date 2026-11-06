@@ -25,7 +25,7 @@ Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to ope
 
 ## Source
 
-The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, `sw.js`, `cork7/index.html`, `granny/1.html`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`. The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
+The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, `sw.js`, `cork7/index.html`, `granny/1.html`, `granny/index.html`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`. The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
 
