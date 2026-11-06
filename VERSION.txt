@@ -1,3 +1,5 @@
+abstract points at the newer page. game cards now describe the game.
+
 granny 1.2.2 keeps going after continue. day 1 was running out of memory, so the screen went black.
 
 granny 1 has two copies. 1.2.2 is five days and the old options menu. the earlier one-life copy is on the list again.
