@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-8";
+var VERSION = "hub-sw-9";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -137,7 +137,7 @@ function serveCork(url) {
     if (!res.ok) throw new Error("status");
     return res.text();
   }).then(function (html) {
-    var patch = "<" + "script>(function(){var prefix=\"/cork7\";function fix(url){try{var u=new URL(url,location.href);if(u.origin!==location.origin)return url;if(u.pathname===\"/\"||u.pathname===\"\"){u.pathname=prefix+\"/\";return u.pathname+u.search+u.hash}}catch(e){}return url}var ps=history.pushState,rs=history.replaceState;history.pushState=function(s,t,u){return ps.call(this,s,t,u==null?u:fix(u))};history.replaceState=function(s,t,u){return rs.call(this,s,t,u==null?u:fix(u))};document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest&&e.target.closest(\"a\");if(!a||!a.href||a.id===\"hub-back\")return;var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname===\"/\"||u.pathname===\"\")){e.preventDefault();location.href=prefix+\"/\"+u.search+u.hash}},true);navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})})();</" + "script>";
+    var patch = "<" + "script>(function(){var prefix=\"/cork7\";function fix(url){try{var u=new URL(url,location.href);if(u.origin!==location.origin)return url;if(u.pathname===\"/\"||u.pathname===\"\"){u.pathname=prefix+\"/\";return u.pathname+u.search+u.hash}}catch(e){}return url}var ps=history.pushState,rs=history.replaceState;history.pushState=function(s,t,u){return ps.call(this,s,t,u==null?u:fix(u))};history.replaceState=function(s,t,u){return rs.call(this,s,t,u==null?u:fix(u))};var assign=Location.prototype.assign,replace=Location.prototype.replace;Location.prototype.assign=function(u){return assign.call(this,fix(String(u)))};Location.prototype.replace=function(u){return replace.call(this,fix(String(u)))};var href=Object.getOwnPropertyDescriptor(Location.prototype,\"href\");if(href&&href.set)Object.defineProperty(Location.prototype,\"href\",{configurable:true,enumerable:href.enumerable,get:href.get,set:function(v){href.set.call(this,fix(String(v)))}});document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest&&e.target.closest(\"a\");if(!a||!a.href||a.id===\"hub-back\")return;var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname===\"/\"||u.pathname===\"\")){e.preventDefault();location.href=prefix+\"/\"+u.search+u.hash}},true);navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})})();</" + "script>";
     var style = "<style>#hub-back{position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.8);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
     var back = '<a id="hub-back" href="/">all games</a>';
     if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + patch + style; });
