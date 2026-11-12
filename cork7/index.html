@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Cork7</title>
-<meta name="description" content="Cork7 on the hub. The current build, loaded through this site.">
+<meta name="description" content="Cork7. Ski a park, spin, and land it.">
 <style>
 html, body { margin:0; height:100%; background:#071018; color:#e0f2fe; }
 #boot {
@@ -21,31 +21,44 @@ html, body { margin:0; height:100%; background:#071018; color:#e0f2fe; }
   function fail(text) {
     if (boot) boot.textContent = text;
   }
+  function patch(html) {
+    var script = "<" + "script>(function(){var prefix=\"/cork7\";function fix(url){try{var u=new URL(url,location.href);if(u.origin!==location.origin)return url;if(u.pathname===\"/\"||u.pathname===\"\"){u.pathname=prefix+\"/\";return u.pathname+u.search+u.hash}}catch(e){}return url}var ps=history.pushState,rs=history.replaceState;history.pushState=function(s,t,u){return ps.call(this,s,t,u==null?u:fix(u))};history.replaceState=function(s,t,u){return rs.call(this,s,t,u==null?u:fix(u))};var assign=Location.prototype.assign,replace=Location.prototype.replace;Location.prototype.assign=function(u){return assign.call(this,fix(String(u)))};Location.prototype.replace=function(u){return replace.call(this,fix(String(u)))};document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest&&e.target.closest(\"a\");if(!a||!a.href||a.id===\"hub-back\")return;var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname===\"/\"||u.pathname===\"\")){e.preventDefault();location.href=prefix+\"/\"+u.search+u.hash}},true);navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})})();</" + "script>";
+    var style = "<style>#hub-back{position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.8);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
+    var back = "<a id=\"hub-back\" href=\"/\">all games</a>";
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + script + style; });
+    else html = script + style + html;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
+    else html += back;
+    return html;
+  }
+  function openGame() {
+    fetch("/cork7/live/" + location.search, { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("status");
+      return res.text();
+    }).then(function (html) {
+      if (html.indexOf("<html") === -1 && html.indexOf("<HTML") === -1) throw new Error("page");
+      document.open();
+      document.write(patch(html));
+      document.close();
+    }).catch(function () {
+      fail("Cork7 did not open. Reload the page.");
+    });
+  }
   function start() {
+    try { sessionStorage.removeItem("c7-sw-reload"); } catch (e) {}
     if (!navigator.serviceWorker) {
-      fail("This browser cannot open Cork7 through the hub.");
+      fail("This browser cannot open Cork7.");
       return;
     }
-    var reloaded = false;
-    function reloadOnce() {
-      if (reloaded) return;
-      reloaded = true;
-      if (sessionStorage.getItem("c7-sw-reload") === "1") {
-        fail("Cork7 did not open. Reload the page.");
-        return;
-      }
-      sessionStorage.setItem("c7-sw-reload", "1");
-      location.reload();
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      openGame();
     }
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function (reg) {
-      navigator.serviceWorker.addEventListener("controllerchange", reloadOnce);
-      var worker = reg.installing || reg.waiting;
-      if (worker) {
-        worker.addEventListener("statechange", function () {
-          if (worker.state === "activated") reloadOnce();
-        });
-      }
-      if (navigator.serviceWorker.controller) reloadOnce();
+      navigator.serviceWorker.addEventListener("controllerchange", go);
+      if (navigator.serviceWorker.controller && !reg.installing && !reg.waiting) go();
     }).catch(function () {
       fail("Cork7 did not open. Reload the page.");
     });

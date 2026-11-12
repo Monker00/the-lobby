@@ -1,3 +1,5 @@
+cork7 opens again from the game list. play stays in the game.
+
 cork7 play stays in cork7. it was sending you back to the game list.
 
 tanuki sunset is on the hub. skate downhill, deliver orders, and land the tricks.
