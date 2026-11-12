@@ -29,7 +29,7 @@ The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
 
-On every hub update, also refresh `/workspace/hub.zip` from the full current publish file list of the current hub, including every game build. Check each file's hash. Uploading that zip to here.now must recreate the same site. Replace the file, and write the slug and version id to `/workspace/hub-version.txt`. Do not commit the zip or that version file. The agent store cannot hold a file this large. Do not leave a zip of only the git pages.
+On every hub update, refresh `/workspace/hub.zip` from the full current publish file list of the current hub, including every game build. Check each file's hash. Uploading that zip to here.now must recreate the same site. Replace the file, and write the slug and version id to `/workspace/hub-version.txt`. A hub update is not done until that zip exists and matches the live site. Do this every time, including when the zip is missing. Do not commit the zip or that version file. The agent store cannot hold a file this large. Do not leave a zip of only the git pages.
 
 ## Project
 
