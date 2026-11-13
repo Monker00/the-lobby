@@ -24,6 +24,10 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/plays/live": {
+      "upstream": "https://script.google.com/macros/s/AKfycbw8PucQQ3ekOMHHDbBK4INtzg97FVr8jSuEi-mG49ZDpL9ole2-gL0EXaXJJT-C7-C0/exec",
+      "rateLimit": "5000/minute/ip"
+    },
     "/snow-rider/live/*": {
       "upstream": "https://files.gamebiz.com/game/snow-rider-3d",
       "headers": {

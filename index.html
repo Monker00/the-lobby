@@ -1280,12 +1280,14 @@
         try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) {}
       }
       var COUNT_API = "https://script.google.com/macros/s/AKfycbw8PucQQ3ekOMHHDbBK4INtzg97FVr8jSuEi-mG49ZDpL9ole2-gL0EXaXJJT-C7-C0/exec";
+      var COUNT_SAME = "plays/live";
       var PENDING_KEY = "ugh-pending";
       var CLIENT_KEY = "ugh-client";
       var LAST_KEY = "ugh-last-hit";
       var TWO_MIN = 2 * 60 * 1000;
       var TEN_MIN = 4 * 60 * 1000;
       var globalPlays = null;
+      var liveCounts = false;
 
       function clientId() {
         var id = "";
@@ -1304,7 +1306,7 @@
         if (globalPlays && typeof globalPlays[key] === "number") return globalPlays[key];
         return (plays[key] || {}).n || 0;
       }
-      function jsonp(params) {
+      function jsonp(params, base) {
         return new Promise(function (resolve, reject) {
           var cb = "ugh_" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
           var q = [];
@@ -1324,12 +1326,17 @@
           var timer = setTimeout(function () { cleanup(); reject(new Error("timeout")); }, 12000);
           window[cb] = function (data) { cleanup(); resolve(data); };
           s.onerror = function () { cleanup(); reject(new Error("script")); };
-          s.src = COUNT_API + "?" + q.join("&");
+          s.src = (base || COUNT_API) + "?" + q.join("&");
           document.head.appendChild(s);
         });
       }
+      function askCounts(params) {
+        return jsonp(params, COUNT_SAME).catch(function () { return jsonp(params, COUNT_API); });
+      }
       function applyGlobal(data) {
         if (!data || data.error || typeof data !== "object") return;
+        if (data._file && liveCounts) return;
+        if (!data._file) liveCounts = true;
         globalPlays = data;
         paintCounts();
         apply();
@@ -1337,7 +1344,7 @@
       function commit(game) {
         var last = readJson(LAST_KEY) || {};
         if (last[game] && Date.now() - last[game] < TEN_MIN) return;
-        jsonp({ action: "hit", game: game, id: clientId() }).then(function (data) {
+        askCounts({ action: "hit", game: game, id: clientId() }).then(function (data) {
           if (!data || data.error) return;
           last[game] = Date.now();
           try { localStorage.setItem(LAST_KEY, JSON.stringify(last)); } catch (e) {}
@@ -1584,7 +1591,14 @@
       });
       paintCounts();
       apply();
-      jsonp({}).then(applyGlobal).catch(function () {});
+      fetch("plays.json", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("plays");
+        return r.json();
+      }).then(function (data) {
+        if (data && typeof data === "object") data._file = true;
+        applyGlobal(data);
+      }).catch(function () {});
+      askCounts({}).then(applyGlobal).catch(function () {});
       considerPending();
     })();
 
