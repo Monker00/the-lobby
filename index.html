@@ -1488,7 +1488,10 @@
             var el = grid.children[i];
             if (el.classList && el.classList.contains("card") && !el.hidden) { first = el; break; }
           }
-          if (first) location.href = first.querySelector("h2 a").href;
+          if (first) {
+            notePlay(keyOf(first));
+            location.href = first.querySelector("h2 a").href;
+          }
         }
       });
       document.addEventListener("keydown", function (e) {

@@ -54,6 +54,14 @@ On every hub update that adds a game, tag it before you finish. If several games
 - `rpg`: role-playing games, including Pokémon
 - `retro`: Game Boy, GBA, DS, Flash, and other older console games
 
+## Play counter
+
+Every game on the hub is counted by the play counter in `index.html`. A new game gets that counter by being a normal card. Do not add a game that skips it, and do not build a second counter.
+
+A counted card is an `article.card` in the game grid. It has an `h2` link and a `.badges` element. The count key is that link's `href`, exactly as written, including the trailing slash. The Play link and the title link use that same `href`. The badge for the count is added into `.badges`, and Popular sorts by the same number.
+
+Opening the game from its card counts. Opening it from the search box with Enter counts too. Request and Suggest do not count. A pack with one card counts as that card. A version that should have its own number needs its own card.
+
 ## Project
 
 TODO: One sentence on what this project is, who it is for, and the stack it uses.

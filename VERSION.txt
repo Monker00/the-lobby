@@ -1,3 +1,5 @@
+opening a game from search counts as a play, the same as opening it from the card.
+
 ovo, the original, gets past the loading screen. the pictures that were missing now load with the game.
 
 snow rider 3d uses the current crazygames build. the old opening screen is gone.
