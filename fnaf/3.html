@@ -19,22 +19,40 @@
     <title>Five Nights at Freddy's 3</title>
   <style>
   html, body { margin:0; height:100%; overflow:hidden; background:#1d1d1d; }
-  body > div:first-of-type { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  body > div:first-of-type { position:fixed !important; inset:0 !important; margin:0 !important; display:block !important; }
 </style>
 <script>
 (function () {
-  function fit() {
+  function center() {
     var c = document.getElementById("MMFCanvas");
-    if (!c) return;
-    var w = c.width || 1280, h = c.height || 720;
-    var s = Math.min(window.innerWidth / w, window.innerHeight / h);
-    c.style.width = Math.floor(w * s) + "px";
-    c.style.height = Math.floor(h * s) + "px";
+    if (!c || !c.width || !c.height) return;
+    var w = c.width, h = c.height;
+    c.style.width = w + "px";
+    c.style.height = h + "px";
+    c.style.display = "block";
+    c.style.margin = "0";
+    var x = Math.max(0, Math.floor((window.innerWidth - w) / 2));
+    var y = Math.max(0, Math.floor((window.innerHeight - h) / 2));
+    var box = c.parentElement;
+    if (box && box.className === "MMFDiv") {
+      c.style.margin = "0";
+      box.style.width = w + "px";
+      box.style.height = h + "px";
+      box.style.marginLeft = x + "px";
+      box.style.marginTop = y + "px";
+      box.style.marginRight = "0";
+      box.style.marginBottom = "0";
+    } else {
+      c.style.marginLeft = x + "px";
+      c.style.marginTop = y + "px";
+      c.style.marginRight = "0";
+      c.style.marginBottom = "0";
+    }
   }
-  window.addEventListener("resize", fit);
-  setInterval(fit, 400);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fit);
-  else fit();
+  window.addEventListener("resize", center);
+  setInterval(center, 400);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", center);
+  else center();
 })();
 </script>
 </head>

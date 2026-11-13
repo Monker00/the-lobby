@@ -1,3 +1,5 @@
+five nights at freddy's 3 and 4 sit in the center of the window. the empty space is split on both sides.
+
 snow rider 3d loads through the hub, so it still opens when files.gamebiz.com is blocked.
 
 snow rider 3d loads the current build on its own. the hub page stays usable while it starts.
