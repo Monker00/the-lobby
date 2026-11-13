@@ -27,7 +27,9 @@ Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to ope
 
 The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, `sw.js`, `cork7/index.html`, `smash-karts/index.html`, `tanuki-sunset/index.html`, `snow-rider/index.html`, `donkey-kong-94/index.html`, `infinite-craft/index.html`, `pokemon-emerald-extended-cut/index.html`, `fnaf/`, `granny/1.html`, `granny/1-life.html`, `granny/index.html`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`.
 
-When a page loads files from jsDelivr, use `https://fastly.jsdelivr.net`. Do not use `https://cdn.jsdelivr.net`. The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
+When a page loads files from jsDelivr, use `https://fastly.jsdelivr.net`. Do not use `https://cdn.jsdelivr.net`. This applies to new links and to any link you change. `cdn.jsdelivr.net` is blocked on the school network, and that shows up as a network error.
+
+The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
 
