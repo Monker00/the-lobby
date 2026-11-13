@@ -1,3 +1,5 @@
+snow rider 3d loads through the hub, so it still opens when files.gamebiz.com is blocked.
+
 snow rider 3d loads the current build on its own. the hub page stays usable while it starts.
 
 tanuki sunset loads the slope again.
