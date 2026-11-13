@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join hub.zip</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    button { font: inherit; padding: 0.6rem 1rem; }
+    #status { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Join hub.zip</h1>
+  <p>Choose the <code>hub.zip</code> parts together. Any number is fine, from one part up. This stays on this Chromebook. Nothing is uploaded.</p>
+  <input id="files" type="file" multiple>
+  <p><button id="go" type="button">Save hub.zip</button></p>
+  <p id="status"></p>
+  <script>
+    const status = document.getElementById("status");
+    function partNumber(name) {
+      const match = /(\d+)(?:\.[^.]+)?$/.exec(name);
+      return match ? Number(match[1]) : 0;
+    }
+    document.getElementById("go").onclick = () => {
+      const files = [...document.getElementById("files").files];
+      if (!files.length) {
+        status.textContent = "Choose the hub.zip parts.";
+        return;
+      }
+      files.sort((a, b) => partNumber(a.name) - partNumber(b.name) || a.name.localeCompare(b.name));
+      const blob = new Blob(files, { type: "application/zip" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hub.zip";
+      a.click();
+      const label = files.length === 1 ? "1 part" : files.length + " parts";
+      status.textContent = "Started saving hub.zip from " + label + " (" + Math.round(blob.size / 1048576) + " MB). Check Downloads.";
+    };
+  </script>
+</body>
+</html>
