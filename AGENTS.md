@@ -37,6 +37,23 @@ On every hub update, refresh `/workspace/hub.zip` from the full current publish 
 
 Also split that zip into 64 MB pieces in `/workspace/hub-parts`, named `hub.zip.00`, `hub.zip.01`, and so on, replacing the old pieces. Do this on every update. Do not commit the pieces. The joined pieces must match `hub.zip` byte for byte.
 
+## Categories
+
+The chips by the search bar on `index.html` are the category filters. When a game is added or changed, set that card's `data-cats` to every chip that fits. A game can have more than one. Use the chip's `data-cat` value, separated by spaces.
+
+On every hub update that adds a game, tag it before you finish. If several games share a kind that has no chip, add the chip and tag the older games that belong in it in the same change. Remove a chip that no longer matches any game. Keep the buttons in the same order as this list.
+
+- `sports`: sports and physical games, including ball games, ski, and racing
+- `action`: fighting, shooting, chasing, and running
+- `adventure`: platformers, story games, and exploration
+- `party`: two or more people on one device
+- `online`: online multiplayer
+- `casual`: idle, clicker, and light games
+- `horror`: horror games
+- `driving`: driving, racing, sleds, and bikes
+- `rpg`: role-playing games, including Pokémon
+- `retro`: Game Boy, GBA, DS, Flash, and other older console games
+
 ## Project
 
 TODO: One sentence on what this project is, who it is for, and the stack it uses.
