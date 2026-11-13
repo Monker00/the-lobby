@@ -1,3 +1,7 @@
+snow rider 3d uses the current crazygames build. the old opening screen is gone.
+
+bloxd.io and friendly neighborhood spider-man are off the hub.
+
 horror, driving, rpg, and retro are in the category row. each game that fits is already tagged.
 
 play counts show on the game cards from the hub itself. a newer total still replaces them when the counter answers.
