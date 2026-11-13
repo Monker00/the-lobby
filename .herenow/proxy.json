@@ -91,6 +91,10 @@
         "Referer": "https://www.crazygames.com/"
       },
       "rateLimit": "5000/minute/ip"
+    },
+    "/ovo/files/*": {
+      "upstream": "https://raw.githubusercontent.com/OvO-Modloader/ovo-modloader.github.io/main/versions/1.4.5",
+      "rateLimit": "5000/minute/ip"
     }
   }
 }

@@ -1,3 +1,5 @@
+ovo, the original, gets past the loading screen. the pictures that were missing now load with the game.
+
 snow rider 3d uses the current crazygames build. the old opening screen is gone.
 
 bloxd.io and friendly neighborhood spider-man are off the hub.
