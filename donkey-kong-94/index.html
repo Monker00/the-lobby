@@ -79,12 +79,12 @@
         document.getElementById("game").style.display = "block";
         document.getElementById("startButton").style.display = "none";
         EJS_player = "#game";
-        EJS_core = "gba";
+        EJS_core = "gb";
         EJS_color = "#000000";
         EJS_startOnLoaded = true;
-        EJS_pathtodata = "https://cdn.jsdelivr.net/gh/bubblfan/emu@master/";
+        EJS_pathtodata = "https://fastly.jsdelivr.net/gh/bubblfan/emu@master/";
         EJS_gameUrl =
-          "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main/gb/Donkey%20Kong%20(Japan%2C%20USA)%20(En)%20(SGB%20Enhanced).zip";
+          "https://fastly.jsdelivr.net/gh/ap-math-class/exams@main/gb/Donkey%20Kong%20(Japan%2C%20USA)%20(En)%20(SGB%20Enhanced).zip";
         loadGame();
       }
       document
@@ -93,7 +93,7 @@
       function loadGame() {
         var script = document.createElement("script");
         script.src =
-          "https://cdn.jsdelivr.net/gh/bubblfan/emu@master/loader.js";
+          "https://fastly.jsdelivr.net/gh/bubblfan/emu@master/loader.js";
         document.body.appendChild(script);
       }
     </script>

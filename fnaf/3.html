@@ -5,7 +5,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <base href="https://cdn.jsdelivr.net/gh/bubblfan/fnaf@latest/3/" />
+    <base href="https://fastly.jsdelivr.net/gh/bubblfan/fnaf@latest/3/" />
     <link rel="stylesheet" type="text/css" href="style.css" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -17,7 +17,27 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="HandheldFriendly" content="true" />
     <title>Five Nights at Freddy's 3</title>
-  </head>
+  <style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#1d1d1d; }
+  body > div:first-of-type { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+</style>
+<script>
+(function () {
+  function fit() {
+    var c = document.getElementById("MMFCanvas");
+    if (!c) return;
+    var w = c.width || 1280, h = c.height || 720;
+    var s = Math.min(window.innerWidth / w, window.innerHeight / h);
+    c.style.width = Math.floor(w * s) + "px";
+    c.style.height = Math.floor(h * s) + "px";
+  }
+  window.addEventListener("resize", fit);
+  setInterval(fit, 400);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fit);
+  else fit();
+})();
+</script>
+</head>
 
   <body>
     <div

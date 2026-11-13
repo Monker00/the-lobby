@@ -4,76 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tanuki Sunset</title>
-  <base href="https://cdn.jsdelivr.net/gh/bubbls/Tanuki-Sunset@master/">
   <style>
-    html, body { margin:0; height:100%; background:#231F20; overflow:hidden; }
+    html, body { margin:0; height:100%; background:#231F20; overflow:hidden; color:#fff; font:14px sans-serif; }
     #unityContainer { width:100vw; height:100vh; }
-    canvas { width:100% !important; height:100% !important; }
+    #load { position:fixed; left:0; right:0; top:46%; text-align:center; }
     #hub-back { position:fixed; left:4px; bottom:3px; z-index:40; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
   </style>
 </head>
 <body>
   <div id="unityContainer"></div>
-  <a id="hub-back" href="#">all games</a>
-  <script src="Build/UnityLoader.js"></script>
+  <p id="load">Loading Tanuki Sunset…</p>
+  <a id="hub-back" href="/">all games</a>
   <script>
+    var BUILD = "https://fastly.jsdelivr.net/gh/bubbls/Tanuki-Sunset@master/Build/";
+    var PINNED = "https://fastly.jsdelivr.net/gh/bubbls/Tanuki-Sunset@54593ffd2ff9f4b36edddb0331e2b6fd9cf236d0/Build/";
     document.getElementById("hub-back").href = location.origin + "/";
-    window.mergedBlobUrls = {};
-    window.assetsReady = false;
 
-    function mergeSplitFile(fileUrlBase, numParts) {
-      var partUrls = [];
-      for (var i = 1; i <= numParts; i++) partUrls.push(fileUrlBase + ".part" + i);
-      return Promise.all(partUrls.map(function (url) { return fetch(url); })).then(function (responses) {
-        if (responses.some(function (r) { return !r.ok; })) return null;
-        return Promise.all(responses.map(function (r) { return r.arrayBuffer(); })).then(function (parts) {
-          return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
-        });
-      }).catch(function () { return null; });
+    function mergeData() {
+      var urls = [1, 2, 3].map(function (n) { return BUILD + "WebGL.data.unityweb.part" + n; });
+      return Promise.all(urls.map(function (url) { return fetch(url); })).then(function (responses) {
+        if (responses.some(function (r) { return !r.ok; })) throw new Error("data");
+        return Promise.all(responses.map(function (r) { return r.arrayBuffer(); }));
+      }).then(function (parts) {
+        return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
+      });
     }
 
-    function setupXHRInterceptor() {
-      if (window.xhrInterceptorInstalled) return;
+    function isDataUrl(url) {
+      url = String(url || "");
+      return url.indexOf("WebGL.data.unityweb") !== -1 && url.indexOf(".part") === -1;
+    }
+
+    (function () {
       var originalOpen = XMLHttpRequest.prototype.open;
       var originalSend = XMLHttpRequest.prototype.send;
       XMLHttpRequest.prototype.open = function (method, url) {
+        this._method = method;
         this._url = url;
-        var finalUrl = url;
-        var decoded = "";
-        try { decoded = decodeURIComponent(url); } catch (e) { decoded = String(url); }
-        var names = Object.keys(window.mergedBlobUrls);
-        for (var i = 0; i < names.length; i++) {
-          var filename = names[i];
-          if (String(url).indexOf(filename) !== -1 || decoded.indexOf(filename) !== -1) {
-            finalUrl = window.mergedBlobUrls[filename];
-            break;
-          }
-        }
-        arguments[1] = finalUrl;
+        this._async = arguments[2];
         return originalOpen.apply(this, arguments);
       };
       XMLHttpRequest.prototype.send = function () {
         var xhr = this;
         var args = arguments;
-        if (!window.assetsReady) {
-          var wait = setInterval(function () {
-            if (!window.assetsReady) return;
-            clearInterval(wait);
-            originalSend.apply(xhr, args);
-          }, 50);
-          return;
+        var url = xhr._url;
+        function go(finalUrl) {
+          if (finalUrl && finalUrl !== url) originalOpen.call(xhr, xhr._method || "GET", finalUrl, xhr._async !== false);
+          return originalSend.apply(xhr, args);
         }
-        return originalSend.apply(this, arguments);
+        if (!isDataUrl(url)) return originalSend.apply(xhr, args);
+        if (window.dataBlob) return go(window.dataBlob);
+        var wait = setInterval(function () {
+          if (!window.dataBlob) return;
+          clearInterval(wait);
+          go(window.dataBlob);
+        }, 50);
       };
-      window.xhrInterceptorInstalled = true;
-    }
+    })();
 
-    setupXHRInterceptor();
-    mergeSplitFile("Build/WebGL.data.unityweb", 3).then(function (blobUrl) {
-      if (blobUrl) window.mergedBlobUrls["Build/WebGL.data.unityweb"] = blobUrl;
-      window.assetsReady = true;
-      UnityLoader.instantiate("unityContainer", "Build/WebGL.json");
-    });
+    var script = document.createElement("script");
+    script.src = BUILD + "UnityLoader.js";
+    script.onload = function () {
+      window.unityMainBuildUrl = PINNED;
+      mergeData().then(function (blob) {
+        window.dataBlob = blob;
+        var load = document.getElementById("load");
+        if (load) load.remove();
+        UnityLoader.instantiate("unityContainer", BUILD + "WebGL.json");
+      }).catch(function () {
+        var load = document.getElementById("load");
+        if (load) load.textContent = "Tanuki Sunset did not open. Reload the page.";
+      });
+    };
+    script.onerror = function () {
+      var load = document.getElementById("load");
+      if (load) load.textContent = "Tanuki Sunset did not open. Reload the page.";
+    };
+    document.body.appendChild(script);
   </script>
 </body>
 </html>

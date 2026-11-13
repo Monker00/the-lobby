@@ -24,14 +24,6 @@
       },
       "rateLimit": "5000/minute/ip"
     },
-    "/snow-rider/live/*": {
-      "upstream": "https://files.gamebiz.com/game/snow-rider-3d",
-      "headers": {
-        "Origin": "https://files.gamebiz.com",
-        "Referer": "https://files.gamebiz.com/game/snow-rider-3d/"
-      },
-      "rateLimit": "5000/minute/ip"
-    },
     "/cork7/live/*": {
       "upstream": "https://cork7.com",
       "headers": {
