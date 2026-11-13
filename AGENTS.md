@@ -25,11 +25,13 @@ Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to ope
 
 ## Source
 
-The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, `sw.js`, `cork7/index.html`, `smash-karts/index.html`, `tanuki-sunset/index.html`, `granny/1.html`, `granny/1-life.html`, `granny/index.html`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`. The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
+The hub pages kept in git are `index.html`, `gate.js`, `hub-reward.js`, `VERSION.txt`, `changelog/`, `request/`, `suggest/`, `bug/`, `.herenow/proxy.json`, `sw.js`, `cork7/index.html`, `smash-karts/index.html`, `tanuki-sunset/index.html`, `snow-rider/index.html`, `donkey-kong-94/index.html`, `infinite-craft/index.html`, `fnaf/`, `granny/1.html`, `granny/1-life.html`, `granny/index.html`, and the Ragdoll Hit page files `ragdoll-hit/index.html`, `ragdoll-hit/poki-sdk.js`, and `ragdoll-hit/unity-2020.js`. The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
 
-On every hub update, refresh `/workspace/hub.zip` from the full current publish file list of the current hub, including every game build. Check each file's hash. Uploading that zip to here.now must recreate the same site. Replace the file, and write the slug and version id to `/workspace/hub-version.txt`. A hub update is not done until that zip exists and matches the live site. Do this every time, including when the zip is missing. Do not commit the zip or that version file. The agent store cannot hold a file this large. Do not leave a zip of only the git pages.
+On every hub update, refresh `/workspace/hub.zip` from the full current publish file list of the current hub, including every game build, then add the pages just changed so the zip is the site the user can upload. Check each file's hash. Uploading that zip to here.now must recreate the same site. Replace the file, and write the slug and version id to `/workspace/hub-version.txt` when a publish finishes. A hub update is not done until that zip exists. Do this every time, including when the zip is missing. Do not commit the zip or that version file. The agent store cannot hold a file this large. Do not leave a zip of only the git pages.
+
+Also split that zip into 64 MB pieces in `/workspace/hub-parts`, named `hub.zip.00`, `hub.zip.01`, and so on, replacing the old pieces. Do this on every update. Do not commit the pieces. The joined pieces must match `hub.zip` byte for byte.
 
 ## Project
 

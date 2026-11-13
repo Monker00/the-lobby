@@ -161,22 +161,6 @@
     .tag.ads    { background:rgba(248,113,113,.12); color:#fca5a5; border-color:rgba(248,113,113,.35); }
     .tag.pop    { background:rgba(244,114,182,.14); color:#f9a8d4; border-color:rgba(244,114,182,.45); }
     .tag.fresh  { background:rgba(167,139,250,.16); color:#ddd6fe; border-color:rgba(167,139,250,.45); }
-    .corner { position:absolute; top:0; right:0; z-index:2; width:108px; height:108px; overflow:hidden; pointer-events:none; }
-    .corner span {
-      position:absolute; top:20px; right:-26px; width:132px; padding:5px 0;
-      transform:rotate(45deg); text-align:center; color:#fff;
-      font:800 12px/1.35 var(--font); letter-spacing:.08em; text-transform:uppercase;
-      text-shadow:0 1px 0 rgba(0,0,0,.28);
-      box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -1px 0 rgba(0,0,0,.2) inset, 0 6px 10px rgba(0,0,0,.28);
-    }
-    .corner.fresh span { background:linear-gradient(180deg, #efeaff 0%, #a78bfa 38%, #6d28d9 100%); }
-    .corner.pop span { background:linear-gradient(180deg, #fff1f2 0%, #fb7185 38%, #e11d48 100%); }
-    .card:has(.corner) .badges { top:auto; bottom:8px; right:8px; }
-    .grid.view-compact .corner { width:92px; height:92px; }
-    .grid.view-compact .corner span { top:16px; right:-30px; width:118px; font-size:10px; letter-spacing:.06em; padding:3px 0; }
-    .grid.view-compact .card:has(.corner) .badges { bottom:4px; right:6px; }
-    .grid.view-list .corner { width:96px; height:96px; }
-    .grid.view-list .corner span { top:18px; right:-28px; font-size:10px; }
     .actions { display:flex; align-items:center; gap:10px; margin-top:14px; position:relative; z-index:1; }
     .play { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:9px; text-decoration:none;
             font:700 13px var(--font); color:#fff; background:linear-gradient(135deg, var(--g1), var(--g2));
@@ -243,7 +227,7 @@
 <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <span class="eyebrow"><span class="dot"></span>56 games</span>
+        <span class="eyebrow"><span class="dot"></span>60 games</span>
         <div class="hero-actions">
         <a class="req-btn" href="request/" id="req-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>Request a game</a>
         <a class="req-btn bug" href="bug/" id="bug-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v3M5.5 4.5l-2-1.5M10.5 4.5l2-1.5M3.5 8H2M14 8h-1.5M5 13l-1.5 1.5M11 13l1.5 1.5"/><rect x="5" y="5" width="6" height="7" rx="3"/></svg>Report a bug</a>
@@ -298,7 +282,7 @@
         </div>
       </div>
       <p class="sort-note" id="sort-note">Newest games added to the hub.</p>
-      <span class="count" id="count" aria-live="polite">56 games</span>
+      <span class="count" id="count" aria-live="polite">60 games</span>
     </div>
   </nav>
 
@@ -306,8 +290,60 @@
     <div class="grid" id="grid">
       <!-- To add a game: copy one <article> block, change the link, name, text, data-cats and colors. -->
 
+      <article data-added="650" class="card" data-name="fnaf five nights at freddy's freddys 1 2 3 4 sister location pizzeria simulator ultimate custom night" data-cats="horror action" style="--g1:#b45309;--g2:#7f1d1d">
+        <div class="banner"><span class="mono">FN</span><div class="badges"><span class="badge">Horror</span></div></div>
+        <div class="body">
+          <h2><a href="fnaf/">Five Nights at Freddy's</a></h2>
+          <p class="desc">The main nights, from the first pizzeria through Ultimate Custom Night.</p>
+          <ul class="notes">
+            <li>Pick a game. Watch the cameras and make it to 6 AM</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Horror</span></div>
+          <div class="actions"><a class="play" href="fnaf/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="640" class="card" data-name="infinite craft neal agarwal combine elements water fire wind earth" data-cats="casual puzzle" style="--g1:#38bdf8;--g2:#f97316">
+        <div class="banner"><span class="mono">IC</span><div class="badges"><span class="badge">Puzzle</span></div></div>
+        <div class="body">
+          <h2><a href="infinite-craft/">Infinite Craft</a></h2>
+          <p class="desc">Start with water, fire, wind, and earth. Drag two together and see what they make.</p>
+          <ul class="notes">
+            <li>Drag one element onto another. New results stay in the list</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Puzzle</span></div>
+          <div class="actions"><a class="play" href="infinite-craft/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="630" class="card" data-name="donkey kong 94 game boy mario pauline" data-cats="adventure action" style="--g1:#dc2626;--g2:#854d0e">
+        <div class="banner"><span class="mono">DK</span><div class="badges"><span class="badge">Platform</span></div></div>
+        <div class="body">
+          <h2><a href="donkey-kong-94/">Donkey Kong 94</a></h2>
+          <p class="desc">Mario climbs after Pauline. Flip switches, grab hammers, and clear the stages.</p>
+          <ul class="notes">
+            <li>Press play, then the arrows move. <kbd>A</kbd> and <kbd>B</kbd> jump and use what you are holding</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Adventure</span></div>
+          <div class="actions"><a class="play" href="donkey-kong-94/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
+      <article data-added="620" class="card" data-name="snow rider 3d sled ski downhill gifts gamebiz" data-cats="sports action" style="--g1:#7dd3fc;--g2:#1d4ed8">
+        <div class="banner"><span class="mono">SR</span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="body">
+          <h2><a href="snow-rider/">Snow Rider 3D</a></h2>
+          <p class="desc">Ride a sled down the slope, dodge the trees, and grab the gifts.</p>
+          <ul class="notes">
+            <li><kbd>A</kbd> <kbd>D</kbd> or the arrows steer. <kbd>W</kbd> or up jumps</li>
+          </ul>
+          <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Sports</span></div>
+          <div class="actions"><a class="play" href="snow-rider/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+        </div>
+      </article>
+
       <article data-added="610" class="card" data-name="tanuki sunset skate downhill delivery raccoon trick" data-cats="sports action" style="--g1:#f97316;--g2:#7c2d12">
-        <div class="banner"><span class="mono">TS</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="banner"><span class="mono">TS</span><div class="badges"><span class="badge">Sports</span></div></div>
         <div class="body">
           <h2><a href="tanuki-sunset/">Tanuki Sunset</a></h2>
           <p class="desc">Skate downhill, deliver orders, and land the tricks.</p>
@@ -320,7 +356,7 @@
       </article>
 
       <article data-added="600" class="card" data-name="smash karts smashkarts io kart battle rockets arena tall team" data-cats="action sports online party" style="--g1:#f97316;--g2:#facc15">
-        <div class="banner"><span class="mono">SK</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="banner"><span class="mono">SK</span><div class="badges"><span class="badge">Online</span></div></div>
         <div class="body">
           <h2><a href="smash-karts/">Smash Karts</a></h2>
           <p class="desc">Drive fast, fire rockets, and blow up other karts in a live arena.</p>
@@ -334,7 +370,7 @@
       </article>
 
       <article data-added="590" class="card" data-name="abstract notes link esm" data-cats="" style="--g1:#e5e7eb;--g2:#111827">
-        <div class="banner"><span class="mono">Ab</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Link</span></div></div>
+        <div class="banner"><span class="mono">Ab</span><div class="badges"><span class="badge">Link</span></div></div>
         <div class="body">
           <h2><a href="https://cdn.jsdelivr.net/gh/xzvtps/notes-48zn1-1@main/v00001/index.svg">Abstract</a></h2>
           <p class="desc">A proxy. Open it, then go to the site you want.</p>
@@ -347,7 +383,7 @@
       </article>
 
       <article data-added="580" class="card" data-name="cork7 cork 7 ski freeski snow park tricks rails" data-cats="sports action" style="--g1:#7dd3fc;--g2:#0369a1">
-        <div class="banner"><span class="mono">C7</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="banner"><span class="mono">C7</span><div class="badges"><span class="badge">Sports</span></div></div>
         <div class="body">
           <h2><a href="cork7/">Cork7</a></h2>
           <p class="desc">Ski a park, spin, and land it.</p>
@@ -361,7 +397,7 @@
       </article>
 
       <article data-added="570" class="card" data-name="ragdoll hit ericetto stickman fight weapons" data-cats="action party" style="--g1:#fb7185;--g2:#9f1239">
-        <div class="banner"><span class="mono">RH</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Fighting</span></div></div>
+        <div class="banner"><span class="mono">RH</span><div class="badges"><span class="badge">Fighting</span></div></div>
         <div class="body">
           <h2><a href="ragdoll-hit/">Ragdoll Hit</a></h2>
           <p class="desc">Stickman fights with punches, kicks, and weapons.</p>
@@ -375,13 +411,13 @@
       </article>
 
       <article data-added="560" class="card" data-name="krillion unlimited playdaily trivia rare answer endless dive" data-cats="casual party online" style="--g1:#22d3ee;--g2:#1e3a8a">
-        <div class="banner"><span class="mono">KR</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Trivia</span></div></div>
+        <div class="banner"><span class="mono">KR</span><div class="badges"><span class="badge">Trivia</span></div></div>
         <div class="body">
           <h2><a href="krillion/">Krillion Unlimited</a></h2>
           <p class="desc">Seven open prompts, 25 seconds each. A rare answer sinks you further.</p>
           <ul class="notes">
             <li>Type one answer and send it. A wrong guess can be tried again until the timer ends</li>
-            <li>Classic is seven prompts. Endless keeps dealing. The game fills the window and pauses when you switch tabs</li>
+            <li>Classic is seven prompts. Endless keeps dealing. The game fills the window and keeps running when you switch tabs or leave the window</li>
           </ul>
           <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Casual</span></div>
           <div class="actions"><a class="play" href="krillion/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
@@ -389,7 +425,7 @@
       </article>
 
       <article data-added="550" class="card" data-name="twerk race 3d fun run crazygames runner dance" data-cats="action casual sports" style="--g1:#ec4899;--g2:#7c3aed">
-        <div class="banner"><span class="mono">TR</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Runner</span></div></div>
+        <div class="banner"><span class="mono">TR</span><div class="badges"><span class="badge">Runner</span></div></div>
         <div class="body">
           <h2><a href="twerk/">Twerk Race 3D</a></h2>
           <p class="desc">Race a colorful track, grab food, and finish with a dance-off.</p>
@@ -404,7 +440,7 @@
       </article>
 
       <article data-added="540" class="card" data-name="bloxd io bedwars skywars minecraft blocks party lobby worlds" data-cats="action online adventure" style="--g1:#16a34a;--g2:#14532d">
-        <div class="banner"><span class="mono">BX</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="banner"><span class="mono">BX</span><div class="badges"><span class="badge">Online</span></div></div>
         <div class="body">
           <h2><a href="bloxd/">Bloxd.io</a></h2>
           <p class="desc">Block games with other players. Bedwars, skywars, and a party code for a lobby with the people you pick.</p>
@@ -418,7 +454,7 @@
       </article>
 
       <article data-added="520" class="card" data-name="baseball bros baseballbros blue wizard" data-cats="sports party online" style="--g1:#1d4ed8;--g2:#b91c1c">
-        <div class="banner"><span class="mono">BA</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Sports</span></div></div>
+        <div class="banner"><span class="mono">BA</span><div class="badges"><span class="badge">Sports</span></div></div>
         <div class="body">
           <h2><a href="baseball-bros/">Baseball Bros</a></h2>
           <p class="desc">Fast arcade baseball from the Basket Bros team, with the current 2026 roster.</p>
@@ -432,7 +468,7 @@
       </article>
 
       <article data-added="510" class="card" data-name="run 3 runner tunnel space cool math player03" data-cats="action adventure" style="--g1:#7c3aed;--g2:#0f172a">
-        <div class="banner"><span class="mono">R3</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Runner</span></div></div>
+        <div class="banner"><span class="mono">R3</span><div class="badges"><span class="badge">Runner</span></div></div>
         <div class="body">
           <h2><a href="run-3/">Run 3</a></h2>
           <p class="desc">Run along a tunnel in space, jump the gaps, and switch tunnels when the path runs out.</p>
@@ -446,7 +482,7 @@
       </article>
 
       <article data-added="500" class="card" data-name="veck io legion fps shooter crazygames" data-cats="action online" style="--g1:#e11d48;--g2:#1f2937">
-        <div class="banner"><span class="mono">VK</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="banner"><span class="mono">VK</span><div class="badges"><span class="badge">Online</span></div></div>
         <div class="body">
           <h2><a href="veck/">Veck.io</a></h2>
           <p class="desc">Fast FPS matches with other players.</p>
@@ -460,7 +496,7 @@
       </article>
 
       <article data-added="490" class="card" data-name="netquel softbear space io asteroids spacecraft crazygames fleet" data-cats="action online" style="--g1:#818cf8;--g2:#312e81">
-        <div class="banner"><span class="mono">NQ</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="banner"><span class="mono">NQ</span><div class="badges"><span class="badge">Online</span></div></div>
         <div class="body">
           <h2><a href="netquel/">Netquel</a></h2>
           <p class="desc">Mine asteroids and grow a fleet of ships in a live space match.</p>
@@ -474,7 +510,7 @@
       </article>
 
       <article data-added="480" class="card" data-name="drive mad fancade monster truck physics driving" data-cats="sports" style="--g1:#f59e0b;--g2:#ea580c">
-        <div class="banner"><span class="mono">DM</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Driving</span></div></div>
+        <div class="banner"><span class="mono">DM</span><div class="badges"><span class="badge">Driving</span></div></div>
         <div class="body">
           <h2><a href="drive-mad/">Drive Mad</a></h2>
           <p class="desc">Balance a truck through short obstacle levels. Speed is less important than staying upright.</p>
@@ -544,7 +580,7 @@
       </article>
 
       <article data-added="420" class="card" data-name="2v2 io legion fps building battle royale" data-cats="action online" style="--g1:#f97316;--g2:#111827">
-        <div class="banner"><span class="mono">2V</span><span class="corner pop"><span>Popular</span></span><div class="badges"><span class="badge">Online</span></div></div>
+        <div class="banner"><span class="mono">2V</span><div class="badges"><span class="badge">Online</span></div></div>
         <div class="body">
           <h2><a href="2v2/">2v2.io</a></h2>
           <p class="desc">Building shooter. Drop in, build cover, and fight other players.</p>
@@ -778,7 +814,7 @@
       </article>
 
       <article data-added="100" class="card" data-name="ragdoll archers bow arrow" data-cats="action party" style="--g1:#f59e0b;--g2:#ef4444">
-        <div class="banner"><span class="mono">RA</span><span class="corner fresh"><span>New</span></span><div class="badges"><span class="badge">Season 5</span></div></div>
+        <div class="banner"><span class="mono">RA</span><div class="badges"><span class="badge">Season 5</span></div></div>
         <div class="body">
           <h2><a href="ragdoll-archers/">Ragdoll Archers</a></h2>
           <p class="desc">Stickman archery duels. Season 5 adds the newer weapons, including the shotgun.</p>

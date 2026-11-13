@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Nights at Freddy's</title>
+  <style>
+    :root { --bg:#0b0d12; --bg2:#10131a; --line:#252b38; --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
+    .hero { border-bottom:1px solid var(--line); background:
+      radial-gradient(800px 320px at 10% -20%, rgba(120,53,15,.5), transparent 60%),
+      radial-gradient(600px 280px at 90% 0%, rgba(69,10,10,.45), transparent 60%), var(--bg2); }
+    .hero .wrap { padding:28px 22px 26px; }
+    .back { display:inline-block; margin-bottom:12px; color:#c9cfdb; font-size:13px; }
+    .back:hover { color:#fff; }
+    h1 { margin:0 0 8px; font-size:clamp(28px, 5vw, 42px); letter-spacing:-.02em; }
+    .tagline { margin:0; max-width:640px; color:var(--soft); }
+    main { padding:22px 0 40px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px; }
+    .card { display:flex; flex-direction:column; min-height:100%; background:linear-gradient(180deg, #1a1f2a, #151922); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    .card:hover { border-color:#b45309; }
+    .banner { height:84px; display:flex; align-items:flex-end; padding:12px 16px; font-size:28px; font-weight:800; letter-spacing:-.03em; }
+    .body { padding:14px 16px 16px; }
+    h2 { margin:0 0 6px; font-size:18px; }
+    p { margin:0; color:var(--muted); font-size:13.5px; }
+    .play { display:inline-flex; margin-top:12px; height:32px; align-items:center; padding:0 12px; border-radius:9px; background:linear-gradient(135deg, #b45309, #7f1d1d); font-weight:700; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="../">← All games</a>
+      <h1>Five Nights at Freddy's</h1>
+      <p class="tagline">The main nights. Watch the cameras, save power, and make it to 6 AM.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <a class="card" href="1.html"><div class="banner" style="background:linear-gradient(135deg,#7f1d1d,#44403c)">1</div><div class="body"><h2>Five Nights at Freddy's</h2><p>Freddy, Bonnie, Chica, and Foxy. Five nights at the first pizzeria.</p><span class="play">Play</span></div></a>
+      <a class="card" href="2.html"><div class="banner" style="background:linear-gradient(135deg,#b45309,#7f1d1d)">2</div><div class="body"><h2>Five Nights at Freddy's 2</h2><p>The toy animatronics, the old ones, and a flashlight.</p><span class="play">Play</span></div></a>
+      <a class="card" href="3.html"><div class="banner" style="background:linear-gradient(135deg,#44403c,#1c1917)">3</div><div class="body"><h2>Five Nights at Freddy's 3</h2><p>Springtrap in the horror attraction. Keep the systems running.</p><span class="play">Play</span></div></a>
+      <a class="card" href="4.html"><div class="banner" style="background:linear-gradient(135deg,#450a0a,#292524)">4</div><div class="body"><h2>Five Nights at Freddy's 4</h2><p>The bedroom. Listen at the doors and don't turn too late.</p><span class="play">Play</span></div></a>
+      <a class="card" href="sl.html"><div class="banner" style="background:linear-gradient(135deg,#1e3a8a,#6b21a8)">SL</div><div class="body"><h2>Sister Location</h2><p>Circus Baby's rental. Follow the instructions, then don't.</p><span class="play">Play</span></div></a>
+      <a class="card" href="ps.html"><div class="banner" style="background:linear-gradient(135deg,#14532d,#44403c)">PS</div><div class="body"><h2>Pizzeria Simulator</h2><p>Buy the salvage, run the pizzeria, and finish the week.</p><span class="play">Play</span></div></a>
+      <a class="card" href="ucn.html"><div class="banner" style="background:linear-gradient(135deg,#111827,#7f1d1d)">UCN</div><div class="body"><h2>Ultimate Custom Night</h2><p>Pick the animatronics and see how high the night goes.</p><span class="play">Play</span></div></a>
+    </div>
+  </main>
+</body>
+</html>
