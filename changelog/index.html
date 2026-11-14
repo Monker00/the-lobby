@@ -76,24 +76,25 @@
   body { background:transparent; }
   html::before, html::after { content:""; position:fixed; pointer-events:none; z-index:-1; }
   html::before {
-    inset:-25%;
+    inset:-30%;
     background:
-      radial-gradient(closest-side at 22% 18%, rgba(255,255,255,.18), transparent 72%),
-      radial-gradient(closest-side at 80% 10%, rgba(255,255,255,.12), transparent 70%),
-      radial-gradient(closest-side at 56% 86%, rgba(255,255,255,.1), transparent 72%);
-    filter:blur(36px);
-    animation:lobby-flow 26s ease-in-out infinite alternate;
+      radial-gradient(85vw 75vh at 8% 0%, rgba(255,255,255,.5), transparent 62%),
+      radial-gradient(75vw 80vh at 100% 8%, rgba(255,255,255,.36), transparent 64%),
+      radial-gradient(90vw 70vh at 30% 100%, rgba(255,255,255,.32), transparent 66%),
+      radial-gradient(55vw 50vh at 55% 45%, rgba(255,255,255,.2), transparent 70%);
+    filter:blur(16px);
+    animation:lobby-flow 18s ease-in-out infinite alternate;
   }
   html::after {
     inset:0;
     background-image:
-      linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.16) 1px, transparent 1px);
     background-size:46px 46px;
-    -webkit-mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%);
-    mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%);
+    -webkit-mask-image:radial-gradient(140% 110% at 50% 35%, #000 15%, rgba(0,0,0,.72) 72%, transparent 100%);
+    mask-image:radial-gradient(140% 110% at 50% 35%, #000 15%, rgba(0,0,0,.72) 72%, transparent 100%);
   }
-  @keyframes lobby-flow { from { transform:translate3d(-3%, -2%, 0) scale(1); } to { transform:translate3d(4%, 3%, 0) scale(1.08); } }
+  @keyframes lobby-flow { from { transform:translate3d(-8%, -6%, 0) scale(1); } to { transform:translate3d(10%, 8%, 0) scale(1.12); } }
   @media (prefers-reduced-motion: reduce) { html::before { animation:none; } }
   .hero { background:transparent; }
   .hero::after { display:none; }
@@ -156,6 +157,7 @@
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Krillion Unlimited", href: "../krillion/", text: "Krillion no longer pauses. It keeps running when you switch tabs or leave the window." },
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Cork7", href: "../cork7/", text: "Play stays in Cork7. A run no longer drops you on the game list." },
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Tanuki Sunset", href: "../tanuki-sunset/", text: "Tanuki Sunset draws the game again. The slope, the deliveries, and the tricks are back on the page." },
+    { at: "2026-11-14T22:15:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "The light behind the hub covers the page and moves. The grid is visible too." },
     { at: "2026-11-14T22:10:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "The hub pages have a slow light and a faint grid behind the cards." },
     { at: "2026-11-14T22:05:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "OvO, Kirby, and Escape Road use the same black and white folder pages as the rest." },
     { at: "2026-11-14T22:00:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "The main cards keep the letters on the bar, with no box. Folder cards underline the letters." },
