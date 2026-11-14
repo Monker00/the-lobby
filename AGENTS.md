@@ -35,7 +35,7 @@ On every hub update, commit and push those pages on `main` in the same pass as t
 
 On every hub update, refresh `/workspace/hub.zip` from the full current publish file list of the current hub, including every game build, then add the pages just changed so the zip is the site the user can upload. Check each file's hash. Uploading that zip to here.now must recreate the same site. Replace the file, and write the slug and version id to `/workspace/hub-version.txt` when a publish finishes. A hub update is not done until that zip exists. Do this every time, including when the zip is missing. Do not commit the zip or that version file. The agent store cannot hold a file this large. Do not leave a zip of only the git pages.
 
-Also split that zip into 64 MB pieces in `/workspace/hub-parts`, named `hub.zip.00`, `hub.zip.01`, and so on, replacing the old pieces. Do this on every update. Do not commit the pieces. The joined pieces must match `hub.zip` byte for byte.
+Also split that zip into 64 MB pieces in `/workspace/hub-parts`, named `hub.zip.00`, `hub.zip.01`, and so on. Delete the old pieces first so a shorter zip does not leave an extra part behind. Do this in the same step as refreshing `hub.zip`, before the commit, the publish, or telling the user the update is done. Refreshing the zip without replacing the pieces is unfinished. Do it even when the user publishes the site themselves. Do not commit the pieces. After the split, join the pieces and check they match `hub.zip` byte for byte.
 
 ## Categories
 
