@@ -331,6 +331,73 @@
     html[data-ui="clean"] .remind { background:#111; border-color:rgba(255,255,255,.16); box-shadow:none; }
     html[data-ui="clean"] footer { border-top-color:rgba(255,255,255,.12); color:#6a6a6a; }
 
+    html[data-ui="clean"] .hero .wrap { padding-top:20px; padding-bottom:16px; }
+    html[data-ui="clean"] .hero-top { align-items:center; }
+    html[data-ui="clean"] .eyebrow { display:none; }
+    html[data-ui="clean"] h1 { margin:0; font-size:26px; }
+    html[data-ui="clean"] .tagline { margin-top:4px; font-size:13.5px; }
+    html[data-ui="clean"] .req-btn { height:32px; padding:0 10px; border-radius:8px; font-weight:600; }
+    html[data-ui="clean"] .search { flex:1 1 280px; max-width:none; }
+    html[data-ui="clean"] .search input,
+    html[data-ui="clean"] .sortbtn { height:42px; border-radius:8px; }
+    html[data-ui="clean"] .chips { flex:1 1 100%; gap:2px; }
+    html[data-ui="clean"] .chip { height:34px; padding:0 10px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; }
+    html[data-ui="clean"] .chip:hover { border-bottom-color:rgba(255,255,255,.35); }
+    html[data-ui="clean"] .chip[aria-pressed="true"] { background:transparent; color:#fff; border-bottom-color:#fff; }
+    html[data-ui="clean"] main.wrap { padding-top:14px; }
+    html[data-ui="clean"] .grid:not(.view-list) { grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:8px; }
+    html[data-ui="clean"] .grid:not(.view-list) .card.pack,
+    html[data-ui="clean"] .reqcard { grid-column:1 / -1; }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card {
+      display:grid; grid-template-columns:72px minmax(0, 1fr) auto; align-items:center;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .banner {
+      grid-column:1; grid-row:1 / -1; width:auto; height:100%; min-height:92px; align-self:stretch;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .mono {
+      left:0; right:0; top:auto; bottom:12px; text-align:center; font-size:15px; font-weight:600;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .badges {
+      left:6px; right:6px; top:8px; justify-content:center;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .body { display:contents; }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card h2 {
+      grid-column:2; grid-row:1; margin:0; padding:14px 10px 0 16px; align-self:end;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .desc {
+      grid-column:2; grid-row:2; margin:0; padding:2px 10px 0 16px;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .notes {
+      grid-column:2; grid-row:3; margin:0; padding:4px 10px 14px 16px; max-height:2.8em; overflow:hidden;
+    }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .tags { display:none; }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .actions {
+      grid-column:3; grid-row:1 / span 3; margin:0 14px 0 8px; align-self:center;
+    }
+    html[data-ui="clean"] .card.pack { background:#0c0c0c; }
+    html[data-ui="clean"] .card.pack .banner::before {
+      display:block; content:""; position:absolute; left:0; right:0; bottom:0; top:auto; height:3px; background:#fff;
+    }
+    html[data-ui="clean"] .card.pack .pack-picks span { padding:5px 9px; border-radius:8px; background:#1c1c1c; color:#f2f2f2; }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card.pack .desc,
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card.pack .notes { display:none; }
+    html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card.pack .pack-picks {
+      grid-column:2; grid-row:2 / span 2; margin:0; padding:8px 10px 16px 16px; align-self:start;
+    }
+    html[data-ui="clean"] .reqcard {
+      min-height:0; flex-direction:row; align-items:center; gap:14px; padding:14px 16px;
+    }
+    html[data-ui="clean"] .reqcard h2 { margin:0; }
+    html[data-ui="clean"] .reqcard .plus { width:32px; height:32px; border-radius:8px; font-size:20px; flex:0 0 auto; }
+    html[data-ui="clean"] footer .wrap { padding-top:14px; padding-bottom:20px; }
+    @media (max-width:640px) {
+      html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .card { grid-template-columns:52px minmax(0, 1fr); }
+      html[data-ui="clean"] .grid:not(.view-compact):not(.view-list):not(.mine) .actions {
+        grid-column:2; grid-row:4; margin:0 0 12px 14px; justify-self:start;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -360,6 +427,7 @@
       </label>
       <div class="chips" role="group" aria-label="Categories">
         <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="folder" aria-pressed="false">Folders</button>
         <button class="chip" type="button" data-cat="sports" aria-pressed="false">Sports</button>
         <button class="chip" type="button" data-cat="action" aria-pressed="false">Action / Shooter</button>
         <button class="chip" type="button" data-cat="adventure" aria-pressed="false">Platformer / Adventure</button>
@@ -405,7 +473,7 @@
     <div class="grid" id="grid">
       <!-- To add a game: copy one <article> block, change the link, name, text, data-cats and colors. -->
 
-      <article data-added="660" class="card pack" data-name="pokemon emerald extended cut heartgold soulsilver unbound hoenn johto kanto sevii" data-cats="adventure rpg retro" style="--g1:#059669;--g2:#14532d">
+      <article data-added="660" class="card pack" data-name="pokemon emerald extended cut heartgold soulsilver unbound hoenn johto kanto sevii" data-cats="adventure rpg retro folder" style="--g1:#059669;--g2:#14532d">
         <div class="banner"><span class="mono">PK</span><div class="badges"><span class="badge multi">5 games</span></div></div>
         <div class="body">
           <h2><a href="pokemon/">Pokemon</a></h2>
@@ -420,16 +488,17 @@
         </div>
       </article>
 
-      <article data-added="650" class="card" data-name="fnaf five nights at freddy's freddys 1 2 3 4 sister location pizzeria simulator ultimate custom night" data-cats="horror action" style="--g1:#b45309;--g2:#7f1d1d">
-        <div class="banner"><span class="mono">FN</span><div class="badges"><span class="badge">Horror</span></div></div>
+      <article data-added="650" class="card pack" data-name="fnaf five nights at freddy's freddys 1 2 3 4 sister location pizzeria simulator ultimate custom night" data-cats="horror action folder" style="--g1:#b45309;--g2:#7f1d1d">
+        <div class="banner"><span class="mono">FN</span><div class="badges"><span class="badge multi">7 games</span></div></div>
         <div class="body">
           <h2><a href="fnaf/">Five Nights at Freddy's</a></h2>
+          <div class="pack-picks"><span>1</span><span>2</span><span>3</span><span>4</span><span>Sister Location</span><span>Pizzeria Simulator</span><span>UCN</span></div>
           <p class="desc">The main nights, from the first pizzeria through Ultimate Custom Night.</p>
           <ul class="notes">
             <li>Pick a game. Watch the cameras and make it to 6 AM</li>
           </ul>
           <div class="tags"><span class="tag local">Local play</span><span class="tag">1 player</span><span class="tag">Horror</span></div>
-          <div class="actions"><a class="play" href="fnaf/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
+          <div class="actions"><a class="play" href="fnaf/">Pick a game</a></div>
         </div>
       </article>
 
@@ -724,7 +793,7 @@
         </div>
       </article>
 
-      <article data-added="390" class="card pack" data-name="ovo ovo 2 dimensions reverse stickman parkour dedra" data-cats="adventure" style="--g1:#eab308;--g2:#0ea5e9">
+      <article data-added="390" class="card pack" data-name="ovo ovo 2 dimensions reverse stickman parkour dedra" data-cats="adventure folder" style="--g1:#eab308;--g2:#0ea5e9">
         <div class="banner"><span class="mono">OV</span><div class="badges"><span class="badge multi">4 games</span></div></div>
         <div class="body">
           <h2><a href="ovo/">OvO</a></h2>
@@ -766,7 +835,7 @@
         </div>
       </article>
 
-      <article data-added="310" class="card pack" data-name="kirby super star ultra adventure amazing mirror dream land" data-cats="adventure retro" style="--g1:#ec4899;--g2:#fb7185">
+      <article data-added="310" class="card pack" data-name="kirby super star ultra adventure amazing mirror dream land" data-cats="adventure retro folder" style="--g1:#ec4899;--g2:#fb7185">
         <div class="banner"><span class="mono">KB</span><div class="badges"><span class="badge multi">5 games</span></div></div>
         <div class="body">
           <h2><a href="kirby/">Kirby</a></h2>
@@ -781,7 +850,7 @@
         </div>
       </article>
 
-      <article data-added="290" class="card pack" data-name="escape road 2 3 police chase driving" data-cats="action driving" style="--g1:#eab308;--g2:#1f2937">
+      <article data-added="290" class="card pack" data-name="escape road 2 3 police chase driving" data-cats="action driving folder" style="--g1:#eab308;--g2:#1f2937">
         <div class="banner"><span class="mono">ER</span><div class="badges"><span class="badge multi">3 games</span></div></div>
         <div class="body">
           <h2><a href="escape-road/">Escape Road</a></h2>
@@ -796,7 +865,7 @@
         </div>
       </article>
 
-      <article data-added="280" class="card pack" data-name="granny horror grandpa slendrina chapter two 2 3 dvloper 1.2.2 options menu earlier" data-cats="adventure horror" style="--g1:#7f1d1d;--g2:#44403c">
+      <article data-added="280" class="card pack" data-name="granny horror grandpa slendrina chapter two 2 3 dvloper 1.2.2 options menu earlier" data-cats="adventure horror folder" style="--g1:#7f1d1d;--g2:#44403c">
         <div class="banner"><span class="mono">GR</span><div class="badges"><span class="badge multi">4 games</span></div></div>
         <div class="body">
           <h2><a href="granny/">Granny</a></h2>

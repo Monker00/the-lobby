@@ -1,4 +1,4 @@
-the hub uses a black and white layout. classic look in the top corner switches back.
+the new hub layout is rows, with folders across the full width. classic look still switches back.
 
 fortzone and buildnow.gg are off the hub.
 
