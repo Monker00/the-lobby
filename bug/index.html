@@ -76,7 +76,23 @@
   .menulist button[aria-selected="true"] { background:linear-gradient(135deg, #6366f1, #a855f7); color:#fff; }
 
   select.native-select { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-
+  :root {
+    --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
+    --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --focus:#fff;
+  }
+  body { background:#000; }
+  .hero { background:#000; }
+  .hero::after { display:none; }
+  h1 { margin-top:28px; font-weight:600; }
+  .back { background:transparent; }
+  .back:hover { border-color:#fff; }
+  .panel { background:#111; border-radius:12px; }
+  input, select, textarea, .menubtn { background:#0c0c0c; }
+  input:focus, select:focus, textarea:focus, .menu.open .menubtn, .menubtn:focus-visible { border-color:#fff; box-shadow:none; }
+  .btn { background:#fff; color:#000; }
+  .menulist { background:#111; box-shadow:none; }
+  .menulist button:hover { background:#1c1c1c; }
+  .menulist button[aria-selected="true"] { background:#fff; color:#000; }
 </style>
 </head>
 <body>

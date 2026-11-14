@@ -117,6 +117,28 @@
                 background:rgba(0,0,0,.25); padding:1px 5px; border-radius:3px; }
     @media (max-width:640px) { .wrap { padding:0 14px; } .panel { padding:16px; } }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+    :root {
+      --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
+      --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --focus:#fff;
+    }
+    body { background:#000; }
+    .hero { background:#000; }
+    .hero::after { display:none; }
+    h1 { margin-top:28px; background:none; color:#f2f2f2; -webkit-text-fill-color:#f2f2f2; font-weight:600; }
+    .back { background:transparent; }
+    .back:hover { border-color:#fff; }
+    .panel { background:#111; border-radius:12px; }
+    .field input, .field input:focus { background:#0c0c0c; border-color:rgba(255,255,255,.16); box-shadow:none; }
+    .field input:focus { border-color:#fff; }
+    .pill.ok, .pill.no, .pill.hub, .pill.idle { color:#f2f2f2; background:transparent; border-color:rgba(255,255,255,.2); }
+    .pill .d { box-shadow:none; background:#fff; }
+    .play, .btn { background:#fff; color:#000; box-shadow:none; }
+    .play:hover, .btn:hover { filter:none; transform:none; background:#e8e8e8; }
+    .sug { background:transparent; }
+    .sug:hover { border-color:#fff; color:#fff; }
+    .sec { background:transparent; color:#9a9a9a; }
+    .msg.ok, .msg.warn, .msg.err { color:#f2f2f2; background:#111; border-color:rgba(255,255,255,.2); }
+    kbd { background:#111; border-color:rgba(255,255,255,.2); color:#f2f2f2; }
   </style>
 </head>
 <body>

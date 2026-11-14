@@ -68,6 +68,23 @@
     .chip { flex:0 0 auto; }
     .count { margin-left:0; }
   }
+  :root {
+    --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
+    --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --focus:#fff;
+  }
+  body { background:#000; }
+  .hero { background:#000; }
+  .hero::after { display:none; }
+  h1 { margin-top:28px; font-weight:600; }
+  .back { background:transparent; }
+  .back:hover { border-color:#fff; }
+  .toolbar { background:rgba(0,0,0,.92); }
+  .search input { background:#111; }
+  .search input:focus { border-color:#fff; box-shadow:none; }
+  .chip { background:transparent; }
+  .chip[aria-pressed="true"] { background:#fff; color:#000; border-color:#fff; }
+  .entry { background:#111; border-radius:12px; }
+  .kind.new, .kind.fix, .kind.hub { color:#f2f2f2; background:transparent; border-color:rgba(255,255,255,.22); }
 </style>
 </head>
 <body>
@@ -117,6 +134,7 @@
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Krillion Unlimited", href: "../krillion/", text: "Krillion no longer pauses. It keeps running when you switch tabs or leave the window." },
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Cork7", href: "../cork7/", text: "Play stays in Cork7. A run no longer drops you on the game list." },
     { at: "2026-11-13T05:20:00.000Z", kind: "fix", game: "Tanuki Sunset", href: "../tanuki-sunset/", text: "Tanuki Sunset draws the game again. The slope, the deliveries, and the tricks are back on the page." },
+    { at: "2026-11-14T21:50:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "Request, bug reports, ideas, the changelog, and the game folders use the same black and white pages as the hub." },
     { at: "2026-11-14T21:45:00.000Z", kind: "fix", game: "The Lobby", href: "../", text: "The request buttons sit on the right again, with space before the title." },
     { at: "2026-11-14T21:40:00.000Z", kind: "fix", game: "The Lobby", href: "../", text: "Cards are smaller again, and the buttons on them work. Abstract opens the fastly page." },
     { at: "2026-11-14T21:30:00.000Z", kind: "hub", game: "The Lobby", href: "../", text: "The new layout uses rows. Folders stretch across the page and list the games inside. Classic look still switches back." },
