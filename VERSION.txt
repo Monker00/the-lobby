@@ -1,4 +1,6 @@
-granny, one life, keeps going when you take another life. that button no longer freezes the game.
+the earlier granny 1 copy is called earlier. the one life name is gone.
+
+granny, earlier, keeps going when you take another life. that button no longer freezes the game.
 
 opening a game from search counts as a play, the same as opening it from the card.
 
@@ -58,9 +60,9 @@ abstract points at the newer page. game cards now describe the game.
 
 granny 1.2.2 keeps going after continue. day 1 was running out of memory, so the screen went black.
 
-granny 1 has two copies. 1.2.2 is five days and the old options menu. the earlier one-life copy is on the list again.
+granny 1 has two copies. 1.2.2 is five days and the old options menu. the earlier copy is on the list again.
 
-granny 1 is dvloper's 1.2.2 house. five days, and the old options menu. the one-life copy is gone.
+granny 1 is dvloper's 1.2.2 house. five days, and the old options menu. the earlier copy is gone.
 
 krillion pauses when you switch tabs or leave the window. the timer and sound wait until you come back.
 
