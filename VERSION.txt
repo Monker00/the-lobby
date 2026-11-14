@@ -1,3 +1,5 @@
+granny, one life, keeps going when you take another life. that button no longer freezes the game.
+
 opening a game from search counts as a play, the same as opening it from the card.
 
 ovo, the original, gets past the loading screen. the pictures that were missing now load with the game.

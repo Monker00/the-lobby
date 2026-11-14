@@ -118,9 +118,13 @@
 window.YaGames = window.YaGames || { init: function () {
   function finish(opts, rewarded) {
     var cb = (opts && opts.callbacks) || {};
-    try { if (cb.onOpen) cb.onOpen(); } catch (e) {}
-    try { if (rewarded && cb.onRewarded) cb.onRewarded(); } catch (e) {}
-    try { if (cb.onClose) cb.onClose(true); } catch (e) {}
+    setTimeout(function () {
+      try { if (cb.onOpen) cb.onOpen(); } catch (e) {}
+      setTimeout(function () {
+        try { if (rewarded && cb.onRewarded) cb.onRewarded(); } catch (e) {}
+        try { if (cb.onClose) cb.onClose(true); } catch (e) {}
+      }, 80);
+    }, 0);
   }
   var ysdk = {
     deviceInfo: { type: "desktop" },
@@ -128,9 +132,7 @@ window.YaGames = window.YaGames || { init: function () {
     adv: {
       showFullscreenAdv: function (opts) { finish(opts, false); },
       showRewardedVideo: function (opts) {
-        var on = false;
-        try { on = localStorage.getItem("ugh-granny-reward") === "1"; } catch (e) {}
-        finish(opts, on);
+        finish(opts, true);
       }
     },
     getPlayer: function () {
