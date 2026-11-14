@@ -1,4 +1,4 @@
-the new hub layout is rows, with folders across the full width. classic look still switches back.
+the new layout uses smaller cards again. buttons sit above the card link. abstract opens the fastly page.
 
 fortzone and buildnow.gg are off the hub.
 
