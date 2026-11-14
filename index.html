@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="utf-8">
+<head>
+  <script>
+    try {
+      var ui = localStorage.getItem("ugh-ui");
+      document.documentElement.setAttribute("data-ui", ui === "classic" ? "classic" : "clean");
+    } catch (e) {
+      document.documentElement.setAttribute("data-ui", "clean");
+    }
+  </script>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Lobby</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310131a'/%3E%3Crect x='0.75' y='0.75' width='30.5' height='30.5' rx='7.25' fill='none' stroke='%23323a4b'/%3E%3Cpath d='M12.5 10.2l10.2 5.8-10.2 5.8z' fill='%23c7d2fe'/%3E%3C/svg%3E">
@@ -221,6 +230,107 @@
     }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .card:hover, .card:focus-within { transform:none; } }
 
+    html[data-ui="clean"] {
+      --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
+      --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --focus:#fff;
+    }
+    html[data-ui="clean"] body { background:#000; }
+    html[data-ui="clean"] .hero {
+      background:#000;
+      border-bottom-color:rgba(255,255,255,.12);
+    }
+    html[data-ui="clean"] .hero::after { display:none; }
+    html[data-ui="clean"] .eyebrow {
+      color:#9a9a9a; background:transparent; border-color:rgba(255,255,255,.16); letter-spacing:.08em;
+    }
+    html[data-ui="clean"] .eyebrow .dot { background:#fff; box-shadow:none; }
+    html[data-ui="clean"] h1 {
+      background:none; color:#f2f2f2; -webkit-text-fill-color:#f2f2f2; font-weight:600; letter-spacing:-.03em;
+    }
+    html[data-ui="clean"] .tagline { color:#9a9a9a; }
+    html[data-ui="clean"] .req-btn,
+    html[data-ui="clean"] .req-btn.bug,
+    html[data-ui="clean"] .req-btn.idea,
+    html[data-ui="clean"] .req-btn.log,
+    html[data-ui="clean"] .save-btn {
+      color:#f2f2f2; background:transparent; border:1px solid rgba(255,255,255,.16); box-shadow:none;
+    }
+    html[data-ui="clean"] .req-btn:hover,
+    html[data-ui="clean"] .req-btn.bug:hover,
+    html[data-ui="clean"] .req-btn.idea:hover,
+    html[data-ui="clean"] .req-btn.log:hover,
+    html[data-ui="clean"] .save-btn:hover {
+      background:#fff; color:#000; border-color:#fff; transform:none;
+    }
+    html[data-ui="clean"] .controls { background:rgba(0,0,0,.92); border-bottom-color:rgba(255,255,255,.12); }
+    html[data-ui="clean"] .search input,
+    html[data-ui="clean"] .sortbtn,
+    html[data-ui="clean"] .save-auto select {
+      background:#111; border-color:rgba(255,255,255,.16); color:#f2f2f2;
+    }
+    html[data-ui="clean"] .search input:focus,
+    html[data-ui="clean"] .sortbox.open .sortbtn,
+    html[data-ui="clean"] .sortbtn:focus-visible {
+      border-color:#fff; box-shadow:none;
+    }
+    html[data-ui="clean"] .sortmenu { background:#111; border-color:rgba(255,255,255,.16); box-shadow:none; }
+    html[data-ui="clean"] .sortmenu button:hover { background:#1c1c1c; color:#fff; }
+    html[data-ui="clean"] .sortmenu button[aria-selected="true"] { background:#fff; color:#000; }
+    html[data-ui="clean"] .chip {
+      background:transparent; border-color:rgba(255,255,255,.16); color:#9a9a9a; box-shadow:none;
+    }
+    html[data-ui="clean"] .chip:hover { color:#f2f2f2; border-color:rgba(255,255,255,.4); }
+    html[data-ui="clean"] .chip[aria-pressed="true"] {
+      background:#fff; color:#000; border-color:#fff; box-shadow:none;
+    }
+    html[data-ui="clean"] .card {
+      --g1:#fff; --g2:#fff;
+      background:#111; border-color:rgba(255,255,255,.12); border-radius:12px;
+    }
+    html[data-ui="clean"] .card:hover,
+    html[data-ui="clean"] .card:focus-within {
+      transform:none; border-color:rgba(255,255,255,.4); box-shadow:none;
+    }
+    html[data-ui="clean"] .card.pack,
+    html[data-ui="clean"] .card.pack:hover,
+    html[data-ui="clean"] .card.pack:focus-within { box-shadow:none; margin-bottom:0; }
+    html[data-ui="clean"] .banner { background:#161616; }
+    html[data-ui="clean"] .banner::before,
+    html[data-ui="clean"] .banner::after { display:none; }
+    html[data-ui="clean"] .mono { color:#f2f2f2; text-shadow:none; font-weight:600; }
+    html[data-ui="clean"] .badge,
+    html[data-ui="clean"] .plays {
+      background:#000; color:#f2f2f2; border-color:rgba(255,255,255,.2);
+    }
+    html[data-ui="clean"] .badge.multi { background:#fff; color:#000; border-color:#fff; }
+    html[data-ui="clean"] .pack-picks span,
+    html[data-ui="clean"] .tag,
+    html[data-ui="clean"] .tag.online,
+    html[data-ui="clean"] .tag.local,
+    html[data-ui="clean"] .tag.big,
+    html[data-ui="clean"] .tag.ads,
+    html[data-ui="clean"] .tag.pop,
+    html[data-ui="clean"] .tag.fresh {
+      background:transparent; color:#9a9a9a; border-color:rgba(255,255,255,.16);
+    }
+    html[data-ui="clean"] .notes li::before { background:#fff; border-radius:50%; }
+    html[data-ui="clean"] .play {
+      background:#fff; color:#000; box-shadow:none;
+    }
+    html[data-ui="clean"] .play:hover { filter:none; background:#e8e8e8; transform:none; }
+    html[data-ui="clean"] .grip { background:#111; border-color:rgba(255,255,255,.2); }
+    html[data-ui="clean"] .grip:hover { border-color:#fff; background:#111; color:#fff; }
+    html[data-ui="clean"] kbd { background:#111; border-color:rgba(255,255,255,.2); color:#f2f2f2; }
+    html[data-ui="clean"] .reqcard { background:#111; border-color:rgba(255,255,255,.16); border-radius:12px; }
+    html[data-ui="clean"] .reqcard:hover,
+    html[data-ui="clean"] .reqcard:focus-within { border-color:#fff; background:#111; }
+    html[data-ui="clean"] .reqcard .plus { background:#fff; color:#000; }
+    html[data-ui="clean"] .empty a { color:#f2f2f2; }
+    html[data-ui="clean"] .save-btn.ghost { background:#111; color:#f2f2f2; }
+    html[data-ui="clean"] .save-btn.ghost:hover { background:#fff; color:#000; border-color:#fff; }
+    html[data-ui="clean"] .remind { background:#111; border-color:rgba(255,255,255,.16); box-shadow:none; }
+    html[data-ui="clean"] footer { border-top-color:rgba(255,255,255,.12); color:#6a6a6a; }
+
   </style>
 </head>
 <body>
@@ -233,6 +343,7 @@
         <a class="req-btn bug" href="bug/" id="bug-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v3M5.5 4.5l-2-1.5M10.5 4.5l2-1.5M3.5 8H2M14 8h-1.5M5 13l-1.5 1.5M11 13l1.5 1.5"/><rect x="5" y="5" width="6" height="7" rx="3"/></svg>Report a bug</a>
         <a class="req-btn idea" href="suggest/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.6a4.2 4.2 0 0 0-2 7.9c.3.2.5.6.5 1h3c0-.4.2-.8.5-1A4.2 4.2 0 0 0 8 1.6z"/><path d="M6.3 12.2h3.4M6.8 13.8h2.4"/></svg>Suggest an idea</a>
         <a class="req-btn log" href="changelog/" id="log-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3.5h10M3 8h10M3 12.5h6"/></svg>Changelog</a>
+        <button class="req-btn" id="ui-toggle" type="button">Classic look</button>
       </div>
       </div>
       <h1>The Lobby</h1>
@@ -1096,6 +1207,18 @@
 (function () {
       if (window.__ughBound) return;
       window.__ughBound = true;
+      var uiToggle = document.getElementById("ui-toggle");
+      function paintUi() {
+        var classic = document.documentElement.getAttribute("data-ui") === "classic";
+        if (uiToggle) uiToggle.textContent = classic ? "New look" : "Classic look";
+      }
+      paintUi();
+      if (uiToggle) uiToggle.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-ui") === "classic" ? "clean" : "classic";
+        document.documentElement.setAttribute("data-ui", next);
+        try { localStorage.setItem("ugh-ui", next); } catch (e) {}
+        paintUi();
+      });
       var q = document.getElementById("q");
       var grid = document.getElementById("grid");
       var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));

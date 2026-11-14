@@ -1,3 +1,5 @@
+the hub uses a black and white layout. classic look in the top corner switches back.
+
 fortzone and buildnow.gg are off the hub.
 
 the pokemon games are in one folder. emerald, extended cut, heartgold, soulsilver, and unbound.
