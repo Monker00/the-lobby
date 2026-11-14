@@ -1,3 +1,5 @@
+the request buttons sit on the right, with space under them before the title.
+
 the new layout uses smaller cards again. buttons sit above the card link. abstract opens the fastly page.
 
 fortzone and buildnow.gg are off the hub.
