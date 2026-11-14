@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-12";
+var VERSION = "hub-sw-13";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -11,8 +11,10 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim());
 });
 
-function gamePath(pathname) {
-  return pathname === "/krillion" || pathname === "/krillion/" || pathname === "/krillion/index.html";
+function gameSlug(pathname) {
+  if (pathname === "/krillion" || pathname === "/krillion/" || pathname === "/krillion/index.html") return "krillion";
+  if (pathname === "/noillirk" || pathname === "/noillirk/" || pathname === "/noillirk/index.html") return "noillirk";
+  return "";
 }
 
 function assetPath(pathname) {
@@ -40,8 +42,8 @@ function proxy(request, path, base) {
   });
 }
 
-function serveGame() {
-  return fetch(LIVE + "/krillion", { credentials: "same-origin" }).then(function (res) {
+function serveGame(slug) {
+  return fetch(LIVE + "/" + slug, { credentials: "same-origin" }).then(function (res) {
     return res.text();
   }).then(function (html) {
     var style = "<style>html,body{margin:0;height:100%;background:#041018!important;overflow:hidden}"
@@ -157,9 +159,10 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(serveSmash());
     return;
   }
-  if (gamePath(url.pathname)) {
-    if (event.request.mode === "navigate" && url.search.indexOf("_rsc") === -1) event.respondWith(serveGame());
-    else event.respondWith(proxy(event.request, "/krillion"));
+  var slug = gameSlug(url.pathname);
+  if (slug) {
+    if (event.request.mode === "navigate" && url.search.indexOf("_rsc") === -1) event.respondWith(serveGame(slug));
+    else event.respondWith(proxy(event.request, "/" + slug));
     return;
   }
   // Cork7 asks for /models, /grabs, /items, /music, and more. Proxy whatever the

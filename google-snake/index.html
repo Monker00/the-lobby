@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Google Snake</title>
+<style>
+  html, body { margin:0; height:100%; background:#202124; color:#e8eaed; font:16px/1.4 system-ui, sans-serif; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  h1 { margin:0; font-size:22px; font-weight:600; letter-spacing:-.02em; }
+  #score { color:#9aa0a6; font-size:14px; }
+  canvas { background:#303134; border-radius:12px; touch-action:none; max-width:calc(100vw - 24px); max-height:calc(100vh - 120px); }
+  #over { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); }
+  #over.on { display:flex; }
+  #over div { background:#303134; border-radius:16px; padding:22px 26px; text-align:center; }
+  button { margin-top:12px; height:36px; padding:0 16px; border:0; border-radius:999px; background:#fff; color:#202124; font-weight:700; cursor:pointer; }
+  #hub-back { position:fixed; left:4px; bottom:3px; z-index:5; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
+</style>
+</head>
+<body>
+<h1>Google Snake</h1>
+<div id="score">Score 0</div>
+<canvas id="board" width="480" height="480"></canvas>
+<div id="over"><div><p id="final">Score 0</p><button type="button" id="again">Play again</button></div></div>
+<a id="hub-back" href="../">all games</a>
+<script>
+(function () {
+  var COLS = 20, ROWS = 20, CELL = 24;
+  var COLORS = ["#4285f4", "#ea4335", "#fbbc05", "#34a853"];
+  var canvas = document.getElementById("board");
+  var ctx = canvas.getContext("2d");
+  var scoreEl = document.getElementById("score");
+  var overEl = document.getElementById("over");
+  var finalEl = document.getElementById("final");
+  var snake, dir, next, apple, score, tick, acc, last, alive, paused;
+  canvas.width = COLS * CELL;
+  canvas.height = ROWS * CELL;
+
+  function cell(x, y) { return y * COLS + x; }
+  function placeApple() {
+    var open = [];
+    var used = {};
+    for (var i = 0; i < snake.length; i++) used[cell(snake[i].x, snake[i].y)] = 1;
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) if (!used[cell(x, y)]) open.push({ x: x, y: y });
+    apple = open[Math.floor(Math.random() * open.length)];
+  }
+  function reset() {
+    snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
+    dir = { x: 1, y: 0 };
+    next = { x: 1, y: 0 };
+    score = 0;
+    alive = true;
+    paused = document.hidden;
+    acc = 0;
+    last = 0;
+    scoreEl.textContent = "Score 0";
+    overEl.className = "";
+    placeApple();
+    draw();
+  }
+  function turn(x, y) {
+    if (!alive) return;
+    if (x === -dir.x && y === -dir.y) return;
+    next = { x: x, y: y };
+  }
+  function step() {
+    dir = next;
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    if (head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= ROWS) return die();
+    for (var i = 0; i < snake.length; i++) if (snake[i].x === head.x && snake[i].y === head.y) return die();
+    snake.unshift(head);
+    if (apple && head.x === apple.x && head.y === apple.y) {
+      score += 1;
+      scoreEl.textContent = "Score " + score;
+      placeApple();
+    } else snake.pop();
+    draw();
+  }
+  function die() {
+    alive = false;
+    finalEl.textContent = "Score " + score;
+    overEl.className = "on";
+  }
+  function round(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.fill();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (apple) {
+      ctx.fillStyle = "#ea4335";
+      ctx.beginPath();
+      ctx.arc(apple.x * CELL + CELL / 2, apple.y * CELL + CELL / 2 + 1, CELL * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#188038";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(apple.x * CELL + CELL / 2, apple.y * CELL + 6);
+      ctx.lineTo(apple.x * CELL + CELL / 2 + 3, apple.y * CELL + 2);
+      ctx.stroke();
+    }
+    for (var i = snake.length - 1; i >= 0; i--) {
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      var pad = i === 0 ? 1 : 2;
+      round(snake[i].x * CELL + pad, snake[i].y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 7);
+    }
+    var h = snake[0];
+    ctx.fillStyle = "#202124";
+    var ex = dir.x * 4, ey = dir.y * 4;
+    ctx.beginPath(); ctx.arc(h.x * CELL + 9 + ex, h.y * CELL + 9 + ey, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(h.x * CELL + 15 + ex, h.y * CELL + 15 + ey, 2, 0, Math.PI * 2); ctx.fill();
+  }
+  function frame(t) {
+    if (!last) last = t;
+    var dt = t - last;
+    last = t;
+    if (alive && !paused) {
+      acc += dt;
+      var speed = Math.max(70, 150 - score * 4);
+      while (acc >= speed) { acc -= speed; step(); if (!alive) break; }
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("keydown", function (e) {
+    var map = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+    var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (!map[key]) return;
+    e.preventDefault();
+    turn(map[key][0], map[key][1]);
+  });
+  var touch = null;
+  canvas.addEventListener("pointerdown", function (e) { touch = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener("pointerup", function (e) {
+    if (!touch) return;
+    var dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+    if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0);
+    else turn(0, dy > 0 ? 1 : -1);
+  });
+  document.addEventListener("visibilitychange", function () { paused = document.hidden; });
+  document.getElementById("again").addEventListener("click", reset);
+  document.getElementById("hub-back").href = new URL("../", location.href).href;
+  reset();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
