@@ -8,10 +8,16 @@
   <style>
     :root { --bg:#000; --bg2:#000; --line:rgba(255,255,255,.12); --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.55 var(--font); }
+    html { background:#000; }
+    body { margin:0; min-height:100vh; background:transparent; color:var(--text); font:15px/1.55 var(--font); }
+    html::before, html::after { content:""; position:fixed; pointer-events:none; z-index:-1; }
+    html::before { inset:-25%; background:radial-gradient(closest-side at 22% 18%, rgba(255,255,255,.18), transparent 72%), radial-gradient(closest-side at 80% 10%, rgba(255,255,255,.12), transparent 70%), radial-gradient(closest-side at 56% 86%, rgba(255,255,255,.1), transparent 72%); filter:blur(36px); animation:lobby-flow 26s ease-in-out infinite alternate; }
+    html::after { inset:0; background-image:linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px); background-size:46px 46px; -webkit-mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%); mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%); }
+    @keyframes lobby-flow { from { transform:translate3d(-3%, -2%, 0) scale(1); } to { transform:translate3d(4%, 3%, 0) scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { html::before { animation:none; } }
     a { color:inherit; text-decoration:none; }
     .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
-    .hero { border-bottom:1px solid var(--line); background:#000; }
+    .hero { border-bottom:1px solid var(--line); background:transparent; }
     .hero .wrap { padding:28px 22px 26px; }
     .back { display:inline-block; margin-bottom:22px; color:#c9cfdb; font-size:13px; }
     .back:hover { color:#fff; }

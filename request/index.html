@@ -121,8 +121,30 @@
       --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
       --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --focus:#fff;
     }
-    body { background:#000; }
-    .hero { background:#000; }
+    html { background:#000; }
+    body { background:transparent; }
+    html::before, html::after { content:""; position:fixed; pointer-events:none; z-index:-1; }
+    html::before {
+      inset:-25%;
+      background:
+        radial-gradient(closest-side at 22% 18%, rgba(255,255,255,.18), transparent 72%),
+        radial-gradient(closest-side at 80% 10%, rgba(255,255,255,.12), transparent 70%),
+        radial-gradient(closest-side at 56% 86%, rgba(255,255,255,.1), transparent 72%);
+      filter:blur(36px);
+      animation:lobby-flow 26s ease-in-out infinite alternate;
+    }
+    html::after {
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size:46px 46px;
+      -webkit-mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%);
+      mask-image:radial-gradient(115% 85% at 50% 28%, #000 0%, rgba(0,0,0,.5) 46%, transparent 78%);
+    }
+    @keyframes lobby-flow { from { transform:translate3d(-3%, -2%, 0) scale(1); } to { transform:translate3d(4%, 3%, 0) scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { html::before { animation:none; } }
+    .hero { background:transparent; }
     .hero::after { display:none; }
     h1 { margin-top:28px; background:none; color:#f2f2f2; -webkit-text-fill-color:#f2f2f2; font-weight:600; }
     .back { background:transparent; }

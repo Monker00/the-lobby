@@ -1,3 +1,5 @@
+the hub pages have a slow light and a faint grid behind the cards.
+
 ovo, kirby, and escape road use the same black and white folder pages as the rest.
 
 folder cards underline the letters. the main cards keep the letters on the bar, with no box.
