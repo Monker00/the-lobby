@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-13";
+var VERSION = "hub-sw-14";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -51,11 +51,23 @@ function serveGame(slug) {
       + "[data-game-viewport],[data-game-viewport] *{visibility:visible!important}"
       + "[data-game-viewport]{position:fixed!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;max-height:none!important;padding:0!important;background:#041018!important}"
       + "[data-game-viewport]>header{display:none!important}"
+      + "[data-site-ads],#mediavine-wrapper,.mv-ad-box{display:none!important;visibility:hidden!important}"
       + "#hub-back{visibility:visible!important;position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
-    var update = "<" + "script>navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){})</" + "script>";
+    var quiet = "<" + "script>(function(){var bad=/scriptwrapper|journeymv|consentmanager|amazon-adsystem|googletagmanager|doubleclick|googlesyndication|mediavine|adthrive|popads|propellerads|exoclick|mgid|taboola|outbrain|criteo|adnxs|pubmatic/i;"
+      + "function badUrl(u){return bad.test(String(u||\"\"));}"
+      + "window.open=function(){return null;};"
+      + "function trap(proto,prop){var d=Object.getOwnPropertyDescriptor(proto,prop);if(!d||!d.set)return;Object.defineProperty(proto,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){if(badUrl(v))return;d.set.call(this,v);}});}"
+      + "trap(HTMLScriptElement.prototype,\"src\");trap(HTMLIFrameElement.prototype,\"src\");"
+      + "var set=Element.prototype.setAttribute;Element.prototype.setAttribute=function(k,v){if((k===\"src\"||k===\"href\")&&badUrl(v))return;return set.call(this,k,v);};"
+      + "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest&&e.target.closest(\"a\");if(a&&badUrl(a.href)){e.preventDefault();e.stopPropagation();}},true);"
+      + "new MutationObserver(function(list){list.forEach(function(rec){rec.addedNodes&&Array.prototype.forEach.call(rec.addedNodes,function(n){if(!n||n.nodeType!==1)return;var src=n.getAttribute&&(n.getAttribute(\"src\")||\"\");var id=(n.id||\"\")+(n.className||\"\");if(badUrl(src)||badUrl(id)||n.hasAttribute&&n.hasAttribute(\"data-site-ads\"))n.remove();});});}).observe(document.documentElement,{childList:true,subtree:true});"
+      + "navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){});})();</" + "script>";
+    html = html.replace(/<script[^>]*>[\s\S]*?mediavine-loader[\s\S]*?<\/script>/gi, "");
+    html = html.replace(/<link\b[^>]*(?:scriptwrapper|journeymv|consentmanager|amazon-adsystem|googletagmanager)[^>]*>/gi, "");
+    var cheat = "<" + "script src=\"/krillion/cheat.js\"></" + "script>";
     var back = '<a id="hub-back" href="/">all games</a>';
-    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + update; });
-    else html = style + update + html;
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + quiet + cheat; });
+    else html = style + quiet + cheat + html;
     if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
     else html += back;
     return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
