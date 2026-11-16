@@ -1,3 +1,5 @@
+the changelog lists newer days first. november 14 sits above november 12.
+
 abstract opens locally from inside the hub.
 
 krillion and noillirk load again. the shop cheat is still there. ads stay off the game scripts.
