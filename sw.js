@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-16";
+var VERSION = "hub-sw-17";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -56,14 +56,11 @@ function serveGame(slug) {
     var quiet = "<" + "script>(function(){var bad=/scriptwrapper|journeymv|consentmanager|amazon-adsystem|googletagmanager|doubleclick|googlesyndication|mediavine|adthrive|popads|propellerads|exoclick|mgid|taboola|outbrain|criteo|adnxs|pubmatic/i;"
       + "function badUrl(u){return bad.test(String(u||\"\"));}"
       + "var nativeOpen=window.open;window.open=function(url){if(badUrl(url))return null;return nativeOpen.apply(window,arguments);};"
+      + "function trap(proto,prop){var d=Object.getOwnPropertyDescriptor(proto,prop);if(!d||!d.set)return;Object.defineProperty(proto,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){if(badUrl(v))return;d.set.call(this,v);}});}"
+      + "trap(HTMLScriptElement.prototype,\"src\");trap(HTMLIFrameElement.prototype,\"src\");"
+      + "var setAttr=Element.prototype.setAttribute;Element.prototype.setAttribute=function(name,value){if((name===\"src\"||name===\"href\")&&badUrl(value))return;return setAttr.call(this,name,value);};"
       + "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest&&e.target.closest(\"a\");if(a&&a.id!==\"hub-back\"&&badUrl(a.href)){e.preventDefault();e.stopPropagation();}},true);"
       + "navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){});})();</" + "script>";
-    html = html.split("https://scripts.scriptwrapper.com").join("")
-      .split("https://scripts.journeymv.com").join("")
-      .split("https://exchange.journeymv.com").join("")
-      .split("https://keywords.journeymv.com").join("")
-      .split("https://www.googletagmanager.com").join("")
-      .split("mediavine-loader").join("mv-off");
     var cheat = "<" + "script src=\"/krillion/cheat.js\"></" + "script>";
     var back = '<a id="hub-back" href="/">all games</a>';
     if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + quiet + cheat; });

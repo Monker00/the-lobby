@@ -1,3 +1,5 @@
+krillion and noillirk show the game again. the blue screen after loading is gone.
+
 krillion and noillirk load. the ad cleanup was deleting the game scripts.
 
 the changelog lists newer days first. november 14 sits above november 12.
