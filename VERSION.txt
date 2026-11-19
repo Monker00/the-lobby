@@ -1,3 +1,5 @@
+squid game online is on the hub. it uses the current crazygames build.
+
 geometry dash 2.2091 is on the hub. the game files load from outside the hub.
 
 scrabble is on the hub. it plays in the browser against the computer.

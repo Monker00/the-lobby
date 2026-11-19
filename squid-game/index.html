@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Squid Game Online</title>
+<style>
+html, body { margin:0; height:100%; background:#140a12; overflow:hidden; color:#eef1f7;
+  font:13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+#unity-canvas { position:fixed; inset:0; width:100%; height:100%; display:block; background:#140a12; outline:none; }
+#load { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#140a12; z-index:5; }
+#load .box { width:min(420px, calc(100vw - 32px)); }
+#load .name { font-weight:800; letter-spacing:.04em; margin:0 0 10px; }
+#bar { height:8px; border-radius:99px; background:#3a1520; overflow:hidden; }
+#bar > span { display:block; height:100%; width:0; background:linear-gradient(90deg,#f43f5e,#7f1d1d); }
+#pct { margin:8px 0 0; color:#b7c7d9; font-variant-numeric:tabular-nums; }
+#hub-back { position:fixed; left:4px; bottom:3px; z-index:40; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" width="960" height="600" tabindex="0"></canvas>
+<div id="load"><div class="box"><p class="name">Squid Game Online</p><div id="bar"><span id="bar-in"></span></div><p id="pct">Finding the current build…</p></div></div>
+<a id="hub-back" href="/">all games</a>
+<script>
+(function () {
+  var getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+    if (attrs && (attrs.failIfMajorPerformanceCaveat || attrs.powerPreference === "high-performance")) {
+      attrs = Object.assign({}, attrs, { failIfMajorPerformanceCaveat: false, powerPreference: "default" });
+    }
+    return getContext.call(this, type, attrs);
+  };
+  var PLAY = "https://games.crazygames.com/en_US/squid-game-online/index.html";
+  var FILES = "https://files.crazygames.com";
+  function hubFile(url) {
+    if (typeof url !== "string" || url.indexOf(FILES) !== 0) return url;
+    return location.origin + "/squid-game/files" + url.slice(FILES.length);
+  }
+  window.__squidFile = hubFile;
+  var origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") input = hubFile(input);
+      else if (input && typeof input.url === "string" && input.url.indexOf(FILES) === 0) input = new Request(hubFile(input.url), input);
+      return origFetch.call(this, input, init);
+    };
+  }
+  var desc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, "src");
+  function rewriteSrc(value, apply) {
+    if (typeof value !== "string") return apply(value);
+    value = hubFile(value);
+    if (value.indexOf("framework.js") !== -1) {
+      fetch(value).then(function (res) {
+        if (!res.ok) throw new Error("framework " + res.status);
+        return res.text();
+      }).then(function (code) {
+        var next = code.replace(
+          /function _JS_SystemInfo_GetDocumentURL\(buffer,bufferSize\)\{[^}]*\}/,
+          "function _JS_SystemInfo_GetDocumentURL(buffer,bufferSize){var u=" + JSON.stringify(PLAY) + ";if(buffer)stringToUTF8(u,buffer,bufferSize);return lengthBytesUTF8(u)}"
+        );
+        apply(URL.createObjectURL(new Blob([next], { type: "text/javascript" })));
+      }).catch(function () { apply(value); });
+      return;
+    }
+    return apply(value);
+  }
+  if (desc && desc.set) {
+    Object.defineProperty(HTMLScriptElement.prototype, "src", {
+      configurable: true,
+      enumerable: desc.enumerable,
+      get: desc.get,
+      set: function (value) {
+        var el = this;
+        return rewriteSrc(value, function (next) { return desc.set.call(el, next); });
+      }
+    });
+  }
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    if (name === "src") {
+      var el = this;
+      return rewriteSrc(value, function (next) { return setAttribute.call(el, "src", next); });
+    }
+    return setAttribute.call(this, name, value);
+  };
+})();
+</script>
+<script>
+document.getElementById("hub-back").href = new URL("/", location.href).href;
+(function () {
+  var SHELL = new URL("/squid-game/cg/en_US/squid-game-online/index.html", location.origin).href;
+  var canvas = document.getElementById("unity-canvas");
+  var bar = document.getElementById("bar-in");
+  var pct = document.getElementById("pct");
+  var load = document.getElementById("load");
+  function setProgress(p) {
+    var n = Math.max(0, Math.min(100, Math.round(p * 100)));
+    bar.style.width = n + "%";
+    pct.textContent = n ? "Downloading… " + n + "%" : "Starting download…";
+  }
+  var xhrOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    if (typeof url === "string" && window.__squidFile) url = window.__squidFile(url);
+    return xhrOpen.apply(this, arguments);
+  };
+  function fail(msg) { pct.textContent = msg; }
+  function parseOptions(html) {
+    var key = "var options = ";
+    var start = html.indexOf(key);
+    if (start < 0) throw new Error("missing options");
+    start += key.length;
+    var depth = 0, inStr = false, esc = false;
+    for (var i = start; i < html.length; i++) {
+      var c = html.charAt(i);
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === "\\") esc = true;
+        else if (c === "\"") inStr = false;
+        continue;
+      }
+      if (c === "\"") inStr = true;
+      else if (c === "{") depth++;
+      else if (c === "}") {
+        depth--;
+        if (depth === 0) return JSON.parse(html.slice(start, i + 1));
+      }
+    }
+    throw new Error("options truncated");
+  }
+  function loadScript(url) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = url;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error("loader")); };
+      document.head.appendChild(script);
+    });
+  }
+  canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  fetch(SHELL, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("shell " + res.status);
+    return res.text();
+  }).then(parseOptions).then(function (options) {
+    var loader = options.loaderOptions || {};
+    var config = loader.unityConfigOptions || {};
+    if (!loader.unityLoaderUrl || !config.dataUrl || !config.codeUrl || !config.frameworkUrl) throw new Error("build urls missing");
+    if (window.__squidFile) {
+      loader.unityLoaderUrl = window.__squidFile(loader.unityLoaderUrl);
+      config.dataUrl = window.__squidFile(config.dataUrl);
+      config.codeUrl = window.__squidFile(config.codeUrl);
+      config.frameworkUrl = window.__squidFile(config.frameworkUrl);
+      if (config.streamingAssetsUrl) config.streamingAssetsUrl = window.__squidFile(config.streamingAssetsUrl);
+    }
+    config.companyName = "Dimofan";
+    config.productName = options.gameName || "Squid Game Online";
+    config.productVersion = options.buildId || "1";
+    config.devicePixelRatio = 1;
+    config.webglContextAttributes = { preserveDrawingBuffer: false, powerPreference: 0, failIfMajorPerformanceCaveat: false };
+    pct.textContent = "Starting download…";
+    return loadScript(loader.unityLoaderUrl).then(function () {
+      if (typeof createUnityInstance !== "function") throw new Error("loader missing");
+      return createUnityInstance(canvas, config, setProgress);
+    });
+  }).then(function (unity) {
+    window.unityInstance = unity;
+    load.remove();
+    canvas.focus();
+  }).catch(function (err) {
+    fail(err && err.message ? err.message : "The current build did not load.");
+  });
+})();
+</script>
+</body>
+</html>

@@ -84,6 +84,22 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/squid-game/cg/*": {
+      "upstream": "https://games.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/squid-game/files/*": {
+      "upstream": "https://files.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/snow-rider/files/*": {
       "upstream": "https://files.crazygames.com",
       "headers": {
