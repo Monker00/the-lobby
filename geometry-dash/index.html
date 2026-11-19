@@ -3359,4 +3359,205 @@ document.addEventListener('pointerdown',firstPointerDown,true);
       navigator.storage.persist().catch(function () {});
     } catch (e) {}
   });
-})();</script><a id="hub-back" href="../" style="position:fixed;left:4px;bottom:3px;z-index:50;font:11px sans-serif;color:#fff;text-decoration:none;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px">all games</a></body></html>
+})();</script><script>
+(function () {
+  var KEY = "AppData/CCGameManager.dat";
+  var CURRENCIES = [
+    [6, "Stars"],
+    [8, "Secret coins"],
+    [12, "User coins"],
+    [13, "Diamonds"],
+    [14, "Orbs"],
+    [21, "Demon keys"],
+    [28, "Moons"],
+    [43, "Event keys"],
+    [16, "Shadow shards"],
+    [17, "Poison shards"],
+    [18, "Fire shards"],
+    [19, "Ice shards"],
+    [20, "Lava shards"],
+    [23, "Earth shards"],
+    [24, "Blood shards"],
+    [25, "Metal shards"],
+    [26, "Light shards"],
+    [27, "Soul shards"],
+    [29, "Diamond shards"]
+  ];
+  var box = document.createElement("div");
+  box.id = "gd-currencies";
+  box.style.cssText = "display:none;position:fixed;right:12px;top:12px;z-index:80;width:240px;max-height:calc(100vh - 24px);overflow:auto;background:#111;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 12px;font:13px/1.3 system-ui,sans-serif";
+  var title = document.createElement("div");
+  title.textContent = "Currencies";
+  title.style.cssText = "font-weight:700;margin-bottom:8px";
+  box.appendChild(title);
+  var fields = {};
+  CURRENCIES.forEach(function (item) {
+    var row = document.createElement("label");
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0";
+    row.appendChild(document.createTextNode(item[1]));
+    var input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.max = "999999999";
+    input.value = "0";
+    input.style.cssText = "width:96px;background:#000;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px";
+    fields[item[0]] = input;
+    row.appendChild(input);
+    box.appendChild(row);
+  });
+  var status = document.createElement("div");
+  status.style.cssText = "min-height:1.2em;margin-top:6px;color:#bbb;font-size:12px";
+  var apply = document.createElement("button");
+  apply.type = "button";
+  apply.textContent = "Set";
+  apply.style.cssText = "margin-top:8px;height:30px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:#000;font-weight:700;cursor:pointer";
+  box.appendChild(apply);
+  box.appendChild(status);
+  document.body.appendChild(box);
+
+  function openDb() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open("gdwasm_saves");
+      req.onerror = function () { reject(req.error); };
+      req.onsuccess = function () { resolve(req.result); };
+    });
+  }
+  function readSave() {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction("files", "readonly");
+        var req = tx.objectStore("files").get(KEY);
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+        tx.oncomplete = function () { db.close(); };
+      });
+    });
+  }
+  function writeSave(buffer) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put(buffer, KEY);
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      });
+    });
+  }
+  function asBytes(value) {
+    if (value instanceof ArrayBuffer) return new Uint8Array(value);
+    if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    throw new Error("save");
+  }
+  function latin1(bytes) {
+    var text = "";
+    for (var i = 0; i < bytes.length; i += 0x8000)
+      text += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return text;
+  }
+  function gunzip(bytes) {
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).arrayBuffer().then(function (buf) {
+      return new TextDecoder().decode(buf);
+    });
+  }
+  function gzip(text) {
+    var stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
+    return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+  }
+  function decodeSave(value) {
+    var bytes = asBytes(value);
+    var head = latin1(bytes.subarray(0, 80));
+    if (head.indexOf("<?xml") === 0 || head.indexOf("<plist") === 0)
+      return Promise.resolve({ xml: new TextDecoder().decode(bytes), plain: true });
+    var compact = latin1(bytes).replace(/\s+/g, "");
+    var raw;
+    try {
+      var bin = atob(compact);
+      raw = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+    } catch (error) {
+      raw = bytes;
+    }
+    var xored = new Uint8Array(raw.length);
+    for (var j = 0; j < raw.length; j++) xored[j] = raw[j] ^ 11;
+    var gz = (xored[0] === 0x1f && xored[1] === 0x8b) ? xored : raw;
+    return gunzip(gz).then(function (xml) { return { xml: xml, plain: false }; });
+  }
+  function encodeSave(xml, plain) {
+    if (plain) return Promise.resolve(new TextEncoder().encode(xml).buffer);
+    return gzip(xml).then(function (gz) {
+      var xored = new Uint8Array(gz.length);
+      for (var i = 0; i < gz.length; i++) xored[i] = gz[i] ^ 11;
+      return new TextEncoder().encode(btoa(latin1(xored))).buffer;
+    });
+  }
+  function readStat(xml, key) {
+    var body = gsBody(xml);
+    if (body == null) return "";
+    var match = body.match(new RegExp("<k>" + key + "</k>\\s*<(?:s|i|r)>([^<]*)</"));
+    return match ? match[1] : "0";
+  }
+  function gsBody(xml) {
+    var mark = xml.match(/<k>GS_value<\/k>\s*<d>/);
+    if (!mark) return null;
+    var start = mark.index + mark[0].length;
+    var end = xml.indexOf("</d>", start);
+    if (end < 0) return null;
+    return { xml: xml, start: start, end: end, body: xml.slice(start, end) };
+  }
+  function writeStat(part, key, amount) {
+    var pattern = new RegExp("<k>" + key + "</k>\\s*<(s|i|r)>[^<]*</\\1>");
+    if (pattern.test(part.body)) {
+      part.body = part.body.replace(pattern, "<k>" + key + "</k><$1>" + amount + "</$1>");
+    } else {
+      part.body += "<k>" + key + "</k><s>" + amount + "</s>";
+    }
+  }
+  function fill() {
+    status.textContent = "";
+    readSave().then(decodeSave).then(function (save) {
+      CURRENCIES.forEach(function (item) {
+        fields[item[0]].value = readStat(save.xml, item[0]);
+      });
+    }).catch(function () {
+      status.textContent = "Open the game once so it can make a save.";
+    });
+  }
+  function shown() { return box.style.display !== "none"; }
+  document.addEventListener("keydown", function (event) {
+    if (event.code !== "KeyB" || !event.altKey || event.ctrlKey || event.metaKey) return;
+    if (box.contains(event.target)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    box.style.display = shown() ? "none" : "block";
+    if (shown()) fill();
+  }, true);
+  apply.addEventListener("click", function () {
+    status.textContent = "Saving…";
+    readSave().then(function (raw) {
+      return decodeSave(raw).then(function (save) {
+        var part = gsBody(save.xml);
+        if (!part) throw new Error("missing");
+        CURRENCIES.forEach(function (item) {
+          var n = Math.max(0, Math.min(999999999, parseInt(fields[item[0]].value, 10) || 0));
+          writeStat(part, item[0], n);
+          if (item[0] === 14) writeStat(part, 22, n);
+        });
+        var xml = part.xml.slice(0, part.start) + part.body + part.xml.slice(part.end);
+        return encodeSave(xml, save.plain);
+      });
+    }).then(function (buffer) {
+      try {
+        if (window.Module && Module._gd_autosave_set) Module._gd_autosave_set(0);
+      } catch (error) {}
+      return writeSave(buffer);
+    }).then(function () {
+      status.textContent = "Saved. Reloading.";
+      setTimeout(function () { location.reload(); }, 250);
+    }).catch(function () {
+      status.textContent = "The save could not be changed.";
+    });
+  });
+})();
+</script>
+<a id="hub-back" href="../" style="position:fixed;left:4px;bottom:3px;z-index:50;font:11px sans-serif;color:#fff;text-decoration:none;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px">all games</a></body></html>
