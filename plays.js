@@ -32,7 +32,9 @@
     try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) {}
   }
   function gameKey(href) {
-    var path = new URL(href, location.href).pathname.replace(/^\/+/, "");
+    var base = location.href;
+    if (!/\/$/.test(location.pathname) && !/\.[a-z0-9]+$/i.test(location.pathname)) base += "/";
+    var path = new URL(href, base).pathname.replace(/^\/+/, "");
     if (path && !/\.[a-z0-9]+$/i.test(path) && path.slice(-1) !== "/") path += "/";
     return path;
   }
@@ -77,9 +79,17 @@
   }
   function paint() {
     var cards = document.querySelectorAll("a.card[href], .grid a[href]");
-    var sum = 0;
+    var list = [];
     Array.prototype.forEach.call(cards, function (a) {
-      var n = raw(gameKey(a.getAttribute("href")));
+      if (list.indexOf(a) < 0) list.push(a);
+    });
+    var pack = folderKey();
+    var folderN = pack ? raw(pack) : 0;
+    var share = list.length ? Math.floor(folderN / list.length) : 0;
+    var extra = list.length ? folderN % list.length : 0;
+    var sum = 0;
+    list.forEach(function (a, i) {
+      var n = raw(gameKey(a.getAttribute("href"))) + share + (i < extra ? 1 : 0);
       sum += n;
       var el = a.querySelector(".plays");
       if (!el) {
@@ -92,8 +102,7 @@
       el.hidden = false;
       el.textContent = n === 1 ? "1 play" : n + " plays";
     });
-    var pack = folderKey();
-    var totalN = sum + (pack ? raw(pack) : 0);
+    var totalN = sum;
     var total = document.getElementById("pack-total");
     if (!total) {
       var tag = document.querySelector(".tagline");

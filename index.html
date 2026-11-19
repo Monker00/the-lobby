@@ -1734,6 +1734,7 @@
         var link = e.target.closest ? e.target.closest("a") : null;
         if (!card || !link || !grid.contains(card)) return;
         if (link.getAttribute("href") === "request/" || link.getAttribute("href") === "suggest/") return;
+        if (card.classList.contains("pack")) return;
         notePlay(keyOf(card));
       });
       q.addEventListener("input", apply);
@@ -1746,7 +1747,7 @@
             if (el.classList && el.classList.contains("card") && !el.hidden) { first = el; break; }
           }
           if (first) {
-            notePlay(keyOf(first));
+            if (!first.classList.contains("pack")) notePlay(keyOf(first));
             location.href = first.querySelector("h2 a").href;
           }
         }

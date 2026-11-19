@@ -1,3 +1,5 @@
+older folder plays are split across the games inside that folder.
+
 the changelog button shows a dot after an update until the changelog is opened.
 
 the geometry dash currency cheat saves one currency at a time.
