@@ -400,7 +400,7 @@
 <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <span class="eyebrow"><span class="dot"></span>68 games</span>
+        <span class="eyebrow"><span class="dot"></span><span id="library-count">82 games</span></span>
         <div class="hero-actions">
         <a class="req-btn" href="request/" id="req-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>Request a game</a>
         <a class="req-btn bug" href="bug/" id="bug-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v3M5.5 4.5l-2-1.5M10.5 4.5l2-1.5M3.5 8H2M14 8h-1.5M5 13l-1.5 1.5M11 13l1.5 1.5"/><rect x="5" y="5" width="6" height="7" rx="3"/></svg>Report a bug</a>
@@ -461,7 +461,7 @@
         </div>
       </div>
       <p class="sort-note" id="sort-note">Newest games added to the hub.</p>
-      <span class="count" id="count" aria-live="polite">68 games</span>
+      <span class="count" id="count" aria-live="polite">82 games</span>
     </div>
   </nav>
 
@@ -1653,16 +1653,28 @@
         }
         list.forEach(function (c) { grid.insertBefore(c, req); });
       }
+      function gamesIn(c) {
+        var extra = (c.getAttribute("data-games") || "").trim();
+        if (!extra) return 1;
+        var n = extra.split(/\s+/).length;
+        return n || 1;
+      }
+      function gameLabel(n) { return n === 1 ? "1 game" : n + " games"; }
       function apply() {
         reorder();
-        var terms = norm(q.value).split(" ").filter(Boolean), shown = 0;
+        var terms = norm(q.value).split(" ").filter(Boolean), shown = 0, total = 0;
         cards.forEach(function (c) {
+          var n = gamesIn(c);
+          total += n;
           var okCat = cat === "all" || (" " + c.dataset.cats + " ").indexOf(" " + cat + " ") >= 0;
           var okText = terms.every(function (t) { return c._hay.indexOf(t) >= 0; });
           var show = okCat && okText;
-          c.hidden = !show; if (show) shown++;
+          c.hidden = !show;
+          if (show) shown += n;
         });
-        count.textContent = shown === cards.length ? cards.length + " games" : shown + " of " + cards.length + " games";
+        var library = document.getElementById("library-count");
+        if (library) library.textContent = gameLabel(total);
+        count.textContent = shown === total ? gameLabel(total) : shown + " of " + gameLabel(total);
         empty.style.display = shown ? "none" : "block";
         grid.classList.toggle("mine", sort === "mine");
         sortNote.textContent = sort === "popular"

@@ -1,3 +1,5 @@
+the game count includes each game inside a folder.
+
 a game added to a folder later gets its own play count.
 
 games inside a folder show their own play count, including zero.
