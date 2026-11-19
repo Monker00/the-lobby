@@ -3385,33 +3385,37 @@ document.addEventListener('pointerdown',firstPointerDown,true);
   ];
   var box = document.createElement("div");
   box.id = "gd-currencies";
-  box.style.cssText = "display:none;position:fixed;right:12px;top:12px;z-index:80;width:240px;max-height:calc(100vh - 24px);overflow:auto;background:#111;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 12px;font:13px/1.3 system-ui,sans-serif";
+  box.style.cssText = "display:none;position:fixed;right:12px;top:12px;z-index:80;width:280px;max-height:calc(100vh - 24px);overflow:auto;background:#111;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 12px;font:13px/1.3 system-ui,sans-serif";
   var title = document.createElement("div");
   title.textContent = "Currencies";
   title.style.cssText = "font-weight:700;margin-bottom:8px";
   box.appendChild(title);
   var fields = {};
   CURRENCIES.forEach(function (item) {
-    var row = document.createElement("label");
-    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0";
-    row.appendChild(document.createTextNode(item[1]));
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;gap:6px;margin:4px 0";
+    var name = document.createElement("span");
+    name.textContent = item[1];
+    name.style.cssText = "flex:1";
     var input = document.createElement("input");
     input.type = "number";
     input.min = "0";
     input.max = "999999999";
-    input.value = "0";
-    input.style.cssText = "width:96px;background:#000;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px";
+    input.value = "";
+    input.style.cssText = "width:88px;background:#000;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 6px";
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Save";
+    button.style.cssText = "height:26px;padding:0 8px;border:0;border-radius:7px;background:#fff;color:#000;font-weight:700;cursor:pointer";
+    button.addEventListener("click", function () { saveOne(item[0]); });
     fields[item[0]] = input;
+    row.appendChild(name);
     row.appendChild(input);
+    row.appendChild(button);
     box.appendChild(row);
   });
   var status = document.createElement("div");
   status.style.cssText = "min-height:1.2em;margin-top:6px;color:#bbb;font-size:12px";
-  var apply = document.createElement("button");
-  apply.type = "button";
-  apply.textContent = "Set";
-  apply.style.cssText = "margin-top:8px;height:30px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:#000;font-weight:700;cursor:pointer";
-  box.appendChild(apply);
   box.appendChild(status);
   document.body.appendChild(box);
 
@@ -3464,60 +3468,113 @@ document.addEventListener('pointerdown',firstPointerDown,true);
     var stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
     return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
   }
-  function decodeSave(value) {
-    var bytes = asBytes(value);
-    var head = latin1(bytes.subarray(0, 80));
-    if (head.indexOf("<?xml") === 0 || head.indexOf("<plist") === 0)
-      return Promise.resolve({ xml: new TextDecoder().decode(bytes), plain: true });
-    var compact = latin1(bytes).replace(/\s+/g, "");
-    var raw;
-    try {
-      var bin = atob(compact);
-      raw = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
-    } catch (error) {
-      raw = bytes;
-    }
-    var xored = new Uint8Array(raw.length);
-    for (var j = 0; j < raw.length; j++) xored[j] = raw[j] ^ 11;
-    var gz = (xored[0] === 0x1f && xored[1] === 0x8b) ? xored : raw;
-    return gunzip(gz).then(function (xml) { return { xml: xml, plain: false }; });
+  function xorBytes(bytes) {
+    var out = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ 11;
+    return out;
   }
-  function encodeSave(xml, plain) {
-    if (plain) return Promise.resolve(new TextEncoder().encode(xml).buffer);
+  function b64ToBytes(text) {
+    var s = text.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var raw = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+    return raw;
+  }
+  function isGzip(bytes) { return bytes && bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b; }
+  function decodeSave(value) {
+    if (value == null) return Promise.reject(new Error("missing"));
+    var bytes = asBytes(value);
+    var text = latin1(bytes).replace(/\0+$/g, "").trim();
+    if (text.indexOf("<?xml") === 0 || text.indexOf("<plist") === 0)
+      return Promise.resolve({ xml: text, mode: "plain" });
+    if (isGzip(bytes)) return gunzip(bytes).then(function (xml) { return { xml: xml, mode: "gzip" }; });
+    var xoredFile = xorBytes(bytes);
+    if (isGzip(xoredFile)) return gunzip(xoredFile).then(function (xml) { return { xml: xml, mode: "xorgzip" }; });
+    var compact = text.replace(/\s+/g, "");
+    var urlsafe = compact.indexOf("-") >= 0 || compact.indexOf("_") >= 0;
+    var raw;
+    try { raw = b64ToBytes(compact); } catch (error) { return Promise.reject(error); }
+    var xored = xorBytes(raw);
+    if (isGzip(xored)) return gunzip(xored).then(function (xml) { return { xml: xml, mode: urlsafe ? "urlb64" : "b64" }; });
+    if (isGzip(raw)) return gunzip(raw).then(function (xml) { return { xml: xml, mode: "b64gzip" }; });
+    var plain = latin1(xored);
+    if (plain.indexOf("<?xml") >= 0 || plain.indexOf("<plist") >= 0)
+      return Promise.resolve({ xml: plain, mode: urlsafe ? "urlxor" : "xor" });
+    return Promise.reject(new Error("format"));
+  }
+  function encodeSave(xml, mode) {
+    if (mode === "plain") return Promise.resolve(new TextEncoder().encode(xml).buffer);
+    if (mode === "xor" || mode === "urlxor") {
+      var xoredPlain = xorBytes(new TextEncoder().encode(xml));
+      var text = btoa(latin1(xoredPlain));
+      if (mode === "urlxor") text = text.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      return Promise.resolve(new TextEncoder().encode(text).buffer);
+    }
     return gzip(xml).then(function (gz) {
-      var xored = new Uint8Array(gz.length);
-      for (var i = 0; i < gz.length; i++) xored[i] = gz[i] ^ 11;
-      return new TextEncoder().encode(btoa(latin1(xored))).buffer;
+      if (mode === "gzip") return gz.buffer;
+      if (mode === "xorgzip") return xorBytes(gz).buffer;
+      if (mode === "b64gzip") return new TextEncoder().encode(btoa(latin1(gz))).buffer;
+      var xored = xorBytes(gz);
+      var b64 = btoa(latin1(xored));
+      if (mode === "urlb64") b64 = b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      return new TextEncoder().encode(b64).buffer;
     });
   }
-  function readStat(xml, key) {
-    var body = gsBody(xml);
-    if (body == null) return "";
-    var match = body.match(new RegExp("<k>" + key + "</k>\\s*<(?:s|i|r)>([^<]*)</"));
-    return match ? match[1] : "0";
-  }
-  function gsBody(xml) {
+  function gsDict(xml) {
     var mark = xml.match(/<k>GS_value<\/k>\s*<d>/);
     if (!mark) return null;
     var start = mark.index + mark[0].length;
     var end = xml.indexOf("</d>", start);
     if (end < 0) return null;
-    return { xml: xml, start: start, end: end, body: xml.slice(start, end) };
+    return { kind: "dict", start: start, end: end, body: xml.slice(start, end) };
   }
-  function writeStat(part, key, amount) {
-    var pattern = new RegExp("<k>" + key + "</k>\\s*<(s|i|r)>[^<]*</\\1>");
-    if (pattern.test(part.body)) {
-      part.body = part.body.replace(pattern, "<k>" + key + "</k><$1>" + amount + "</$1>");
-    } else {
-      part.body += "<k>" + key + "</k><s>" + amount + "</s>";
+  function gsList(xml) {
+    var mark = xml.match(/<k>GS_value<\/k>\s*<(s|i)>/);
+    if (!mark) return null;
+    var start = mark.index + mark[0].length;
+    var end = xml.indexOf("</" + mark[1] + ">", start);
+    if (end < 0) return null;
+    return { kind: "list", tag: mark[1], start: start, end: end, body: xml.slice(start, end) };
+  }
+  function readStat(xml, key) {
+    var dict = gsDict(xml);
+    if (dict) {
+      var match = dict.body.match(new RegExp("<k>" + key + "</k>\\s*<(?:s|i|r)>([^<]*)</"));
+      return match ? match[1] : "";
     }
+    var list = gsList(xml);
+    if (!list) return "";
+    var parts = list.body.split(",");
+    return parts[key - 1] || "";
+  }
+  function withStat(xml, key, amount) {
+    var dict = gsDict(xml);
+    if (dict) {
+      var pattern = new RegExp("<k>" + key + "</k>\\s*<(s|i|r)>[^<]*</\\1>");
+      var body = pattern.test(dict.body)
+        ? dict.body.replace(pattern, "<k>" + key + "</k><$1>" + amount + "</$1>")
+        : dict.body + "<k>" + key + "</k><s>" + amount + "</s>";
+      return xml.slice(0, dict.start) + body + xml.slice(dict.end);
+    }
+    var list = gsList(xml);
+    if (list) {
+      var parts = list.body.length ? list.body.split(",") : [];
+      while (parts.length < key) parts.push("0");
+      parts[key - 1] = String(amount);
+      return xml.slice(0, list.start) + parts.join(",") + xml.slice(list.end);
+    }
+    var root = xml.lastIndexOf("</dict>");
+    if (root < 0) throw new Error("missing");
+    var fresh = "<k>GS_value</k><d><k>" + key + "</k><s>" + amount + "</s></d>";
+    return xml.slice(0, root) + fresh + xml.slice(root);
   }
   function fill() {
     status.textContent = "";
     readSave().then(decodeSave).then(function (save) {
       CURRENCIES.forEach(function (item) {
-        fields[item[0]].value = readStat(save.xml, item[0]);
+        var current = readStat(save.xml, item[0]);
+        if (current !== "") fields[item[0]].value = current;
       });
     }).catch(function () {
       status.textContent = "Open the game once so it can make a save.";
@@ -3532,19 +3589,17 @@ document.addEventListener('pointerdown',firstPointerDown,true);
     box.style.display = shown() ? "none" : "block";
     if (shown()) fill();
   }, true);
-  apply.addEventListener("click", function () {
+  function saveOne(key) {
+    var amount = Math.max(0, Math.min(999999999, parseInt(fields[key].value, 10) || 0));
     status.textContent = "Saving…";
     readSave().then(function (raw) {
       return decodeSave(raw).then(function (save) {
-        var part = gsBody(save.xml);
-        if (!part) throw new Error("missing");
-        CURRENCIES.forEach(function (item) {
-          var n = Math.max(0, Math.min(999999999, parseInt(fields[item[0]].value, 10) || 0));
-          writeStat(part, item[0], n);
-          if (item[0] === 14) writeStat(part, 22, n);
-        });
-        var xml = part.xml.slice(0, part.start) + part.body + part.xml.slice(part.end);
-        return encodeSave(xml, save.plain);
+        var xml = withStat(save.xml, key, amount);
+        if (key === 14) {
+          var total = parseInt(readStat(save.xml, 22), 10) || 0;
+          if (amount > total) xml = withStat(xml, 22, amount);
+        }
+        return encodeSave(xml, save.mode);
       });
     }).then(function (buffer) {
       try {
@@ -3557,7 +3612,7 @@ document.addEventListener('pointerdown',firstPointerDown,true);
     }).catch(function () {
       status.textContent = "The save could not be changed.";
     });
-  });
+  }
 })();
 </script>
 <a id="hub-back" href="../" style="position:fixed;left:4px;bottom:3px;z-index:50;font:11px sans-serif;color:#fff;text-decoration:none;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px">all games</a></body></html>

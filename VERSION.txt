@@ -1,3 +1,5 @@
+the geometry dash currency cheat saves one currency at a time.
+
 the game count includes each game inside a folder.
 
 a game added to a folder later gets its own play count.
