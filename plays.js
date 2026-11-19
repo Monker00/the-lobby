@@ -1,0 +1,159 @@
+(function () {
+  var PLAY_KEY = "ugh-plays";
+  var COUNT_API = "https://script.google.com/macros/s/AKfycbw8PucQQ3ekOMHHDbBK4INtzg97FVr8jSuEi-mG49ZDpL9ole2-gL0EXaXJJT-C7-C0/exec";
+  var COUNT_SAME = new URL("plays/live", new URL("../", location.href)).href;
+  var PENDING_KEY = "ugh-pending";
+  var CLIENT_KEY = "ugh-client";
+  var LAST_KEY = "ugh-last-hit";
+  var TWO_MIN = 2 * 60 * 1000;
+  var TEN_MIN = 4 * 60 * 1000;
+  var plays = {};
+  var globalPlays = null;
+  var liveCounts = false;
+  try { plays = JSON.parse(localStorage.getItem(PLAY_KEY) || "{}") || {}; } catch (e) { plays = {}; }
+
+  var style = document.createElement("style");
+  style.textContent = ".plays{display:inline-flex;margin-top:12px;margin-left:8px;height:30px;align-items:center;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font:600 12px system-ui,sans-serif}.plays[hidden]{display:none}.pack-total{margin:8px 0 0;color:#c9cfdb;font-size:13px}";
+  document.head.appendChild(style);
+
+  function clientId() {
+    var id = "";
+    try { id = localStorage.getItem(CLIENT_KEY) || ""; } catch (e) {}
+    if (!id) {
+      id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      try { localStorage.setItem(CLIENT_KEY, id); } catch (e) {}
+    }
+    return id;
+  }
+  function readJson(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
+  }
+  function savePlays() {
+    try { localStorage.setItem(PLAY_KEY, JSON.stringify(plays)); } catch (e) {}
+  }
+  function gameKey(href) {
+    var path = new URL(href, location.href).pathname.replace(/^\/+/, "");
+    if (path && !/\.[a-z0-9]+$/i.test(path) && path.slice(-1) !== "/") path += "/";
+    return path;
+  }
+  function raw(key) {
+    if (globalPlays && typeof globalPlays[key] === "number") return globalPlays[key];
+    return (plays[key] || {}).n || 0;
+  }
+  function jsonp(params, base) {
+    return new Promise(function (resolve, reject) {
+      var cb = "ughf_" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      var q = [];
+      Object.keys(params || {}).forEach(function (k) {
+        q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+      });
+      q.push("callback=" + cb);
+      var s = document.createElement("script");
+      var done = false;
+      function cleanup() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      var timer = setTimeout(function () { cleanup(); reject(new Error("timeout")); }, 12000);
+      window[cb] = function (data) { cleanup(); resolve(data); };
+      s.onerror = function () { cleanup(); reject(new Error("script")); };
+      s.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + q.join("&");
+      document.head.appendChild(s);
+    });
+  }
+  function askCounts(params) {
+    return jsonp(params, COUNT_SAME).catch(function () { return jsonp(params, COUNT_API); });
+  }
+  function paint() {
+    var cards = document.querySelectorAll("a.card[href]");
+    var sum = 0;
+    Array.prototype.forEach.call(cards, function (a) {
+      var n = raw(gameKey(a.getAttribute("href")));
+      sum += n;
+      var el = a.querySelector(".plays");
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "plays";
+        var play = a.querySelector(".play");
+        if (play && play.parentNode) play.parentNode.insertBefore(el, play.nextSibling);
+        else a.appendChild(el);
+      }
+      if (n > 0) {
+        el.hidden = false;
+        el.textContent = n === 1 ? "1 play" : n + " plays";
+      } else el.hidden = true;
+    });
+    var pack = document.body.getAttribute("data-pack") || "";
+    var totalN = sum + (pack ? raw(pack) : 0);
+    var total = document.getElementById("pack-total");
+    if (!total) {
+      var tag = document.querySelector(".tagline");
+      if (tag) {
+        total = document.createElement("p");
+        total.id = "pack-total";
+        total.className = "pack-total";
+        tag.parentNode.insertBefore(total, tag.nextSibling);
+      }
+    }
+    if (total) total.textContent = totalN === 1 ? "1 play in this folder" : totalN + " plays in this folder";
+  }
+  function applyGlobal(data) {
+    if (!data || data.error || typeof data !== "object") return;
+    if (data._file && liveCounts) return;
+    if (!data._file) liveCounts = true;
+    globalPlays = data;
+    paint();
+  }
+  function commit(game) {
+    var last = readJson(LAST_KEY) || {};
+    if (last[game] && Date.now() - last[game] < TEN_MIN) return;
+    askCounts({ action: "hit", game: game, id: clientId() }).then(function (data) {
+      if (!data || data.error) return;
+      last[game] = Date.now();
+      try { localStorage.setItem(LAST_KEY, JSON.stringify(last)); } catch (e) {}
+      var rec = plays[game] || { n: 0, t: 0 };
+      if (typeof data[game] === "number") rec.n = data[game];
+      else rec.n = (rec.n || 0) + 1;
+      rec.t = Date.now();
+      plays[game] = rec;
+      savePlays();
+      applyGlobal(data);
+    }).catch(function () {});
+  }
+  function considerPending() {
+    var p = readJson(PENDING_KEY);
+    if (!p || !p.game) return;
+    var wait = TWO_MIN - (Date.now() - p.t);
+    if (wait <= 0) {
+      try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+      commit(p.game);
+    } else setTimeout(considerPending, wait + 50);
+  }
+  function notePlay(game) {
+    var now = Date.now();
+    var p = readJson(PENDING_KEY);
+    if (p && p.game && p.game !== game) {
+      if (now - p.t >= TWO_MIN) commit(p.game);
+      p = null;
+    }
+    var last = readJson(LAST_KEY) || {};
+    if (p && p.game === game) return;
+    if (last[game] && now - last[game] < TEN_MIN) {
+      try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+      return;
+    }
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ game: game, t: now })); } catch (e) {}
+    setTimeout(considerPending, TWO_MIN + 50);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.card") : null;
+    if (!a || !a.getAttribute("href")) return;
+    notePlay(gameKey(a.getAttribute("href")));
+  });
+  paint();
+  considerPending();
+  askCounts({ action: "counts" }).then(applyGlobal).catch(function () {});
+})();

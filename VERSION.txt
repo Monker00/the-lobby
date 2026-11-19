@@ -1,3 +1,7 @@
+bloons td 5 is on the hub. pvz fusion is the browser version. five nights at epstein's 1.2.3 is on the hub.
+
+each game inside a folder has its own play count. the folder card still shows the total for that folder.
+
 krillion and noillirk show the game again. the blue screen after loading is gone.
 
 krillion and noillirk load. the ad cleanup was deleting the game scripts.

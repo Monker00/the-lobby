@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloons TD 5</title>
+<style>
+  html, body { margin:0; height:100%; background:#14300a; }
+  #frame { position:fixed; inset:0; }
+  #hub-back { position:fixed; left:4px; bottom:3px; z-index:5; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
+</style>
+<script src="https://fastly.jsdelivr.net/npm/@ruffle-rs/ruffle@0.2.0-nightly.2025.10.2/ruffle.js"></script>
+</head>
+<body>
+<div id="frame"></div>
+<a id="hub-back" href="../">all games</a>
+<script>
+  var player = window.RufflePlayer.newest().createPlayer();
+  player.style.width = "100%";
+  player.style.height = "100%";
+  document.getElementById("frame").appendChild(player);
+  player.load("btd5.swf");
+</script>
+</body>
+</html>

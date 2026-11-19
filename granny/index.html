@@ -38,7 +38,7 @@
     .grid { grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
   </style>
 </head>
-<body>
+<body data-pack="granny/">
   <header class="hero">
     <div class="wrap">
       <a class="back" id="hub-home" href="../">← All games</a>
@@ -72,5 +72,6 @@
     </div>
   </main>
   <script>document.getElementById("hub-home").href = new URL("../", location.href).href;</script>
+<script src="../plays.js"></script>
 </body>
 </html>
