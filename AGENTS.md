@@ -62,6 +62,8 @@ A counted card is an `article.card` in the game grid. It has an `h2` link and a 
 
 Opening the game from its card counts. Opening it from the search box with Enter counts too. Request and Suggest do not count. A pack with one card counts as that card. A version that should have its own number needs its own card.
 
+A folder is an `article.card.pack`. Its page loads `../plays.js`. Each game on that page is an `a.card` with its own `href`, or a link in `.grid`. That href is the game's count key. The hub reads those links from the folder page, so a game added to the folder later gets its own count without editing the hub list. The folder card still shows the folder total plus each game. Set `data-pack` on the folder body to the folder href. If it is missing, the script uses the folder's address.
+
 ## Project
 
 TODO: One sentence on what this project is, who it is for, and the stack it uses.

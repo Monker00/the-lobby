@@ -1484,6 +1484,40 @@
         if (globalPlays && typeof globalPlays[key] === "number") return globalPlays[key];
         return (plays[key] || {}).n || 0;
       }
+      function pathKey(href, base) {
+        var path = new URL(href, base).pathname.replace(/^\/+/, "");
+        if (path && !/\.[a-z0-9]+$/i.test(path) && path.slice(-1) !== "/") path += "/";
+        return path;
+      }
+      function discoverPacks() {
+        document.querySelectorAll("article.card.pack").forEach(function (c) {
+          var title = c.querySelector("h2 a");
+          if (!title) return;
+          var folderUrl = new URL(title.getAttribute("href"), location.href);
+          var folder = pathKey(folderUrl.href, location.href);
+          fetch(folderUrl.href, { cache: "no-store" }).then(function (r) {
+            if (!r.ok) throw new Error("folder");
+            return r.text();
+          }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var keys = [];
+            Array.prototype.forEach.call(doc.querySelectorAll("a.card[href], .grid a[href]"), function (link) {
+              var href = link.getAttribute("href");
+              if (!href || href.charAt(0) === "#" || /^(mailto|javascript):/i.test(href)) return;
+              if (link.classList.contains("back")) return;
+              var key = pathKey(href, folderUrl.href);
+              if (!key || key === folder || keys.indexOf(key) >= 0) return;
+              keys.push(key);
+            });
+            if (!keys.length) return;
+            c.setAttribute("data-games", keys.join(" "));
+            var multi = c.querySelector(".badge.multi");
+            if (multi) multi.textContent = keys.length === 1 ? "1 game" : keys.length + " games";
+            paintCounts();
+            apply();
+          }).catch(function () {});
+        });
+      }
       function countOf(c) {
         var n = rawCount(keyOf(c));
         var extra = c.getAttribute("data-games") || "";
@@ -1778,6 +1812,7 @@
       });
       paintCounts();
       apply();
+      discoverPacks();
       fetch("plays.json", { cache: "no-store" }).then(function (r) {
         if (!r.ok) throw new Error("plays");
         return r.json();

@@ -67,8 +67,16 @@
   function askCounts(params) {
     return jsonp(params, COUNT_SAME).catch(function () { return jsonp(params, COUNT_API); });
   }
+  function folderKey() {
+    var pack = document.body.getAttribute("data-pack") || "";
+    if (pack) return pack;
+    if (!document.querySelector("a.card[href], .grid a[href]")) return "";
+    var path = location.pathname.replace(/^\/+/, "").replace(/index\.html?$/i, "");
+    if (path && path.slice(-1) !== "/") path += "/";
+    return path;
+  }
   function paint() {
-    var cards = document.querySelectorAll("a.card[href]");
+    var cards = document.querySelectorAll("a.card[href], .grid a[href]");
     var sum = 0;
     Array.prototype.forEach.call(cards, function (a) {
       var n = raw(gameKey(a.getAttribute("href")));
@@ -84,7 +92,7 @@
       el.hidden = false;
       el.textContent = n === 1 ? "1 play" : n + " plays";
     });
-    var pack = document.body.getAttribute("data-pack") || "";
+    var pack = folderKey();
     var totalN = sum + (pack ? raw(pack) : 0);
     var total = document.getElementById("pack-total");
     if (!total) {
@@ -147,9 +155,12 @@
     setTimeout(considerPending, TWO_MIN + 50);
   }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a.card") : null;
-    if (!a || !a.getAttribute("href")) return;
-    notePlay(gameKey(a.getAttribute("href")));
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.classList.contains("back")) return;
+    var card = a.classList.contains("card") ? a : (a.closest ? a.closest("a.card") : null);
+    var link = card || (a.closest && a.closest(".grid") ? a : null);
+    if (!link || !link.getAttribute("href")) return;
+    notePlay(gameKey(link.getAttribute("href")));
   });
   paint();
   considerPending();
