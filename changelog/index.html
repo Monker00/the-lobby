@@ -140,6 +140,7 @@
 <script>
 (function () {
   var UPDATES = [
+    { at: "2026-11-19T08:10:00.000Z", kind: "new", game: "Changelog", href: "../", text: "The Changelog button shows a dot after an update until you open the changelog and leave." },
     { at: "2026-11-19T08:05:00.000Z", kind: "new", game: "Geometry Dash", href: "../geometry-dash/", text: "The Geometry Dash currency cheat saves one currency at a time." },
     { at: "2026-11-19T08:00:00.000Z", kind: "new", game: "Folders", href: "../", text: "The game count includes each game inside a folder." },
     { at: "2026-11-19T07:55:00.000Z", kind: "new", game: "Folders", href: "../fnaf/", text: "A game added to a folder later gets its own play count." },
@@ -332,6 +333,11 @@
     });
   });
   apply();
+  function rememberChangelog() {
+    if (!UPDATES.length || !UPDATES[0].at) return;
+    try { localStorage.setItem("ugh-changelog-seen", UPDATES[0].at); } catch (e) {}
+  }
+  window.addEventListener("pagehide", rememberChangelog);
 })();
 </script>
 </body>

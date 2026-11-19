@@ -1,3 +1,5 @@
+the changelog button shows a dot after an update until the changelog is opened.
+
 the geometry dash currency cheat saves one currency at a time.
 
 the game count includes each game inside a folder.

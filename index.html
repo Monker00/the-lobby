@@ -60,8 +60,11 @@
     .req-btn.bug:hover { background:linear-gradient(135deg, #ef4444, #f97316); border-color:transparent; }
     .req-btn.idea { background:rgba(56,189,248,.1); border-color:rgba(56,189,248,.45); box-shadow:none; }
     .req-btn.idea:hover { background:linear-gradient(135deg, #6366f1, #38bdf8); border-color:transparent; }
-    .req-btn.log { background:rgba(250,204,21,.12); border-color:rgba(250,204,21,.5); box-shadow:none; color:#fde68a; }
+    .req-btn.log { position:relative; background:rgba(250,204,21,.12); border-color:rgba(250,204,21,.5); box-shadow:none; color:#fde68a; }
     .req-btn.log:hover { background:linear-gradient(135deg, #f59e0b, #eab308); border-color:transparent; color:#1c1404; }
+    .req-btn.log.fresh::after { content:""; position:absolute; top:-4px; right:-4px; width:10px; height:10px; border-radius:50%; background:#fbbf24; box-shadow:0 0 0 2px #000, 0 0 0 0 rgba(251,191,36,.65); animation:log-dot 1.8s ease-out infinite; }
+    @keyframes log-dot { 70% { box-shadow:0 0 0 2px #000, 0 0 0 8px rgba(251,191,36,0); } 100% { box-shadow:0 0 0 2px #000, 0 0 0 0 rgba(251,191,36,0); } }
+    @media (prefers-reduced-motion: reduce) { .req-btn.log.fresh::after { animation:none; } }
     .req-btn:focus-visible, .reqcard a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 
     /* ---------- controls ---------- */
@@ -2387,6 +2390,27 @@
     })();
 
 
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("log-btn");
+      if (!btn) return;
+      var KEY = "ugh-changelog-seen";
+      fetch("changelog/index.html", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("changelog");
+        return r.text();
+      }).then(function (html) {
+        var match = html.match(/at:\s*"(\d{4}-\d{2}-\d{2}T[^"]+)"/);
+        if (!match) return;
+        var seen = "";
+        try { seen = localStorage.getItem(KEY) || ""; } catch (e) {}
+        if (seen !== match[1]) btn.classList.add("fresh");
+        btn.dataset.latest = match[1];
+      }).catch(function () {});
+      window.addEventListener("storage", function (e) {
+        if (e.key === KEY && btn.dataset.latest && e.newValue === btn.dataset.latest) btn.classList.remove("fresh");
+      });
+    })();
   </script>
 </body>
 </html>
