@@ -1,3 +1,5 @@
+games inside a folder show their own play count, including zero.
+
 geometry dash has a cheat for the currencies.
 
 squid game online is on the hub. it uses the current crazygames build.

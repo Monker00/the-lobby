@@ -81,10 +81,8 @@
         if (play && play.parentNode) play.parentNode.insertBefore(el, play.nextSibling);
         else a.appendChild(el);
       }
-      if (n > 0) {
-        el.hidden = false;
-        el.textContent = n === 1 ? "1 play" : n + " plays";
-      } else el.hidden = true;
+      el.hidden = false;
+      el.textContent = n === 1 ? "1 play" : n + " plays";
     });
     var pack = document.body.getAttribute("data-pack") || "";
     var totalN = sum + (pack ? raw(pack) : 0);
