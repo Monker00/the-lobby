@@ -1,4 +1,4 @@
-older folder plays are split across the games inside that folder.
+each game in a folder shows only the plays recorded for that game.
 
 the changelog button shows a dot after an update until the changelog is opened.
 

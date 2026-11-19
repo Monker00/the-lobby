@@ -84,12 +84,9 @@
       if (list.indexOf(a) < 0) list.push(a);
     });
     var pack = folderKey();
-    var folderN = pack ? raw(pack) : 0;
-    var share = list.length ? Math.floor(folderN / list.length) : 0;
-    var extra = list.length ? folderN % list.length : 0;
     var sum = 0;
-    list.forEach(function (a, i) {
-      var n = raw(gameKey(a.getAttribute("href"))) + share + (i < extra ? 1 : 0);
+    list.forEach(function (a) {
+      var n = raw(gameKey(a.getAttribute("href")));
       sum += n;
       var el = a.querySelector(".plays");
       if (!el) {
@@ -102,7 +99,7 @@
       el.hidden = false;
       el.textContent = n === 1 ? "1 play" : n + " plays";
     });
-    var totalN = sum;
+    var totalN = sum + (pack ? raw(pack) : 0);
     var total = document.getElementById("pack-total");
     if (!total) {
       var tag = document.querySelector(".tagline");
