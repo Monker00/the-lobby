@@ -1,3 +1,5 @@
+snow rider 3d starts the run after you press a button.
+
 each game in a folder shows only the plays recorded for that game.
 
 the changelog button shows a dot after an update until the changelog is opened.
