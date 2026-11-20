@@ -179,6 +179,23 @@
             box-shadow:0 4px 14px -4px color-mix(in srgb, var(--g1) 70%, transparent); transition:filter .15s, transform .15s; }
     .play:hover { filter:brightness(1.1); transform:translateY(-1px); }
     .play svg { width:12px; height:12px; }
+    .more { position:relative; z-index:2; width:34px; height:34px; margin-left:auto; border:1px solid var(--line2); border-radius:9px; background:#121620; color:#d8deea; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .more:hover { border-color:#fbbf24; color:#fde68a; transform:translateY(-1px); }
+    .more svg { width:14px; height:14px; }
+    .card.pinned { border-color:rgba(251,191,36,.75); box-shadow:0 0 0 1px rgba(251,191,36,.35), 0 16px 36px -18px rgba(251,191,36,.55); }
+    .card.pinned .badge.pin { background:#fbbf24; color:#1c1404; border-color:#fbbf24; }
+    .card.pinned .play { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1c1404; box-shadow:0 4px 14px -4px rgba(217,119,6,.7); }
+    #card-pop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    #card-pop[hidden] { display:none; }
+    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:auto; animation:card-pop-in .18s ease; }
+    @keyframes card-pop-in { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
+    .card-pop-x { position:absolute; top:10px; right:10px; z-index:3; width:32px; height:32px; border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:700 18px/1 system-ui,sans-serif; cursor:pointer; }
+    .card-pop-frame .card { transform:none !important; }
+    .card-pop-frame .card h2 a::after { display:none; }
+    .card-pop-frame .desc, .card-pop-frame .notes, .card-pop-frame .tags { display:block; overflow:visible; -webkit-line-clamp:unset; }
+    .card-pop-frame .tags { display:flex; }
+    .card-pop-frame .more, .card-pop-frame .grip { display:none; }
+    @media (prefers-reduced-motion: reduce) { .card-pop-frame { animation:none; } }
     .alt { font:600 13px var(--font); color:var(--soft); text-decoration:none; border-bottom:1px dashed #4b5670; }
     .alt:hover { color:#fff; border-bottom-color:#fff; }
     kbd { font:11px var(--mono); background:#1d2230; border:1px solid #343c50; border-bottom-width:2px; border-radius:5px;
@@ -390,6 +407,16 @@
     html[data-ui="clean"] .play { position:relative; z-index:2; }
     html[data-ui="clean"] .actions { margin-top:8px; }
     html[data-ui="clean"] .play { height:30px; padding:0 12px; }
+    html[data-ui="clean"] .more { background:#111; border-color:rgba(255,255,255,.2); color:#f2f2f2; }
+    html[data-ui="clean"] .more:hover { border-color:#fbbf24; color:#fde68a; }
+    html[data-ui="clean"] .card.pinned { border-color:rgba(251,191,36,.8); box-shadow:0 0 0 1px rgba(251,191,36,.4); }
+    html[data-ui="clean"] .card.pinned .play { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1c1404; }
+    html[data-ui="clean"] .card.pinned .badge.pin { background:#fbbf24; color:#1c1404; border-color:#fbbf24; }
+    html[data-ui="clean"] .card-pop-frame .notes,
+    html[data-ui="clean"] .card-pop-frame .tags,
+    html[data-ui="clean"] .card-pop-frame .desc { display:flex; }
+    html[data-ui="clean"] .card-pop-frame .desc,
+    html[data-ui="clean"] .card-pop-frame .notes { display:block; -webkit-line-clamp:unset; overflow:visible; }
     html[data-ui="clean"] .card.pack .banner::before {
       display:block; content:""; position:absolute; left:0; right:0; bottom:0; top:auto; height:2px; background:#fff;
     }
@@ -486,14 +513,14 @@
         </div>
       </article>
 
-      <article data-added="694" class="card" data-name="geometry dash webport cube jump rhythm 2.2091" data-cats="action" style="--g1:#22c55e;--g2:#0f172a">
+      <article data-added="694" data-pin-until="2026-11-24T08:00:00.000Z" class="card" data-name="geometry dash webport cube jump rhythm 2.2091" data-cats="action" style="--g1:#22c55e;--g2:#0f172a">
         <div class="banner"><span class="mono">GD</span><div class="badges"><span class="badge">Rhythm</span></div></div>
         <div class="body">
           <h2><a href="geometry-dash/">Geometry Dash</a></h2>
-          <p class="desc">The browser port of version 2.2091. Jump, fly, and ride the music.</p>
+          <p class="desc">The full game, version 2.2091, not Geometry Dash Lite. The first load takes a while.</p>
           <ul class="notes">
             <li>Click, tap, or press Space. Hold to fly</li>
-            <li>The first load is about 28 MB, and the game files come from outside the hub</li>
+            <li>The first load takes a while</li>
           </ul>
           <div class="tags"><span class="tag">1 player</span></div>
           <div class="actions"><a class="play" href="geometry-dash/"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Play</a></div>
@@ -1633,26 +1660,50 @@
         });
         try { localStorage.setItem(ORDER_KEY, JSON.stringify(keys)); } catch (e) {}
       }
+      function isPinned(c) {
+        var until = Date.parse(c.getAttribute("data-pin-until") || "");
+        return !isNaN(until) && Date.now() < until;
+      }
+      function paintPins() {
+        cards.forEach(function (c) {
+          var on = isPinned(c);
+          c.classList.toggle("pinned", on);
+          var badge = c.querySelector(".badge.pin");
+          if (on && !badge) {
+            badge = document.createElement("span");
+            badge.className = "badge pin";
+            badge.textContent = "Pinned";
+            var badges = c.querySelector(".badges");
+            if (badges) badges.appendChild(badge);
+          } else if (!on && badge) badge.remove();
+        });
+      }
       function reorder() {
         var list = cards.slice();
+        function pinnedFirst(cmp) {
+          return function (a, b) {
+            var pin = (isPinned(b) ? 1 : 0) - (isPinned(a) ? 1 : 0);
+            return pin || cmp(a, b);
+          };
+        }
         if (sort === "popular") {
-          list.sort(function (a, b) { return countOf(b) - countOf(a) || addedOf(b) - addedOf(a); });
+          list.sort(pinnedFirst(function (a, b) { return countOf(b) - countOf(a) || addedOf(b) - addedOf(a); }));
         } else if (sort === "recent") {
-          list.sort(function (a, b) { return addedOf(b) - addedOf(a); });
+          list.sort(pinnedFirst(function (a, b) { return addedOf(b) - addedOf(a); }));
         } else if (sort === "az") {
-          list.sort(function (a, b) {
+          list.sort(pinnedFirst(function (a, b) {
             return a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent);
-          });
+          }));
         } else {
           var order = readOrder();
-          list.sort(function (a, b) {
+          list.sort(pinnedFirst(function (a, b) {
             var ia = order.indexOf(keyOf(a));
             var ib = order.indexOf(keyOf(b));
             if (ia < 0 && ib < 0) return addedOf(b) - addedOf(a);
             if (ia < 0) return -1;
             if (ib < 0) return 1;
             return ia - ib;
-          });
+          }));
         }
         list.forEach(function (c) { grid.insertBefore(c, req); });
       }
@@ -1664,6 +1715,7 @@
       }
       function gameLabel(n) { return n === 1 ? "1 game" : n + " games"; }
       function apply() {
+        paintPins();
         reorder();
         var terms = norm(q.value).split(" ").filter(Boolean), shown = 0, total = 0;
         cards.forEach(function (c) {
@@ -1829,6 +1881,50 @@
       paintCounts();
       apply();
       discoverPacks();
+      (function () {
+        var pop = document.createElement("div");
+        pop.id = "card-pop";
+        pop.hidden = true;
+        var frame = document.createElement("div");
+        frame.className = "card-pop-frame";
+        var close = document.createElement("button");
+        close.type = "button";
+        close.className = "card-pop-x";
+        close.setAttribute("aria-label", "Close");
+        close.textContent = "×";
+        frame.appendChild(close);
+        pop.appendChild(frame);
+        document.body.appendChild(pop);
+        function shut() { pop.hidden = true; }
+        close.addEventListener("click", shut);
+        pop.addEventListener("click", function (e) { if (e.target === pop) shut(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) shut(); });
+        cards.forEach(function (c) {
+          var actions = c.querySelector(".actions");
+          if (!actions || actions.querySelector(".more")) return;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "more";
+          btn.setAttribute("aria-label", "Show the whole card");
+          btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3H3v3M10 3h3v3M6 13H3v-3M10 13h3v-3"/></svg>';
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var old = frame.querySelector(".card");
+            if (old) old.remove();
+            var clone = c.cloneNode(true);
+            clone.hidden = false;
+            clone.classList.remove("dragging");
+            var extra = clone.querySelector(".more");
+            if (extra) extra.remove();
+            var grip = clone.querySelector(".grip");
+            if (grip) grip.remove();
+            frame.appendChild(clone);
+            pop.hidden = false;
+          });
+          actions.appendChild(btn);
+        });
+      })();
       fetch("plays.json", { cache: "no-store" }).then(function (r) {
         if (!r.ok) throw new Error("plays");
         return r.json();
