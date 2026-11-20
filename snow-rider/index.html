@@ -15,12 +15,27 @@ html, body { margin:0; height:100%; background:#07111c; overflow:hidden; color:#
 #bar > span { display:block; height:100%; width:0; background:linear-gradient(90deg,#7dd3fc,#1d4ed8); }
 #pct { margin:8px 0 0; color:#b7c7d9; font-variant-numeric:tabular-nums; }
 #hub-back { position:fixed; left:4px; bottom:3px; z-index:40; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
+#snow-gifts { position:fixed; right:12px; bottom:12px; z-index:50; width:min(240px, calc(100vw - 24px));
+  padding:12px; border-radius:12px; border:1px solid #3a4d66; background:rgba(7,17,28,.94);
+  box-shadow:0 16px 40px rgba(0,0,0,.45); }
+#snow-gifts[hidden] { display:none; }
+#snow-gifts label { display:block; font-weight:700; margin:0 0 8px; }
+#snow-gifts input { width:100%; height:36px; margin-top:6px; padding:0 10px; border-radius:8px;
+  border:1px solid #3a4d66; background:#0c1b2c; color:#eef1f7; font:15px inherit; }
+#snow-gifts button { margin-top:8px; height:34px; padding:0 14px; border:0; border-radius:8px;
+  background:#1d4ed8; color:#fff; font:700 13px inherit; cursor:pointer; }
+#snow-gifts p { min-height:1.2em; margin:8px 0 0; color:#b7c7d9; }
 </style>
 </head>
 <body>
 <canvas id="unity-canvas" width="960" height="600" tabindex="0"></canvas>
 <div id="load"><div class="box"><p class="name">Snow Rider 3D</p><div id="bar"><span id="bar-in"></span></div><p id="pct">Finding the current build…</p></div></div>
 <a id="hub-back" href="/">all games</a>
+<div id="snow-gifts" hidden>
+  <label>Gifts <input id="snow-gifts-n" type="number" min="0" max="2000000000" step="1" inputmode="numeric"></label>
+  <button type="button" id="snow-gifts-save">Save</button>
+  <p id="snow-gifts-msg"></p>
+</div>
 <script>
 (function () {
   var getContext = HTMLCanvasElement.prototype.getContext;
@@ -170,6 +185,286 @@ document.getElementById("hub-back").href = new URL("/", location.href).href;
     canvas.focus();
   }).catch(function (err) {
     fail(err && err.message ? err.message : "The current build did not load.");
+  });
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById("snow-gifts");
+  var input = document.getElementById("snow-gifts-n");
+  var msg = document.getElementById("snow-gifts-msg");
+  var PLAY = "https://games.crazygames.com/en_US/snow-rider-3d/index.html";
+  function fs() { return window.Module && Module.FS; }
+  function asBytes(data) {
+    if (!data) return new Uint8Array(0);
+    if (data instanceof Uint8Array) return data;
+    if (typeof data === "string") return new TextEncoder().encode(data);
+    return new Uint8Array(data);
+  }
+  function readBytes(files, path) {
+    try { return asBytes(files.readFile(path)); } catch (e) { return new Uint8Array(0); }
+  }
+  function isPrf(bytes) {
+    var sig = "UnityPrf";
+    if (bytes.length < 16) return false;
+    for (var i = 0; i < 8; i++) if (bytes[i] !== sig.charCodeAt(i)) return false;
+    return true;
+  }
+  function parsePrf(bytes) {
+    if (!isPrf(bytes)) return null;
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var items = [];
+    var o = 16;
+    var dec = new TextDecoder();
+    while (o < bytes.length) {
+      var keyLen = bytes[o++];
+      if (o + keyLen > bytes.length) return null;
+      var key = dec.decode(bytes.subarray(o, o + keyLen));
+      o += keyLen;
+      if (o >= bytes.length) return null;
+      var type = bytes[o++];
+      var item = { key: key };
+      if (type === 0xfe) {
+        if (o + 4 > bytes.length) return null;
+        item.type = "int";
+        item.value = view.getInt32(o, true);
+        o += 4;
+      } else if (type === 0xfd) {
+        if (o + 4 > bytes.length) return null;
+        item.type = "float";
+        item.value = view.getFloat32(o, true);
+        o += 4;
+      } else if (type === 0x80) {
+        if (o + 4 > bytes.length) return null;
+        var n = view.getUint32(o, true);
+        o += 4;
+        if (o + n > bytes.length) return null;
+        item.type = "str";
+        item.value = dec.decode(bytes.subarray(o, o + n));
+        o += n;
+      } else if (type < 0x80) {
+        if (o + type > bytes.length) return null;
+        item.type = "str";
+        item.value = dec.decode(bytes.subarray(o, o + type));
+        o += type;
+      } else return null;
+      items.push(item);
+    }
+    return { major: view.getUint32(8, true), minor: view.getUint32(12, true), items: items };
+  }
+  function writePrf(doc) {
+    var enc = new TextEncoder();
+    var size = 16;
+    doc.items.forEach(function (item) {
+      size += 1 + enc.encode(item.key).length + 1;
+      if (item.type === "int" || item.type === "float") size += 4;
+      else {
+        var n = enc.encode(String(item.value)).length;
+        size += n >= 0x80 ? 4 + n : n;
+      }
+    });
+    var out = new Uint8Array(size);
+    var view = new DataView(out.buffer);
+    "UnityPrf".split("").forEach(function (ch, i) { out[i] = ch.charCodeAt(0); });
+    view.setUint32(8, doc.major, true);
+    view.setUint32(12, doc.minor, true);
+    var o = 16;
+    doc.items.forEach(function (item) {
+      var key = enc.encode(item.key);
+      out[o++] = key.length;
+      out.set(key, o);
+      o += key.length;
+      if (item.type === "int") {
+        out[o++] = 0xfe;
+        view.setInt32(o, item.value | 0, true);
+        o += 4;
+      } else if (item.type === "float") {
+        out[o++] = 0xfd;
+        view.setFloat32(o, item.value, true);
+        o += 4;
+      } else {
+        var value = enc.encode(String(item.value));
+        if (value.length >= 0x80) {
+          out[o++] = 0x80;
+          view.setUint32(o, value.length, true);
+          o += 4;
+        } else out[o++] = value.length;
+        out.set(value, o);
+        o += value.length;
+      }
+    });
+    return out;
+  }
+  function withGifts(bytes, n) {
+    if (!bytes.length) return writePrf({ major: 0x10000, minor: 0x100000, items: [{ key: "Gifts", type: "int", value: n }] });
+    if (isPrf(bytes)) {
+      var doc = parsePrf(bytes);
+      if (!doc) return null;
+      var found = false;
+      doc.items.forEach(function (item) {
+        if (item.key === "Gifts") { item.type = "int"; item.value = n; found = true; }
+      });
+      if (!found) doc.items.push({ key: "Gifts", type: "int", value: n });
+      return writePrf(doc);
+    }
+    var text = new TextDecoder().decode(bytes);
+    if (text.indexOf("<unity_prefs") < 0) return null;
+    var line = '<pref name="Gifts" type="int">' + n + "</pref>";
+    var re = /<pref\b[^>]*\bname="Gifts"[^>]*>[^<]*<\/pref>/;
+    var next = re.test(text) ? text.replace(re, line) : text.replace("</unity_prefs>", line + "\n</unity_prefs>");
+    return new TextEncoder().encode(next);
+  }
+  function currentGifts(bytes) {
+    if (isPrf(bytes)) {
+      var doc = parsePrf(bytes);
+      if (!doc) return "";
+      var hit = doc.items.filter(function (item) { return item.key === "Gifts" && item.type === "int"; })[0];
+      return hit ? String(hit.value) : "";
+    }
+    var m = /<pref\b[^>]*\bname="Gifts"[^>]*>(\d+)<\/pref>/.exec(new TextDecoder().decode(bytes));
+    return m ? m[1] : "";
+  }
+  function childPath(dir, name) { return dir === "/" ? "/" + name : dir + "/" + name; }
+  function findPrefs(files) {
+    var found = [];
+    function walk(dir) {
+      var names;
+      try { names = files.readdir(dir); } catch (e) { return; }
+      for (var i = 0; i < names.length; i++) {
+        var name = names[i];
+        if (name === "." || name === "..") continue;
+        var path = childPath(dir, name);
+        var st;
+        try { st = files.stat(path); } catch (e) { continue; }
+        if (files.isDir(st.mode)) walk(path);
+        else if (name === "PlayerPrefs" || name === "prefs") found.push(path);
+      }
+    }
+    walk("/idbfs");
+    return found;
+  }
+  function savePaths(files) {
+    var existing = findPrefs(files);
+    if (existing.length) return existing;
+    var dirs = [];
+    try {
+      files.readdir("/idbfs").forEach(function (name) {
+        if (/^[0-9a-f]{32}$/.test(name)) dirs.push("/idbfs/" + name + "/PlayerPrefs");
+      });
+    } catch (e) {}
+    if (dirs.length) return dirs;
+    var clean = PLAY.split("?")[0];
+    var slash = clean.lastIndexOf("/");
+    if (slash > "https://".length) clean = clean.slice(0, slash);
+    return ["/idbfs/" + md5(clean) + "/PlayerPrefs"];
+  }
+  function md5(text) {
+    function rot(x, n) { return (x << n) | (x >>> (32 - n)); }
+    function add(a, b) { return (a + b) >>> 0; }
+    var bytes = new TextEncoder().encode(text);
+    var bits = bytes.length * 8;
+    var withPad = new Uint8Array(((bytes.length + 9 + 63) >> 6) << 6);
+    withPad.set(bytes);
+    withPad[bytes.length] = 0x80;
+    var view = new DataView(withPad.buffer);
+    view.setUint32(withPad.length - 8, bits, true);
+    var a = 0x67452301, b = 0xefcdab89, c = 0x98badcfe, d = 0x10325476;
+    var s = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+    var k = [];
+    for (var i = 0; i < 64; i++) k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000);
+    for (var off = 0; off < withPad.length; off += 64) {
+      var aa = a, bb = b, cc = c, dd = d;
+      for (var j = 0; j < 64; j++) {
+        var f, g;
+        if (j < 16) { f = (bb & cc) | (~bb & dd); g = j; }
+        else if (j < 32) { f = (dd & bb) | (~dd & cc); g = (5 * j + 1) % 16; }
+        else if (j < 48) { f = bb ^ cc ^ dd; g = (3 * j + 5) % 16; }
+        else { f = cc ^ (bb | ~dd); g = (7 * j) % 16; }
+        var word = view.getUint32(off + g * 4, true);
+        var next = add(aa, add(add(f, k[j]), word));
+        aa = dd; dd = cc; cc = bb;
+        bb = add(bb, rot(next, s[(j >> 4) * 4 + (j % 4)]));
+      }
+      a = add(a, aa); b = add(b, bb); c = add(c, cc); d = add(d, dd);
+    }
+    var out = "";
+    [a, b, c, d].forEach(function (word) {
+      for (var p = 0; p < 4; p++) out += ((word >>> (p * 8)) & 255).toString(16).padStart(2, "0");
+    });
+    return out;
+  }
+  function mkdirp(files, dir) {
+    var cur = "";
+    dir.split("/").filter(Boolean).forEach(function (part) {
+      cur += "/" + part;
+      try { files.mkdir(cur); } catch (e) {}
+    });
+  }
+  function lockSync(files) {
+    if (!files || files.__snowLocked) return;
+    var orig = files.syncfs && files.syncfs.bind(files);
+    files.__snowOrig = orig;
+    files.syncfs = function (populate, cb) {
+      if (typeof populate === "function") { cb = populate; populate = false; }
+      if (!files.__snowAllow && !populate) { if (cb) cb(null); return; }
+      if (orig) return orig(populate, cb);
+      if (cb) cb(null);
+    };
+    files.__snowLocked = true;
+  }
+  function fill() {
+    var files = fs();
+    var paths = files ? findPrefs(files) : [];
+    input.value = paths.length ? currentGifts(readBytes(files, paths[0])) : "";
+    msg.textContent = "";
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.repeat || e.ctrlKey || e.metaKey || !e.altKey) return;
+    if (e.code !== "KeyB" && e.key !== "b" && e.key !== "B") return;
+    if (e.target && e.target.closest && e.target.closest("#snow-gifts")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    box.hidden = !box.hidden;
+    if (!box.hidden) { fill(); input.focus(); input.select(); }
+  }, true);
+  document.getElementById("snow-gifts-save").addEventListener("click", function () {
+    var raw = input.value.trim();
+    var n = Number(raw);
+    if (raw === "" || !Number.isInteger(n) || n < 0 || n > 2000000000) {
+      msg.textContent = "Enter a whole number.";
+      return;
+    }
+    var files = fs();
+    if (!files || !files.writeFile) {
+      msg.textContent = "The game is still loading.";
+      return;
+    }
+    try {
+      lockSync(files);
+      var paths = savePaths(files);
+      var wrote = false;
+      paths.forEach(function (path) {
+        var next = withGifts(readBytes(files, path), n);
+        if (!next) return;
+        mkdirp(files, path.replace(/\/[^/]+$/, ""));
+        files.writeFile(path, next);
+        wrote = true;
+      });
+      if (!wrote) {
+        msg.textContent = "The save could not be changed.";
+        return;
+      }
+      try {
+        if (window.CrazyGames && CrazyGames.SDK && CrazyGames.SDK.data) CrazyGames.SDK.data.setItem("Gifts", String(n));
+      } catch (e) {}
+      msg.textContent = "Saved. Reloading.";
+      var reload = function () { location.reload(); };
+      files.__snowAllow = true;
+      if (files.__snowOrig) files.__snowOrig(false, reload);
+      else reload();
+    } catch (e) {
+      msg.textContent = "The save could not be changed.";
+    }
   });
 })();
 </script>
