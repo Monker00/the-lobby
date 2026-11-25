@@ -1,3 +1,5 @@
+abstract v2 was replaced with the newer file.
+
 abstract v2 skips the copy the school filter blocks.
 
 abstract v2 is pinned. geometry dash is not.
