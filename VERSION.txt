@@ -1,5 +1,3 @@
-abstract v2 opens a mirror again. the page was stopping after connecting.
-
 abstract v2 was replaced with the newer file.
 
 abstract v2 skips the copy the school filter blocks.
