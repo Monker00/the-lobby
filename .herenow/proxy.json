@@ -108,6 +108,22 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/time-shooter/cg/*": {
+      "upstream": "https://games.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/time-shooter/files/*": {
+      "upstream": "https://files.crazygames.com",
+      "headers": {
+        "Origin": "https://games.crazygames.com",
+        "Referer": "https://www.crazygames.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/la1/*": {
       "upstream": "https://littlealchemy.com",
       "headers": {

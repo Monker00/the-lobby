@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Shooter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310131a'/%3E%3Cpath d='M12.5 10.2l10.2 5.8-10.2 5.8z' fill='%23c7d2fe'/%3E%3C/svg%3E">
+  <style>
+    :root { --line:rgba(255,255,255,.12); --text:#f2f2f2; --soft:#cfcfcf; --muted:#9a9a9a; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing:border-box; }
+    html { background:#000; }
+    body { margin:0; min-height:100vh; background:transparent; color:var(--text); font:15px/1.55 var(--font); }
+    html::before, html::after { content:""; position:fixed; pointer-events:none; z-index:-1; }
+    html::before { inset:-25%; background:radial-gradient(85vw 75vh at 8% 0%, rgba(255,255,255,.5), transparent 62%), radial-gradient(75vw 80vh at 100% 8%, rgba(255,255,255,.36), transparent 64%), radial-gradient(90vw 70vh at 30% 100%, rgba(255,255,255,.32), transparent 66%), radial-gradient(55vw 50vh at 55% 45%, rgba(255,255,255,.2), transparent 70%); filter:blur(16px); animation:lobby-flow 18s ease-in-out infinite alternate; }
+    html::after { inset:0; background-image:linear-gradient(to right, rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.16) 1px, transparent 1px); background-size:46px 46px; -webkit-mask-image:radial-gradient(140% 110% at 50% 35%, #000 15%, rgba(0,0,0,.72) 72%, transparent 100%); mask-image:radial-gradient(140% 110% at 50% 35%, #000 15%, rgba(0,0,0,.72) 72%, transparent 100%); }
+    @keyframes lobby-flow { from { transform:translate3d(-8%, -6%, 0) scale(1); } to { transform:translate3d(10%, 8%, 0) scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { html::before { animation:none; } }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
+    .hero { border-bottom:1px solid var(--line); }
+    .hero .wrap { padding:28px 22px 26px; }
+    .back { display:inline-block; margin-bottom:22px; color:#c9cfdb; font-size:13px; }
+    .back:hover { color:#fff; }
+    h1 { margin:0 0 8px; font-weight:600; font-size:28px; letter-spacing:-.02em; }
+    .tagline { margin:0; max-width:640px; color:var(--soft); }
+    .keys { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .key { font-size:12.5px; color:#d8deea; background:#111; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:4px 10px; }
+    kbd { font:11px ui-monospace, Menlo, Consolas, monospace; background:#111; border:1px solid rgba(255,255,255,.2); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+    main { padding:22px 0 40px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+    .card { display:flex; flex-direction:row; align-items:stretch; min-height:100%; background:#111; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .card:hover { border-color:rgba(255,255,255,.4); }
+    .banner { flex:0 0 auto; align-self:center; display:inline-block; margin:0 4px 0 14px; padding:0 1px 3px; border-bottom:2px solid #fff; font-size:14px; font-weight:700; letter-spacing:.04em; line-height:1.2; }
+    .body { padding:14px 16px 16px; }
+    h2 { margin:0 0 6px; font-size:18px; }
+    p { margin:0; color:var(--muted); font-size:13.5px; }
+    .play { display:inline-flex; margin-top:12px; height:30px; align-items:center; padding:0 12px; border-radius:9px; background:#fff; color:#000; font-weight:700; font-size:13px; }
+  </style>
+</head>
+<body data-pack="time-shooter/">
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" id="hub-home" href="../">← All games</a>
+      <h1>Time Shooter</h1>
+      <p class="tagline">Time moves only when you move. These are the current CrazyGames builds.</p>
+      <div class="keys">
+        <span class="key"><kbd>WASD</kbd> move</span>
+        <span class="key">Mouse aims</span>
+        <span class="key">Click shoots</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <a class="card" href="2.html"><div class="banner">2</div><div class="body"><h2>Time Shooter 2</h2><p>The current build. Stop, line up the shot, then move.</p><span class="play">Play</span></div></a>
+      <a class="card" href="3.html"><div class="banner">3</div><div class="body"><h2>Time Shooter 3</h2><p>SWAT. The current build. Clear the room and free the hostages.</p><span class="play">Play</span></div></a>
+    </div>
+  </main>
+  <script>document.getElementById("hub-home").href = new URL("../", location.href).href;</script>
+<script src="../plays.js"></script>
+</body>
+</html>
