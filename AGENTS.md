@@ -8,7 +8,7 @@ The copy at the repository root applies to the whole project. An `AGENTS.md` ins
 
 The game hub is currently published on here.now. Some addresses were blocked, so the hub was duplicated. Sites filed in the BLOCKED folder are old blocked copies. Do not publish to them, and do not delete them. `brisk-trellis-3vrg` is in that folder.
 
-On every update, publish the same full site to both of these and leave both up:
+Do not publish until Stephen says to publish. When he does, publish the same full site to both of these and leave both up:
 
 - Original: `blissful-halo-5ara` at https://blissful-halo-5ara.here.now/
 - Current: `keen-bridge-9mz9` at https://keen-bridge-9mz9.here.now/ If a newer copy replaces it, look that site up with `GET /api/v1/publishes` and skip every site whose folder is BLOCKED. `earthy-vision-356z`, `devoted-dory-mjr7`, `scarlet-pagoda-5njc`, and `zippy-sphinx-7md6` are no longer on the account. Do not publish to them. `lapis-ether-t4hg` is a previous copy. Leave it up if it is still on the account. `crisp-birch-2ted` and `lucid-garden-afv4` are empty pending sites. Do not treat them as the hub.
