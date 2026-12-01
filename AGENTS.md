@@ -19,6 +19,8 @@ On every update, publish the same full site to both of these and leave both up:
 
 Send the full file list on each publish. A partial list deletes the rest of that site. Include `.herenow/proxy.json` every time. The hub uses the here.now password. Leave that lock on, and do not turn on cross-origin isolation. `gate.js` is a saved copy of the old password page. Do not load it from the pages.
 
+When here.now needs a sign-in, request the code for `delaneystephent@gmail.com`, then read that inbox and use the newest here.now code. Do not ask Stephen to paste it.
+
 Changelog times do not need to match the publish minute. An hour off is fine. Use one stamp for both sites, keep that stamp in git, and do not republish only to fix a timestamp.
 
 Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to open a cheat menu, in game card notes or VERSION.txt. A changelog entry may say a cheat exists. It must not mention the toggle, the keys, or how the menu opens.
