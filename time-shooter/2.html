@@ -49,6 +49,9 @@ html, body { margin:0; height:100%; background:#120c0a; overflow:hidden; color:#
   function rewriteSrc(value, apply) {
     if (typeof value !== "string") return apply(value);
     value = hubFile(value);
+    if (value.indexOf("sdk.crazygames.com") !== -1) {
+      return apply(new URL("sdk.js", location.href).href);
+    }
     if (value.indexOf("framework.js") !== -1) {
       fetch(value).then(function (res) {
         if (!res.ok) throw new Error("framework " + res.status);
