@@ -108,6 +108,22 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/la1/*": {
+      "upstream": "https://littlealchemy.com",
+      "headers": {
+        "Origin": "https://littlealchemy.com",
+        "Referer": "https://littlealchemy.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/la2/*": {
+      "upstream": "https://littlealchemy2.com",
+      "headers": {
+        "Origin": "https://littlealchemy2.com",
+        "Referer": "https://littlealchemy2.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/ovo/files/*": {
       "upstream": "https://raw.githubusercontent.com/OvO-Modloader/ovo-modloader.github.io/main/versions/1.4.5",
       "rateLimit": "5000/minute/ip"

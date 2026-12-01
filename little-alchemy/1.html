@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Little Alchemy</title>
+<meta name="description" content="Little Alchemy. The 580-element game. Start with air, earth, fire, and water.">
+<style>
+html, body { margin:0; height:100%; background:#2a0424; color:#f5d0fe; }
+#boot {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font:600 15px/1.4 system-ui, sans-serif; padding:24px; text-align:center;
+}
+</style>
+</head>
+<body>
+<p id="boot">Opening Little Alchemy…</p>
+<script>
+(function () {
+  var boot = document.getElementById("boot");
+  function fail(text) { if (boot) boot.textContent = text; }
+  fetch("/la1/", { credentials: "same-origin", cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("status");
+    return res.text();
+  }).then(function (html) {
+    if (html.indexOf("alchemy") === -1 && html.indexOf("Alchemy") === -1) throw new Error("page");
+    var base = "<base href=\"/la1/\">";
+    var back = "<a id=\"hub-back\" href=\"/little-alchemy/\" style=\"position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.85);text-decoration:none;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px\">all games</a>";
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + base; });
+    else html = base + html;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
+    else html += back;
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function () {
+    fail("Little Alchemy did not open. Reload the page.");
+  });
+})();
+</script>
+</body>
+</html>

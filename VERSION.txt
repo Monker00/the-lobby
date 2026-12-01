@@ -1,3 +1,5 @@
+little alchemy and little alchemy 2 are in one folder. both are the current web games.
+
 super mario 64 ds, tag, checkers, and chess are on the hub. pokemon platinum is in the pokemon folder.
 
 abstract v2 was replaced with the newer file.
