@@ -1,3 +1,5 @@
+cards inside a folder tilt with the cursor, and a silver shine follows around the edge.
+
 an expanded card no longer grows scrollbars while it tilts.
 
 little alchemy 2 element pictures load again. they were requested from the hub folder instead of the game.

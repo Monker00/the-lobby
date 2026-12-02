@@ -13,8 +13,42 @@
   try { plays = JSON.parse(localStorage.getItem(PLAY_KEY) || "{}") || {}; } catch (e) { plays = {}; }
 
   var style = document.createElement("style");
-  style.textContent = ".plays{display:inline-flex;margin-top:12px;margin-left:8px;height:30px;align-items:center;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font:600 12px system-ui,sans-serif}.plays[hidden]{display:none}.pack-total{margin:8px 0 0;color:#c9cfdb;font-size:13px}";
+  style.textContent = ".plays{display:inline-flex;margin-top:12px;margin-left:8px;height:30px;align-items:center;padding:0 8px;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font:600 12px system-ui,sans-serif}.plays[hidden]{display:none}.pack-total{margin:8px 0 0;color:#c9cfdb;font-size:13px}"
+    + ".grid{perspective:1200px}"
+    + "a.card{--rx:0deg;--ry:0deg;--ang:210deg;--gx:50%;--gy:18%;position:relative;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s linear,border-color .2s ease}"
+    + "a.card::before{content:\"\";position:absolute;inset:0;z-index:5;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang), rgba(255,255,255,.14) 0 58%, #e8eef8 76%, #ffffff 84%, #9aa6ba 92%, rgba(255,255,255,.14) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude}"
+    + "a.card::after{content:\"\";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(240px 140px at var(--gx) var(--gy), rgba(255,255,255,.2), transparent 62%);transition:opacity .15s}"
+    + "a.card.tilting::after{opacity:1}"
+    + "@media (prefers-reduced-motion: reduce){a.card{transform:none}a.card::before,a.card::after{display:none}}";
   document.head.appendChild(style);
+  (function () {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var current = null;
+    function clear(card) {
+      card.classList.remove("tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+      card.style.removeProperty("--ang");
+      card.style.removeProperty("--gx");
+      card.style.removeProperty("--gy");
+    }
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest && e.target.closest("a.card");
+      if (current && current !== card) clear(current);
+      current = card || null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.classList.add("tilting");
+      card.style.setProperty("--ry", ((px - 0.5) * 14).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
+      card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      var ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+      card.style.setProperty("--ang", ang.toFixed(1) + "deg");
+    });
+  })();
 
   function clientId() {
     var id = "";
