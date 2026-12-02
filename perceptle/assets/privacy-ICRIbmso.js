@@ -1,0 +1,1 @@
+import{P as o}from"./api-DA2g_cSr.js";const t=document.getElementById("player-id");if(t){let e=null;try{e=localStorage.getItem(o)}catch{}t.textContent=e??"none yet, because you have not finished a puzzle in this browser"}

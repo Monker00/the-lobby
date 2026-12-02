@@ -68,6 +68,14 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/perceptle/api/*": {
+      "upstream": "https://perceptle.com/api",
+      "headers": {
+        "Origin": "https://perceptle.com",
+        "Referer": "https://perceptle.com/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/yohoho/s/*": {
       "upstream": "https://s.yohoho.io",
       "headers": {
