@@ -1,3 +1,5 @@
+little alchemy 2 element pictures load again. they were requested from the hub folder instead of the game.
+
 super mario 64 ds takes a click on the bottom screen as a touch. space touches the middle of that screen.
 
 game cards tilt with the cursor, and a silver shine follows around the edge. the expanded card does the same.
