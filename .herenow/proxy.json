@@ -60,6 +60,22 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/yohoho/site/*": {
+      "upstream": "https://yohoho.io",
+      "headers": {
+        "Origin": "https://yohoho.io",
+        "Referer": "https://yohoho.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
+    "/yohoho/s/*": {
+      "upstream": "https://s.yohoho.io",
+      "headers": {
+        "Origin": "https://yohoho.io",
+        "Referer": "https://yohoho.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/party/edge/*": {
       "upstream": "https://party.krillion.io",
       "headers": {

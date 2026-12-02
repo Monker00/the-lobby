@@ -1,3 +1,5 @@
+yohoho stays on the hub. the page was leaving for the official site, which the filter blocks.
+
 yohoho.io is on the hub. the current pirate battle royale. it stays on the hub instead of sending you to the official site.
 
 survev loads its game files from the hub address, so the page still starts when the address has no slash.
