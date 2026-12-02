@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7 or Puffer Party. */
-var VERSION = "hub-sw-18";
+var VERSION = "hub-sw-19";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 var PARTY = "/party/live";
@@ -31,6 +31,17 @@ function proxy(request, path, base) {
   // A fetched response keeps the proxy URL. Module imports would then resolve under
   // /cork7/live or /krillion/live and miss. A fresh Response keeps the page URL.
   function blank(res) {
+    var type = res.headers.get("content-type") || "";
+    var rewrite = base === PARTY && (type.indexOf("javascript") !== -1 || type.indexOf("json") !== -1 || type.indexOf("text/") !== -1);
+    if (rewrite) {
+      return res.text().then(function (text) {
+        text = text.split("https://party.krillion.io").join(self.location.origin + "/party/edge");
+        var out = new Headers(res.headers);
+        out.delete("content-encoding");
+        out.delete("content-length");
+        return new Response(text, { status: res.status, statusText: res.statusText, headers: out });
+      });
+    }
     var out = new Headers(res.headers);
     out.delete("content-encoding");
     out.delete("content-length");
@@ -147,7 +158,7 @@ function corkReferrer(request) {
 }
 
 function fromParty(pathname) {
-  return pathname === "/party" || (pathname.indexOf("/party/") === 0 && pathname.indexOf("/party/live") !== 0);
+  return pathname === "/party" || (pathname.indexOf("/party/") === 0 && pathname.indexOf("/party/live") !== 0 && pathname.indexOf("/party/edge") !== 0);
 }
 
 function partyReferrer(request) {
@@ -178,7 +189,7 @@ function serveParty(url) {
 }
 
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0;
 }
 
 self.addEventListener("fetch", function (event) {
