@@ -1,3 +1,5 @@
+super mario 64 ds takes a click on the bottom screen as a touch. space touches the middle of that screen.
+
 game cards tilt with the cursor, and a silver shine follows around the edge. the expanded card does the same.
 
 the first-visit password note matches the rest of the hub. the close button still waits five seconds.
