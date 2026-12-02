@@ -424,9 +424,45 @@
     html[data-ui="clean"] .reqcard { min-height:0; padding:16px; }
     html[data-ui="clean"] footer .wrap { padding-top:14px; padding-bottom:20px; }
 
+    #pass-notice { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:28px 18px; background:rgba(4,6,12,.62); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+    #pass-notice[hidden] { display:none; }
+    .pass-stage { perspective:1100px; width:min(460px, 100%); }
+    .pass-shell { position:relative; border-radius:24px; padding:1.5px; transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style:preserve-3d; transition:transform .12s linear; background:conic-gradient(from var(--ang, 210deg), rgba(255,255,255,.08) 0 62%, #c5cedd 76%, #ffffff 84%, #9aa6ba 91%, rgba(255,255,255,.08) 100%); box-shadow:0 30px 70px -28px rgba(0,0,0,.75), 0 0 40px -12px rgba(226,232,240,.35); }
+    .pass-card { position:relative; overflow:hidden; border-radius:22.5px; background:linear-gradient(180deg, #1a2030 0%, #121722 42%, #10141c 100%); color:var(--text); }
+    .pass-glint { position:absolute; inset:0; pointer-events:none; background:radial-gradient(380px 200px at var(--gx, 50%) var(--gy, 20%), rgba(255,255,255,.22), transparent 58%); }
+    .pass-banner { position:relative; height:108px; background:linear-gradient(135deg, #e5e7eb, #64748b 42%, #0f172a); overflow:hidden; }
+    .pass-banner::before { content:""; position:absolute; inset:0; background:radial-gradient(180px 90px at 80% 15%, rgba(255,255,255,.55), transparent 70%), repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 2px, transparent 2px 14px); }
+    .pass-banner::after { content:""; position:absolute; left:0; right:0; bottom:0; height:48px; background:linear-gradient(to bottom, transparent, rgba(0,0,0,.35)); }
+    .pass-mono { position:absolute; left:20px; bottom:12px; z-index:1; font-size:34px; font-weight:900; letter-spacing:-.04em; line-height:1; color:rgba(255,255,255,.94); text-shadow:0 2px 12px rgba(0,0,0,.28); }
+    .pass-badge { position:absolute; right:14px; top:14px; z-index:1; font:700 10.5px var(--font); letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:6px; background:rgba(0,0,0,.4); color:#fff; border:1px solid rgba(255,255,255,.28); }
+    .pass-body { position:relative; padding:18px 20px 20px; }
+    .pass-body h2 { margin:0 0 8px; font-size:22px; letter-spacing:-.02em; }
+    .pass-body p { margin:0 0 8px; color:var(--soft); font-size:15.5px; }
+    .pass-word { display:inline-block; margin:2px 0; padding:1px 8px; border-radius:8px; background:#1d2433; border:1px solid #3a445c; font:700 15px var(--mono); color:#fff; letter-spacing:.04em; }
+    .pass-when { color:var(--muted) !important; font-size:13px !important; }
+    .pass-close { margin-top:12px; height:40px; min-width:132px; padding:0 16px; border:0; border-radius:10px; cursor:pointer; font:700 14px var(--font); color:#1c1404; background:linear-gradient(135deg, #f8fafc, #cbd5e1); box-shadow:0 8px 18px -10px rgba(226,232,240,.8); }
+    .pass-close:disabled { cursor:default; color:#94a3b8; background:#1e2433; box-shadow:none; }
+    @media (prefers-reduced-motion: reduce) { .pass-shell { transform:none; transition:none; } }
+
   </style>
 </head>
 <body>
+<div id="pass-notice" hidden>
+  <div class="pass-stage">
+    <div class="pass-shell" id="pass-shell">
+      <article class="pass-card">
+        <div class="pass-glint" aria-hidden="true"></div>
+        <div class="pass-banner"><span class="pass-mono">Pw</span><span class="pass-badge">Friday</span></div>
+        <div class="pass-body">
+          <h2>The password is changing</h2>
+          <p>The password will be changed to <span class="pass-word">duke</span> this Friday.</p>
+          <p class="pass-when">Friday, December 4. This note shows once.</p>
+          <button class="pass-close" id="pass-close" type="button" disabled>Close in 5</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
 <header class="hero">
     <div class="wrap">
       <div class="hero-top">
@@ -2621,6 +2657,53 @@
       }).catch(function () {});
       window.addEventListener("storage", function (e) {
         if (e.key === KEY && btn.dataset.latest && e.newValue === btn.dataset.latest) btn.classList.remove("fresh");
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var KEY = "ugh-pass-duke";
+      var root = document.getElementById("pass-notice");
+      var shell = document.getElementById("pass-shell");
+      var btn = document.getElementById("pass-close");
+      if (!root || !shell || !btn) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      root.hidden = false;
+      var left = 5;
+      var timer = setInterval(function () {
+        left -= 1;
+        if (left > 0) {
+          btn.textContent = "Close in " + left;
+          return;
+        }
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.textContent = "Close";
+        btn.focus();
+      }, 1000);
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        root.hidden = true;
+      });
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      shell.addEventListener("pointermove", function (e) {
+        var r = shell.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        var ry = (px - 0.5) * 16;
+        var rx = (0.5 - py) * 12;
+        shell.style.setProperty("--rx", rx.toFixed(2) + "deg");
+        shell.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        shell.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        shell.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        var ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+        shell.style.setProperty("--ang", ang.toFixed(1) + "deg");
+      });
+      shell.addEventListener("pointerleave", function () {
+        shell.style.setProperty("--rx", "0deg");
+        shell.style.setProperty("--ry", "0deg");
       });
     })();
   </script>
