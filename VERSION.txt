@@ -1,3 +1,5 @@
+the first-visit password note matches the rest of the hub. the close button still waits five seconds.
+
 the first visit shows a note that the password changes this friday. the close button waits five seconds.
 
 2v2.io is pinned at the top.
