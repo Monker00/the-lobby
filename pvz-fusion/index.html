@@ -159,6 +159,17 @@
                 }).then((unityInstance) => {
                     myGameInstance = unityInstance;
                     loadingCover.style.display = "none";
+                    if (ysdk == null) {
+                        myGameInstance.SendMessage('YandexGame', 'SetInitializationSDK', NotAuthorized());
+                        myGameInstance.SendMessage('YandexGame', 'SetLoadSaves', 'noData');
+                        myGameInstance.SendMessage('YandexGame', 'SetEnvirData', JSON.stringify({
+                            language: "en", domain: "com", deviceType: "desktop",
+                            isMobile: false, isDesktop: true, isTablet: false, isTV: false,
+                            appID: "0", browserLang: "en", payload: "",
+                            promptCanShow: false, reviewCanShow: false,
+                            platform: navigator.platform, browser: "Chrome"
+                        }));
+                    }
                 }).catch((message) => {
                     console.error(message);
                 });
@@ -692,7 +703,16 @@ var environmentData = 'null';
 function RequestingEnvironmentData(sendback) {
     return new Promise((resolve) => {
         if (ysdk == null) {
-            resolve('null');
+            var offlineEnvir = JSON.stringify({
+                language: "en", domain: "com", deviceType: "desktop",
+                isMobile: false, isDesktop: true, isTablet: false, isTV: false,
+                appID: "0", browserLang: "en", payload: "",
+                promptCanShow: false, reviewCanShow: false,
+                platform: navigator.platform, browser: "Chrome"
+            });
+            if (sendback && myGameInstance)
+                myGameInstance.SendMessage('YandexGame', 'SetEnvirData', offlineEnvir);
+            resolve(offlineEnvir);
             return;
         }
         try {
@@ -821,7 +841,7 @@ function NotAuthorized() {
         "playerName": "unauthorized",
         "playerId": "unauthorized",
         "playerPhoto": "unknown",
-        "payingStatus": player.getPayingStatus()
+        "payingStatus": "unknown"
     };
     return JSON.stringify(authJson);
 }
