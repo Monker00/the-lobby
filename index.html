@@ -104,10 +104,20 @@
     /* ---------- grid + cards ---------- */
     main.wrap { padding-top:24px; padding-bottom:36px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
-    .card { --g1:#6366f1; --g2:#a855f7; position:relative; display:flex; flex-direction:column; min-height:100%;
+    .grid { perspective:1200px; }
+    .card { --g1:#6366f1; --g2:#a855f7; --lift:0px; --rx:0deg; --ry:0deg; --ang:210deg; position:relative; display:flex; flex-direction:column; min-height:100%;
             background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:16px;
-            overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .card:hover, .card:focus-within { transform:translateY(-4px); border-color:color-mix(in srgb, var(--g1) 55%, var(--line));
+            overflow:hidden; transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+            transition:transform .12s linear, box-shadow .2s ease, border-color .2s ease; }
+    .card::before { content:""; position:absolute; inset:0; z-index:5; border-radius:inherit; padding:1.5px; pointer-events:none;
+            background:conic-gradient(from var(--ang), rgba(255,255,255,.14) 0 58%, #e8eef8 76%, #ffffff 84%, #9aa6ba 92%, rgba(255,255,255,.14) 100%);
+            -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude; }
+    .card::after { content:""; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:inherit; opacity:0;
+            background:radial-gradient(240px 140px at var(--gx, 50%) var(--gy, 18%), rgba(255,255,255,.2), transparent 62%);
+            transition:opacity .15s; }
+    .card.tilting::after { opacity:1; }
+    .card:hover, .card:focus-within { --lift:-4px; border-color:color-mix(in srgb, var(--g1) 55%, var(--line));
             box-shadow:0 14px 34px -12px color-mix(in srgb, var(--g1) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--g2) 25%, transparent); }
     .card.pack { margin-bottom:10px;
       box-shadow: 0 7px 0 0 #0e1118, 0 8px 0 0 #3a4254, 0 14px 0 0 #0b0d12, 0 15px 0 0 #2c3344; }
@@ -124,7 +134,7 @@
     .grip svg { width:16px; height:16px; display:block; }
     .grid.mine .grip { display:flex; }
     .grip:hover { border-color:#7aa7ff; color:#fff; background:rgba(122,167,255,.12); }
-    .grid.mine .card:hover, .grid.mine .card:focus-within { transform:none; }
+    .grid.mine .card:hover, .grid.mine .card:focus-within { --lift:0px; }
     .card.dragging { z-index:6; pointer-events:none; border-color:#7aa7ff; box-shadow:0 18px 40px -14px rgba(0,0,0,.75); }
     .grid.view-compact { grid-template-columns:repeat(auto-fill, minmax(164px, 1fr)); gap:10px; }
     .grid.view-compact .banner { height:50px; }
@@ -187,10 +197,10 @@
     .card.pinned .play { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1c1404; box-shadow:0 4px 14px -4px rgba(217,119,6,.7); }
     #card-pop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     #card-pop[hidden] { display:none; }
-    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:auto; animation:card-pop-in .18s ease; }
+    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:auto; perspective:1100px; animation:card-pop-in .18s ease; }
     @keyframes card-pop-in { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
     .card-pop-x { position:absolute; top:10px; right:10px; z-index:3; width:32px; height:32px; border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:700 18px/1 system-ui,sans-serif; cursor:pointer; }
-    .card-pop-frame .card { transform:none !important; }
+    .card-pop-frame .card { --lift:0px; }
     .card-pop-frame .card h2 a::after { display:none; }
     .card-pop-frame .desc, .card-pop-frame .notes, .card-pop-frame .tags { display:block; overflow:visible; -webkit-line-clamp:unset; }
     .card-pop-frame .tags { display:flex; }
@@ -248,7 +258,7 @@
       .chip { flex:0 0 auto; }
       .grid { grid-template-columns:1fr; gap:14px; }
     }
-    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .card:hover, .card:focus-within { transform:none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } .card:hover, .card:focus-within { --lift:0px; --rx:0deg; --ry:0deg; } .card::before, .card::after { display:none; } }
 
     html[data-ui="clean"] {
       --bg:#000; --bg2:#000; --card:#111; --card2:#111; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
@@ -336,7 +346,7 @@
     }
     html[data-ui="clean"] .card:hover,
     html[data-ui="clean"] .card:focus-within {
-      transform:none; border-color:rgba(255,255,255,.4); box-shadow:none;
+      --lift:0px; border-color:rgba(255,255,255,.4); box-shadow:none;
     }
     html[data-ui="clean"] .card.pack,
     html[data-ui="clean"] .card.pack:hover,
@@ -2024,6 +2034,36 @@
           g.addEventListener("pointercancel", up);
         });
       });
+      (function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        var current = null;
+        function clear(card) {
+          card.classList.remove("tilting");
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+          card.style.removeProperty("--ang");
+          card.style.removeProperty("--gx");
+          card.style.removeProperty("--gy");
+        }
+        document.addEventListener("pointermove", function (e) {
+          var card = e.target.closest && e.target.closest(".card");
+          if (card && card.classList.contains("dragging")) card = null;
+          if (current && current !== card) clear(current);
+          current = card || null;
+          if (!card) return;
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          card.classList.add("tilting");
+          card.style.setProperty("--ry", ((px - 0.5) * 14).toFixed(2) + "deg");
+          card.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
+          card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+          var ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+          card.style.setProperty("--ang", ang.toFixed(1) + "deg");
+        });
+      })();
       paintCounts();
       apply();
       discoverPacks();
