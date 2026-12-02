@@ -52,6 +52,14 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/party/live/*": {
+      "upstream": "https://krillion.io",
+      "headers": {
+        "Origin": "https://krillion.io",
+        "Referer": "https://krillion.io/party"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/twerk/cg/*": {
       "upstream": "https://games.crazygames.com",
       "headers": {

@@ -1,7 +1,8 @@
-/* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-17";
+/* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7 or Puffer Party. */
+var VERSION = "hub-sw-18";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
+var PARTY = "/party/live";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(self.skipWaiting());
@@ -145,8 +146,39 @@ function corkReferrer(request) {
   }
 }
 
+function fromParty(pathname) {
+  return pathname === "/party" || (pathname.indexOf("/party/") === 0 && pathname.indexOf("/party/live") !== 0);
+}
+
+function partyReferrer(request) {
+  try {
+    var ref = new URL(request.referrer || "");
+    return ref.origin === self.location.origin && fromParty(ref.pathname);
+  } catch (e) {
+    return false;
+  }
+}
+
+function serveParty(url) {
+  return fetch(PARTY + url.pathname + url.search, { credentials: "same-origin" }).then(function (res) {
+    if (!res.ok) throw new Error("status");
+    return res.text();
+  }).then(function (html) {
+    var style = "<style>#hub-back{position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.8);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
+    var quiet = "<" + "script>navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){});</" + "script>";
+    var back = '<a id="hub-back" href="/">all games</a>';
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + style + quiet; });
+    else html = style + quiet + html;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
+    else html += back;
+    return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }).catch(function () {
+    return new Response("<!doctype html><title>Puffer Party</title><p style=\"font:16px sans-serif;padding:24px\">Puffer Party did not open. Reload the page.</p>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  });
+}
+
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0;
 }
 
 self.addEventListener("fetch", function (event) {
@@ -168,6 +200,11 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(serveSmash());
     return;
   }
+  if (fromParty(url.pathname)) {
+    if (event.request.mode === "navigate" && url.search.indexOf("_rsc") === -1) event.respondWith(serveParty(url));
+    else event.respondWith(proxy(event.request, url.pathname, PARTY));
+    return;
+  }
   var slug = gameSlug(url.pathname);
   if (slug) {
     if (event.request.mode === "navigate" && url.search.indexOf("_rsc") === -1) event.respondWith(serveGame(slug));
@@ -179,6 +216,7 @@ self.addEventListener("fetch", function (event) {
   var who = event.clientId ? self.clients.get(event.clientId) : Promise.resolve(null);
   event.respondWith(who.then(function (client) {
     var from = client ? new URL(client.url).pathname : "";
+    if ((fromParty(from) || partyReferrer(event.request)) && !hubFile(url.pathname)) return proxy(event.request, url.pathname, PARTY);
     if (fromCork(from) && !hubFile(url.pathname)) return proxy(event.request, corkPath(url.pathname), CORK);
     if (assetPath(url.pathname)) return proxy(event.request, url.pathname);
     return fetch(event.request);
