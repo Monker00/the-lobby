@@ -1,3 +1,7 @@
+yohoho.io is on the hub. the current pirate battle royale. it stays on the hub instead of sending you to the official site.
+
+survev loads its game files from the hub address, so the page still starts when the address has no slash.
+
 the 2v2.io card says it is basically fortnite and 1v1.lol.
 
 puffer party public rooms load again. the room list was blocked because it only answers the official site.
