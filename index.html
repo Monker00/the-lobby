@@ -195,12 +195,12 @@
     .card.pinned { border-color:rgba(251,191,36,.75); box-shadow:0 0 0 1px rgba(251,191,36,.35), 0 16px 36px -18px rgba(251,191,36,.55); }
     .card.pinned .badge.pin { background:#fbbf24; color:#1c1404; border-color:#fbbf24; }
     .card.pinned .play { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1c1404; box-shadow:0 4px 14px -4px rgba(217,119,6,.7); }
-    #card-pop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    #card-pop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px; overflow:hidden; background:rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     #card-pop[hidden] { display:none; }
-    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:auto; perspective:1100px; animation:card-pop-in .18s ease; }
+    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:hidden; perspective:1100px; animation:card-pop-in .18s ease; }
     @keyframes card-pop-in { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
     .card-pop-x { position:absolute; top:10px; right:10px; z-index:3; width:32px; height:32px; border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:700 18px/1 system-ui,sans-serif; cursor:pointer; }
-    .card-pop-frame .card { --lift:0px; }
+    .card-pop-frame .card { --lift:0px; max-height:calc(100vh - 48px); overflow-x:hidden; overflow-y:auto; }
     .card-pop-frame .card h2 a::after { display:none; }
     .card-pop-frame .desc, .card-pop-frame .notes, .card-pop-frame .tags { display:block; overflow:visible; -webkit-line-clamp:unset; }
     .card-pop-frame .tags { display:flex; }
