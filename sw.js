@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7 or Puffer Party. */
-var VERSION = "hub-sw-19";
+var VERSION = "hub-sw-20";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 var PARTY = "/party/live";
@@ -189,12 +189,28 @@ function serveParty(url) {
 }
 
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/mcsm/stash") === 0;
+}
+
+function serveMcsm() {
+  return fetch("/mcsm/live/index.html", { credentials: "same-origin" }).then(function (res) {
+    return res.text().then(function (html) {
+      var link = "<a href=\"/\" style=\"position:fixed;left:4px;bottom:3px;z-index:40;font:11px sans-serif;color:rgba(255,255,255,.85);text-decoration:none;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px\">all games</a>";
+      html = html.replace("</body>", link + "</body>");
+      return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    });
+  }).catch(function () {
+    return new Response("<!doctype html><title>Minecraft: Story Mode</title><p style=\"font:16px sans-serif;padding:24px\">Minecraft: Story Mode did not open. Reload the page.</p>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  });
 }
 
 self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (event.request.mode === "navigate" && (url.pathname === "/mcsm/live" || url.pathname === "/mcsm/live/" || url.pathname === "/mcsm/live/index.html")) {
+    event.respondWith(serveMcsm());
+    return;
+  }
   // These are the proxy routes. Handling them here loops back into the same fetch.
   if (tunnelPath(url.pathname)) return;
   // Play calls location.assign("/?park=..."). That URL is the hub. Send it back

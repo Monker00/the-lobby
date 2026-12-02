@@ -68,6 +68,14 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/mcsm/live/*": {
+      "upstream": "https://mcsm-web.pages.dev",
+      "rateLimit": "5000/minute/ip"
+    },
+    "/mcsm/stash/*": {
+      "upstream": "https://raw.githack.com/linkawaken1979-alt/mcsm-web-port/main",
+      "rateLimit": "5000/minute/ip"
+    },
     "/perceptle/api/*": {
       "upstream": "https://perceptle.com/api",
       "headers": {
