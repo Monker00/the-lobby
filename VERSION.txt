@@ -1,3 +1,4 @@
+the update page close button works right away.
 geometry dash reads a click or key before the next frame.
 on the perceptle end screen, enter presses keep playing.
 

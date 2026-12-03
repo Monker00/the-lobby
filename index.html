@@ -483,7 +483,7 @@
         <h2>What's new</h2>
         <p class="pass-when" id="upd-since">Since you last opened an update page.</p>
         <ul class="upd-list" id="upd-list"></ul>
-        <button class="pass-close" id="upd-close" type="button" disabled>Close in 5</button>
+        <button class="pass-close" id="upd-close" type="button">Close</button>
       </div>
     </div>
   </div>
@@ -2838,16 +2838,7 @@
         });
         try { localStorage.setItem(KEY, rows[0].at); } catch (e) {}
         root.hidden = false;
-        var left = 5;
-        var timer = setInterval(function () {
-          left -= 1;
-          if (left > 0) { btn.textContent = "Close in " + left; return; }
-          clearInterval(timer);
-          btn.disabled = false;
-          btn.textContent = "Close";
-        }, 1000);
         btn.addEventListener("click", function () {
-          if (btn.disabled) return;
           root.hidden = true;
         });
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
