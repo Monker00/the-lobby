@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Theft Auto 2</title>
+  <style>
+    html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+    #startButton {
+      display:block; width:160px; height:40px; margin:20px auto; padding:10px 20px;
+      background:#4caf50; color:#fff; border:none; border-radius:8px; cursor:pointer;
+      font:16px sans-serif;
+    }
+    #hub-back { position:fixed; left:4px; bottom:3px; z-index:40; font:11px sans-serif; color:rgba(255,255,255,.75); text-decoration:none; background:rgba(0,0,0,.45); padding:1px 5px; border-radius:3px; }
+  </style>
+</head>
+<body>
+  <div style="width:100vw; height:100vh; max-width:100%">
+    <div id="game"></div>
+    <button id="startButton" type="button">Play</button>
+  </div>
+  <a id="hub-back" href="/">all games</a>
+  <script>
+    var game = document.getElementById("game");
+    game.style.display = "none";
+    document.getElementById("startButton").addEventListener("click", function () {
+      game.style.display = "block";
+      document.getElementById("startButton").style.display = "none";
+      window.EJS_player = "#game";
+      window.EJS_core = "gba";
+      window.EJS_gameName = "Grand Theft Auto 2";
+      window.EJS_color = "#000000";
+      window.EJS_startOnLoaded = true;
+      window.EJS_pathtodata = "https://fastly.jsdelivr.net/gh/bubblfan/emu@master/";
+      window.EJS_gameUrl = "https://fastly.jsdelivr.net/gh/bubbls/UGS-file-encryption@7b7d4dd3051399442aad5ffdc59965324fe241cf/Grand%20Theft%20Auto%202%20(USA).zip";
+      var script = document.createElement("script");
+      script.src = window.EJS_pathtodata + "loader.js";
+      document.body.appendChild(script);
+    });
+  </script>
+</body>
+</html>
