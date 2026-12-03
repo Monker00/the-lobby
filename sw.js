@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7 or Puffer Party. */
-var VERSION = "hub-sw-20";
+var VERSION = "hub-sw-21";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 var PARTY = "/party/live";
@@ -189,7 +189,7 @@ function serveParty(url) {
 }
 
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/mcsm/stash") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/mcsm/stash") === 0 || pathname.indexOf("/gta/re3") === 0;
 }
 
 function serveMcsm() {

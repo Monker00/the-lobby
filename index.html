@@ -434,8 +434,9 @@
     html[data-ui="clean"] .reqcard { min-height:0; padding:16px; }
     html[data-ui="clean"] footer .wrap { padding-top:14px; padding-bottom:20px; }
 
-    #pass-notice { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:28px 18px; background:rgba(0,0,0,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-    #pass-notice[hidden] { display:none; }
+    #pass-notice, #upd-notice { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:28px 18px; background:rgba(0,0,0,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    #upd-notice { z-index:85; }
+    #pass-notice[hidden], #upd-notice[hidden] { display:none; }
     .pass-stage { perspective:1100px; width:min(420px, 100%); }
     .pass-shell { position:relative; border-radius:18px; padding:1.5px; transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style:preserve-3d; transition:transform .12s linear; background:conic-gradient(from var(--ang, 210deg), rgba(255,255,255,.12) 0 62%, #d7dde8 76%, #ffffff 84%, #a8b0c0 91%, rgba(255,255,255,.12) 100%); box-shadow:0 24px 60px -28px rgba(0,0,0,.85); }
     .pass-panel { position:relative; overflow:hidden; border-radius:16.5px; background:#0a0a0a; color:#f2f2f2; padding:22px 22px 20px; }
@@ -449,6 +450,11 @@
     .pass-close { position:relative; margin-top:14px; height:36px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:transparent; color:#f2f2f2; font:600 13px var(--font); cursor:pointer; }
     .pass-close:not(:disabled):hover { background:#fff; color:#000; border-color:#fff; }
     .pass-close:disabled { cursor:default; color:#9a9a9a; }
+    .upd-list { position:relative; margin:12px 0 0; padding:0; list-style:none; max-height:min(46vh, 320px); overflow:auto; }
+    .upd-list li { margin:0 0 10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .upd-list li:last-child { margin-bottom:0; padding-bottom:0; border-bottom:0; }
+    .upd-list strong { display:block; font-size:14px; font-weight:650; }
+    .upd-list span { display:block; margin-top:2px; color:#cfcfcf; font-size:14px; }
     @media (prefers-reduced-motion: reduce) { .pass-shell { transform:none; transition:none; } }
 
   </style>
@@ -468,10 +474,24 @@
     </div>
   </div>
 </div>
+<div id="upd-notice" hidden>
+  <div class="pass-stage">
+    <div class="pass-shell" id="upd-shell">
+      <div class="pass-panel">
+        <div class="pass-glint" aria-hidden="true"></div>
+        <p class="pass-kicker"><span class="dot"></span>Update</p>
+        <h2>What's new</h2>
+        <p class="pass-when" id="upd-since">Since you last opened an update page.</p>
+        <ul class="upd-list" id="upd-list"></ul>
+        <button class="pass-close" id="upd-close" type="button" disabled>Close in 5</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <span class="eyebrow"><span class="dot"></span><span id="library-count">98 games</span></span>
+        <span class="eyebrow"><span class="dot"></span><span id="library-count">99 games</span></span>
         <div class="hero-actions">
         <a class="req-btn" href="request/" id="req-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>Request a game</a>
         <a class="req-btn bug" href="bug/" id="bug-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v3M5.5 4.5l-2-1.5M10.5 4.5l2-1.5M3.5 8H2M14 8h-1.5M5 13l-1.5 1.5M11 13l1.5 1.5"/><rect x="5" y="5" width="6" height="7" rx="3"/></svg>Report a bug</a>
@@ -532,13 +552,28 @@
         </div>
       </div>
       <p class="sort-note" id="sort-note">Newest games added to the hub.</p>
-      <span class="count" id="count" aria-live="polite">98 games</span>
+      <span class="count" id="count" aria-live="polite">99 games</span>
     </div>
   </nav>
 
   <main class="wrap">
     <div class="grid" id="grid">
       <!-- To add a game: copy one <article> block, change the link, name, text, data-cats and colors. -->
+
+      <article data-added="800" class="card pack" data-games="gta/vice-city/ gta/3/" data-name="grand theft auto gta vice city 3 iii tommy claude liberty city" data-cats="action driving adventure folder" style="--g1:#f43f5e;--g2:#111827">
+        <div class="banner"><span class="mono">GTA</span><div class="badges"><span class="badge multi">2 games</span></div></div>
+        <div class="body">
+          <h2><a href="gta/">Grand Theft Auto</a></h2>
+          <div class="pack-picks"><span>Vice City</span><span>GTA III</span></div>
+          <p class="desc">Vice City and GTA III. The PC versions in the browser. The city loads in pieces.</p>
+          <ul class="notes">
+            <li>Keyboard and mouse. Vice City also has on-screen buttons for a phone</li>
+            <li>Each game keeps its own play count</li>
+          </ul>
+          <div class="tags"><span class="tag">1 player</span><span class="tag">Action</span></div>
+          <div class="actions"><a class="play" href="gta/">Pick a game</a></div>
+        </div>
+      </article>
 
       <article data-added="790" data-pin-until="2027-01-01T08:00:00.000Z" class="card" data-name="minecraft story mode telltale jesse season 1 mini mcsm" data-cats="adventure" style="--g1:#6c8fdb;--g2:#1a1a1a">
         <div class="banner"><span class="mono">SM</span><div class="badges"><span class="badge">Season 1</span></div></div>
@@ -2766,6 +2801,72 @@
       window.addEventListener("storage", function (e) {
         if (e.key === KEY && btn.dataset.latest && e.newValue === btn.dataset.latest) btn.classList.remove("fresh");
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var KEY = "ugh-update-seen";
+      var FIRST = "2026-12-02T23:05:00.000Z";
+      var root = document.getElementById("upd-notice");
+      var shell = document.getElementById("upd-shell");
+      var list = document.getElementById("upd-list");
+      var btn = document.getElementById("upd-close");
+      if (!root || !shell || !list || !btn) return;
+      fetch("changelog/index.html", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("changelog");
+        return r.text();
+      }).then(function (html) {
+        var re = /at:\s*"([^"]+)"[\s\S]*?game:\s*"([^"]*)"[\s\S]*?text:\s*"((?:\\.|[^"\\])*)"/g;
+        var rows = [];
+        var m;
+        while ((m = re.exec(html))) rows.push({ at: m[1], game: m[2], text: m[3].replace(/\\"/g, '"') });
+        if (!rows.length) return;
+        var seen = FIRST;
+        try { seen = localStorage.getItem(KEY) || FIRST; } catch (e) {}
+        var fresh = rows.filter(function (row) { return row.at > seen; });
+        if (!fresh.length) return;
+        fresh.forEach(function (row) {
+          var li = document.createElement("li");
+          var name = document.createElement("strong");
+          name.textContent = row.game || "The Lobby";
+          var copy = document.createElement("span");
+          copy.textContent = row.text;
+          li.appendChild(name);
+          li.appendChild(copy);
+          list.appendChild(li);
+        });
+        try { localStorage.setItem(KEY, rows[0].at); } catch (e) {}
+        root.hidden = false;
+        var left = 5;
+        var timer = setInterval(function () {
+          left -= 1;
+          if (left > 0) { btn.textContent = "Close in " + left; return; }
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = "Close";
+        }, 1000);
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          root.hidden = true;
+        });
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        shell.addEventListener("pointermove", function (e) {
+          var r = shell.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          shell.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+          shell.style.setProperty("--ry", ((px - 0.5) * 16).toFixed(2) + "deg");
+          shell.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          shell.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+          var ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+          shell.style.setProperty("--ang", ang.toFixed(1) + "deg");
+        });
+        shell.addEventListener("pointerleave", function () {
+          shell.style.setProperty("--rx", "0deg");
+          shell.style.setProperty("--ry", "0deg");
+        });
+      }).catch(function () {});
     })();
   </script>
   <script>

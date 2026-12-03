@@ -68,6 +68,10 @@
       },
       "rateLimit": "5000/minute/ip"
     },
+    "/gta/re3/*": {
+      "upstream": "https://cdn.jsdelivr.net/gh/larpinguser/HelloWorldScriptBasicFunctionCSharpIsCool@main",
+      "rateLimit": "5000/minute/ip"
+    },
     "/mcsm/live/*": {
       "upstream": "https://mcsm-web.pages.dev",
       "rateLimit": "5000/minute/ip"
