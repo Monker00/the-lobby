@@ -1,3 +1,5 @@
+play connects from the shell shockers lobby.
+cards in the list tilt a little less.
 shell shockers finishes loading. it was stopping about a third of the way.
 minecraft story mode and perceptle are back in the regular list. an open card can tilt without getting cut off.
 scrabble opens from one page. its game files load from the public build copy.
