@@ -23,6 +23,8 @@ When here.now needs a sign-in, request the code for `delaneystephent@gmail.com`,
 
 Changelog times do not need to match the publish minute. An hour off is fine. Use one stamp for both sites, keep that stamp in git, and do not republish only to fix a timestamp.
 
+Write changelog entries, VERSION.txt lines, and card notes so a player can tell what works now. Say the result in plain language, such as being able to play past the first year. Leave out the cause, the broken screen, and how the code was wrong.
+
 Cheat menus are secret. Do not mention the Alt+B toggle, or any other way to open a cheat menu, in game card notes or VERSION.txt. A changelog entry may say a cheat exists. It must not mention the toggle, the keys, or how the menu opens.
 
 ## Best version
