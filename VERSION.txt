@@ -1,3 +1,4 @@
+a click or key in geometry dash skips the rest of the frame wait, and the canvas draws that frame without waiting on the next screen refresh.
 the papa's restaurants are in a folder. each one is flipline's last official web build, from pizzeria through scooperia. mouse. the to go apps are not these files.
 the grand theft auto folder is pinned.
 world's hardest game and world's hardest game 2 are in a folder. the flash games. arrow keys.

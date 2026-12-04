@@ -133,7 +133,7 @@ window.__framed=window.self!==window.top;
 window.addEventListener("message",function(e){if(e.data==="gd-focus"){window.focus();var c=document.getElementById("canvas");if(c)try{c.focus({preventScroll:true});}catch(t){}}if(e.data==="gd-fullscreen"){var c2=document.getElementById("canvas");try{if(document.fullscreenElement)document.exitFullscreen();else if(c2){var r=c2.requestFullscreen||c2.webkitRequestFullscreen;if(r)r.call(c2);}}catch(t){}}});
 document.addEventListener("click",function(){try{if(window.parent!==window)window.parent.postMessage("gd-click","*");}catch(t){}});
 </script>
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><link rel="icon" href="ref/favicon.ico"><title>Geometry Dash Webport</title><style>body{background:#000 url("ref/fondo_gd.jpg") center/cover no-repeat fixed;margin:0;height:100%;color:#ddd;font-family:monospace;overflow:hidden;}#app{display:flex;flex-direction:column;height:100vh;}#stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;}canvas{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));background:#000;image-rendering:auto;outline:none;display:block;user-select:none;touch-action:none;}#midbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:8px 0 6px;font-size:12px;color:#aaa;opacity:0;transform:translateY(120%);transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .45s;}#midbar.in{opacity:1;transform:translateY(0);}#bars{display:flex;flex-direction:column;gap:5px;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .45s;}#bars.fall{transform:translateY(30px);opacity:0;pointer-events:none;}.abrow{display:flex;align-items:center;gap:7px;}.ablabel{width:100px;text-align:right;color:#888;font-size:10px;letter-spacing:.5px;white-space:nowrap;}.abtrack{position:relative;width:220px;height:8px;background:#111;border:1px solid #333;border-radius:4px;overflow:hidden;}.abfill{width:0%;height:100%;background:#ccc;border-radius:3px;transition:width .15s;}.abpct{width:118px;text-align:left;color:#999;font-size:11px;white-space:nowrap;}#bootbars{display:none;align-items:center;gap:7px;}#bootbars.on{display:flex;animation:bootdrop .5s cubic-bezier(.2,.85,.25,1);}@keyframes bootdrop{from{transform:translateY(-16px);opacity:0;}to{transform:translateY(0);opacity:1;}}#bootbars.done{transform:translateY(36px);opacity:0;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .45s;pointer-events:none;}#fps{display:flex;align-items:center;gap:5px;color:#999;will-change:transform;}#fps svg{display:block;flex:0 0 auto;}#console{flex:0 0 auto;height:18vh;min-height:90px;max-height:200px;margin:0 8px 8px;padding:6px 8px;overflow-y:auto;font-size:12px;line-height:1.35;color:#999;background:#0a0a0a;border:1px solid #2a2a2a;white-space:pre-wrap;word-break:break-word;user-select:text;cursor:text;transform:translateY(135%);transition:transform .55s cubic-bezier(.2,.85,.25,1);}#console.in{transform:translateY(0);}#fsBtn,#clearBtn,#saveBtn{font:12px/1 monospace;color:#ccc;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:4px;padding:4px 8px;cursor:pointer;transition:color .2s;}#fsBtn:hover,#clearBtn:hover,#saveBtn:hover{color:#fff;}#credit{color:#888;font-size:11px;white-space:nowrap;}#canvas:fullscreen{max-width:none;max-height:none;width:100%;height:100%;}#canvas:-webkit-full-screen{max-width:none;max-height:none;width:100%;height:100%;}#errOverlay{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;max-width:min(92vw,720px);display:none;background:#1a0000;border:1px solid #a33;color:#ffd7d7;font-size:12px;padding:8px 12px;border-radius:6px;white-space:pre-wrap;}#errOverlay.on{display:block;}canvas{touch-action:none;}#midbar,#console{display:none!important}#gdLoad{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;color:#ddd;font:600 22px/1 system-ui,sans-serif;transition:opacity .7s}#gdLoad.off{opacity:0;pointer-events:none}#gdLoad i{box-sizing:border-box;width:48px;height:48px;border:4px solid #333;border-top-color:#fff;border-radius:50%;animation:gdspin .9s linear infinite}@keyframes gdspin{to{transform:rotate(360deg)}}#gdLoadPct{counter-reset:p var(--p);font:400 16px Arial,Helvetica,sans-serif;color:#fff;text-align:center}#gdLoadPct::after{content:counter(p) "%"}</style>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><link rel="icon" href="ref/favicon.ico"><title>Geometry Dash Webport</title><style>body{background:#000 url("ref/fondo_gd.jpg") center/cover no-repeat fixed;margin:0;height:100%;color:#ddd;font-family:monospace;overflow:hidden;touch-action:none;}#app{display:flex;flex-direction:column;height:100vh;}#stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;}canvas{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));background:#000;image-rendering:auto;outline:none;display:block;user-select:none;touch-action:none;}#midbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:8px 0 6px;font-size:12px;color:#aaa;opacity:0;transform:translateY(120%);transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .45s;}#midbar.in{opacity:1;transform:translateY(0);}#bars{display:flex;flex-direction:column;gap:5px;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .45s;}#bars.fall{transform:translateY(30px);opacity:0;pointer-events:none;}.abrow{display:flex;align-items:center;gap:7px;}.ablabel{width:100px;text-align:right;color:#888;font-size:10px;letter-spacing:.5px;white-space:nowrap;}.abtrack{position:relative;width:220px;height:8px;background:#111;border:1px solid #333;border-radius:4px;overflow:hidden;}.abfill{width:0%;height:100%;background:#ccc;border-radius:3px;transition:width .15s;}.abpct{width:118px;text-align:left;color:#999;font-size:11px;white-space:nowrap;}#bootbars{display:none;align-items:center;gap:7px;}#bootbars.on{display:flex;animation:bootdrop .5s cubic-bezier(.2,.85,.25,1);}@keyframes bootdrop{from{transform:translateY(-16px);opacity:0;}to{transform:translateY(0);opacity:1;}}#bootbars.done{transform:translateY(36px);opacity:0;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .45s;pointer-events:none;}#fps{display:flex;align-items:center;gap:5px;color:#999;will-change:transform;}#fps svg{display:block;flex:0 0 auto;}#console{flex:0 0 auto;height:18vh;min-height:90px;max-height:200px;margin:0 8px 8px;padding:6px 8px;overflow-y:auto;font-size:12px;line-height:1.35;color:#999;background:#0a0a0a;border:1px solid #2a2a2a;white-space:pre-wrap;word-break:break-word;user-select:text;cursor:text;transform:translateY(135%);transition:transform .55s cubic-bezier(.2,.85,.25,1);}#console.in{transform:translateY(0);}#fsBtn,#clearBtn,#saveBtn{font:12px/1 monospace;color:#ccc;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:4px;padding:4px 8px;cursor:pointer;transition:color .2s;}#fsBtn:hover,#clearBtn:hover,#saveBtn:hover{color:#fff;}#credit{color:#888;font-size:11px;white-space:nowrap;}#canvas:fullscreen{max-width:none;max-height:none;width:100%;height:100%;}#canvas:-webkit-full-screen{max-width:none;max-height:none;width:100%;height:100%;}#errOverlay{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;max-width:min(92vw,720px);display:none;background:#1a0000;border:1px solid #a33;color:#ffd7d7;font-size:12px;padding:8px 12px;border-radius:6px;white-space:pre-wrap;}#errOverlay.on{display:block;}canvas{touch-action:none;}#midbar,#console{display:none!important}#gdLoad{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;color:#ddd;font:600 22px/1 system-ui,sans-serif;transition:opacity .7s}#gdLoad.off{opacity:0;pointer-events:none}#gdLoad i{box-sizing:border-box;width:48px;height:48px;border:4px solid #333;border-top-color:#fff;border-radius:50%;animation:gdspin .9s linear infinite}@keyframes gdspin{to{transform:rotate(360deg)}}#gdLoadPct{counter-reset:p var(--p);font:400 16px Arial,Helvetica,sans-serif;color:#fff;text-align:center}#gdLoadPct::after{content:counter(p) "%"}</style>
 <style id="gd-mobile-layout">
 /* ---- mobile layout: safe areas, dynamic viewport, no pull-to-refresh ----
    Phones report their usable area with env(safe-area-inset-*), and the visible
@@ -171,6 +171,8 @@ button,input,textarea{touch-action:manipulation;}
         attrs = Object.assign({}, attrs || {});
         attrs.antialias = false;
         attrs.powerPreference = 'high-performance';
+        attrs.desynchronized = true;
+        attrs.preserveDrawingBuffer = false;
       }
       return get.call(this, type, attrs);
     };
@@ -2561,12 +2563,60 @@ window.__gdLoadStarted = true;
 resetProgress();
 function loadModule() {
 GDAssets.loadScript().then(function (code) {
-var patched = code.replace(
-"var fire = function() {\n          if (done) return;\n          done = 1;\n          cancelAnimationFrame(raf);\n          clearTimeout(timer);\n          res();\n        };\n        raf = requestAnimationFrame(fire);\n        timer = setTimeout(fire, 250);",
-"var fire = function() {\n          if (done) return;\n          done = 1;\n          Module.gdWakeFrame = null;\n          Module.gdInputUrgent = false;\n          cancelAnimationFrame(raf);\n          clearTimeout(timer);\n          res();\n        };\n        Module.gdWakeFrame = fire;\n        if (Module.gdInputUrgent) fire();\n        else {\n          raf = requestAnimationFrame(fire);\n          timer = setTimeout(fire, 250);\n        }"
-);
+var yieldStart = code.indexOf("function __asyncjs__gd_js_yield_frame(target_ms) {");
+var yieldSig = code.indexOf("\n__asyncjs__gd_js_yield_frame.sig", yieldStart);
+var yieldFn = "function __asyncjs__gd_js_yield_frame(target_ms) {\n" +
+"  return Asyncify.handleAsync(async () => {\n" +
+"    if (!Module.gdRafWatch) {\n" +
+"      Module.gdRafWatch = 1;\n" +
+"      Module.gdRafInterval = 1e3 / 60;\n" +
+"      Module.gdForceFast = /[?&]fastframe(=|&|$)/.test(location.search);\n" +
+"      var last = 0;\n" +
+"      var watch = function(t) {\n" +
+"        if (last) {\n" +
+"          var d = t - last;\n" +
+"          if (d > 2 && d < 100) Module.gdRafInterval = Module.gdRafInterval * .9 + d * .1;\n" +
+"        }\n" +
+"        last = t;\n" +
+"        requestAnimationFrame(watch);\n" +
+"      };\n" +
+"      requestAnimationFrame(watch);\n" +
+"      var mc = new MessageChannel;\n" +
+"      Module.gdFastQ = [];\n" +
+"      mc.port1.onmessage = function() {\n" +
+"        var q = Module.gdFastQ;\n" +
+"        Module.gdFastQ = [];\n" +
+"        for (var i = 0; i < q.length; ++i) q[i]();\n" +
+"      };\n" +
+"      Module.gdFastPort = mc.port2;\n" +
+"    }\n" +
+"    await new Promise(function(res) {\n" +
+"      var done = 0, raf = 0, timer = 0;\n" +
+"      var fire = function() {\n" +
+"        if (done) return;\n" +
+"        done = 1;\n" +
+"        Module.gdWakeFrame = null;\n" +
+"        Module.gdInputUrgent = false;\n" +
+"        if (raf) cancelAnimationFrame(raf);\n" +
+"        clearTimeout(timer);\n" +
+"        res();\n" +
+"      };\n" +
+"      Module.gdWakeFrame = fire;\n" +
+"      if (Module.gdInputUrgent || Module.gdForceFast) { fire(); return; }\n" +
+"      if (document.hidden) { timer = setTimeout(fire, 50); return; }\n" +
+"      var asked = +target_ms;\n" +
+"      var frame = Module.gdRafInterval || 16.7;\n" +
+"      if (asked > 0 && asked + 0.5 < frame) timer = setTimeout(fire, asked);\n" +
+"      else {\n" +
+"        raf = requestAnimationFrame(fire);\n" +
+"        timer = setTimeout(fire, 250);\n" +
+"      }\n" +
+"    });\n" +
+"  });\n" +
+"}\n";
+var patched = (yieldStart >= 0 && yieldSig > yieldStart) ? code.slice(0, yieldStart) + yieldFn + code.slice(yieldSig) : code;
 var s = document.createElement('script');
-s.textContent = patched === code ? code : patched;
+s.textContent = patched;
 document.body.appendChild(s);
 }).catch(function (e) {
 GDAssets.fail(e);
@@ -2730,7 +2780,7 @@ gdStart();
     setButton(b, true, lp, timestamp(e));
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
     e.preventDefault();
-  }, {passive: false});
+  }, {capture: true, passive: false});
   el.addEventListener('pointermove', function (e) {
     if (!ready()) return;
     var lp = position(e);
