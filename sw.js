@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-23";
+var VERSION = "hub-sw-24";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -68,6 +68,38 @@ function serveGame(slug) {
     if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
     else html += back;
     return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  });
+}
+
+function shellNav(pathname) {
+  return pathname === "/shell-shockers" || pathname === "/shell-shockers/" || pathname === "/shell-shockers/index.html";
+}
+
+function serveShell() {
+  return fetch("/shell-shockers/live/", { credentials: "same-origin" }).then(function (res) {
+    if (!res.ok) throw new Error("status");
+    return res.text();
+  }).then(function (html) {
+    html = html.split("https://cdn.jsdelivr.net").join("https://fastly.jsdelivr.net");
+    var patch = "<base href=\"/shell-shockers/live/\">"
+      + "<" + "script>(function(){"
+      + "var live=location.origin+\"/shell-shockers/live\";"
+      + "function mapHttp(url){if(typeof url!==\"string\")return url;try{var u=new URL(url,location.href);var host=u.hostname;if(host===\"shellshock.io\"||host===\"www.shellshock.io\")return live+u.pathname+u.search+u.hash;}catch(e){}return url;}"
+      + "var origFetch=window.fetch;if(origFetch)window.fetch=function(input,init){if(typeof input===\"string\")input=mapHttp(input);else if(input&&typeof input.url===\"string\"){var next=mapHttp(input.url);if(next!==input.url)input=new Request(next,input);}return origFetch.call(this,input,init);};"
+      + "var open=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url){arguments[1]=mapHttp(url);return open.apply(this,arguments);};"
+      + "var Orig=WebSocket;function HubSocket(url,proto){var next=String(url);try{var u=new URL(next.replace(/^ws/i,\"http\"));var shell=u.hostname===\"shellshock.io\"||u.hostname.endsWith(\".shellshock.io\");var here=u.hostname===location.hostname&&(u.pathname.indexOf(\"/matchmaker\")===0||u.pathname.indexOf(\"/services\")===0||u.pathname.indexOf(\"/game\")===0);if(shell||here){var up=u.searchParams.get(\"up\")||(shell?u.hostname:\"shellshock.io\");var q=new URLSearchParams(u.search);q.delete(\"up\");q.set(\"up\",up);next=\"wss://mathlete.pages.dev\"+u.pathname+\"?\"+q.toString();}}catch(e){}return proto===undefined?new Orig(next):new Orig(next,proto);}"
+      + "HubSocket.prototype=Orig.prototype;HubSocket.CONNECTING=Orig.CONNECTING;HubSocket.OPEN=Orig.OPEN;HubSocket.CLOSING=Orig.CLOSING;HubSocket.CLOSED=Orig.CLOSED;window.WebSocket=HubSocket;"
+      + "navigator.serviceWorker&&navigator.serviceWorker.register(\"/sw.js\").catch(function(){});"
+      + "})();</" + "script>";
+    var style = "<style>#hub-back{position:fixed;left:4px;bottom:3px;z-index:2147483646;font:11px sans-serif;color:rgba(255,255,255,.8);text-decoration:none;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}</style>";
+    var back = '<a id="hub-back" href="/">all games</a>';
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + patch + style; });
+    else html = patch + style + html;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, back + "</body>");
+    else html += back;
+    return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }).catch(function () {
+    return new Response("<!doctype html><title>Shell Shockers</title><p style=\"font:16px sans-serif;padding:24px\">Shell Shockers did not open. Reload the page.</p>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
   });
 }
 
@@ -146,7 +178,7 @@ function corkReferrer(request) {
 }
 
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/gta/re3") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/shell-shockers/live") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/gta/re3") === 0;
 }
 
 function serveMcsm() {
@@ -179,6 +211,22 @@ function serveMcsm() {
 self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf("/shell-shockers/live/") === 0 && /\.js(\?|$)/.test(url.pathname)) {
+    event.respondWith(fetch(event.request).then(function (res) {
+      return res.text().then(function (text) {
+        text = text.replace("function Wl(){return window.location.hostname.endsWith(\"pages.dev\")}", "function Wl(){return true}");
+        text = text.split("location.hostname}/services/").join("mathlete.pages.dev/services/?up=shellshock.io");
+        text = text.split("https://cdn.jsdelivr.net").join("https://fastly.jsdelivr.net");
+        var headers = new Headers(res.headers);
+        headers.delete("content-encoding");
+        headers.delete("content-length");
+        headers.set("content-type", "text/javascript; charset=utf-8");
+        headers.set("cache-control", "no-store");
+        return new Response(text, { status: res.status, statusText: res.statusText, headers: headers });
+      });
+    }));
+    return;
+  }
   if (event.request.mode === "navigate" && (url.pathname === "/mcsm/live" || url.pathname === "/mcsm/live/" || url.pathname === "/mcsm/live/index.html")) {
     event.respondWith(serveMcsm());
     return;
@@ -193,6 +241,10 @@ self.addEventListener("fetch", function (event) {
   }
   if (event.request.mode === "navigate" && corkNav(url.pathname)) {
     event.respondWith(serveCork(url));
+    return;
+  }
+  if (shellNav(url.pathname) && event.request.mode === "navigate") {
+    event.respondWith(serveShell());
     return;
   }
   if (smashNav(url.pathname) && event.request.mode === "navigate") {

@@ -1,5 +1,13 @@
 {
   "proxies": {
+    "/shell-shockers/live/*": {
+      "upstream": "https://shellshock.io",
+      "headers": {
+        "Origin": "https://shellshock.io",
+        "Referer": "https://shellshock.io/"
+      },
+      "rateLimit": "5000/minute/ip"
+    },
     "/smash-karts/live/*": {
       "upstream": "https://smashkarts.io",
       "headers": {

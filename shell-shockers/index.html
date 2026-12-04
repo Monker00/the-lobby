@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Shell Shockers</title>
+<meta name="description" content="Shell Shockers. An egg with a gun.">
+<style>
+html, body { margin:0; height:100%; background:#1a1008; color:#ffe7c2; }
+#boot {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font:600 15px/1.4 system-ui, sans-serif; padding:24px; text-align:center;
+}
+</style>
+</head>
+<body>
+<p id="boot">Opening Shell Shockers…</p>
+<script>
+(function () {
+  var boot = document.getElementById("boot");
+  function fail(text) {
+    if (boot) boot.textContent = text;
+  }
+  function start() {
+    if (!navigator.serviceWorker) {
+      fail("This browser cannot open Shell Shockers.");
+      return;
+    }
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function () {
+      if (navigator.serviceWorker.controller) {
+        if (sessionStorage.getItem("ss-sw-reload") === "1") {
+          fail("Shell Shockers did not open. Reload the page.");
+          return;
+        }
+        sessionStorage.setItem("ss-sw-reload", "1");
+        location.reload();
+        return;
+      }
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        location.reload();
+      });
+    }).catch(function () {
+      fail("Shell Shockers did not open. Reload the page.");
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
