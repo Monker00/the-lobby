@@ -1,3 +1,4 @@
+each pokemon card says what that game is. a long description gets an expand button.
 the pokemon folder can be searched, filtered, and sorted. chips cover official games, rom hacks, emerald, firered, crystal, hard hacks, randomizers, and the ds games.
 the pokemon folder now has the english game boy and game boy advance games and rom hacks from the stash. arrow keys move. x is a, z is b, enter is start. emerald, unbound, and extended cut were already there.
 a click or key in geometry dash skips the rest of the frame wait, and the canvas draws that frame without waiting on the next screen refresh.
