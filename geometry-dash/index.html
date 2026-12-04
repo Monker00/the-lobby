@@ -157,12 +157,10 @@ button,input,textarea{touch-action:manipulation;}
 </style>
 <script id="gd-gl-tuning">(function () {
   'use strict';
-  /* The engine asks for a canvas context with browser defaults, which means
-     4x MSAA on the 1920x1080 backbuffer. That is the most expensive thing on
-     mobile GPUs and is barely visible at this pixel density. Disable it and ask
-     for the high-performance GPU; ?aa=1 enables it and ?aa=0 disables it. */
+  /* Antialiasing stays on unless the page is opened with ?aa=0. A low-latency
+     canvas presents a torn frame on each click, so that path stays off. */
   var q = new URLSearchParams(location.search);
-  if (q.get('aa') === '1') return;
+  if (q.get('aa') !== '0') return;
   try {
     var get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, attrs) {
@@ -171,7 +169,6 @@ button,input,textarea{touch-action:manipulation;}
         attrs = Object.assign({}, attrs || {});
         attrs.antialias = false;
         attrs.powerPreference = 'high-performance';
-        attrs.desynchronized = true;
         attrs.preserveDrawingBuffer = false;
       }
       return get.call(this, type, attrs);
@@ -401,7 +398,7 @@ button,input,textarea{touch-action:manipulation;}
     return navigator.deviceMemory > 0 && navigator.deviceMemory <= 4 ? 'low' : 'high';
   }
   function currentAntialiasing() {
-    return new URLSearchParams(location.search).get('aa') === '1';
+    return new URLSearchParams(location.search).get('aa') !== '0';
   }
   async function reloadWithParameter(name, value, setting) {
     setBusy(true);

@@ -1,3 +1,4 @@
+geometry dash no longer flickers when you click, and the shapes look clean.
 play connects from the shell shockers lobby.
 cards in the list tilt a little less.
 shell shockers finishes loading. it was stopping about a third of the way.
