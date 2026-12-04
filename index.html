@@ -197,10 +197,12 @@
     .card.pinned .play { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1c1404; box-shadow:0 4px 14px -4px rgba(217,119,6,.7); }
     #card-pop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px; overflow:hidden; background:rgba(0,0,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
     #card-pop[hidden] { display:none; }
-    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:hidden; perspective:1100px; animation:card-pop-in .18s ease; }
+    .card-pop-frame { position:relative; width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:visible; padding:42px 48px; box-sizing:border-box; perspective:1100px; animation:card-pop-in .18s ease; }
     @keyframes card-pop-in { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
     .card-pop-x { position:absolute; top:10px; right:10px; z-index:3; width:32px; height:32px; border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:700 18px/1 system-ui,sans-serif; cursor:pointer; }
-    .card-pop-frame .card { --lift:0px; max-height:calc(100vh - 48px); overflow-x:hidden; overflow-y:auto; }
+    .card-pop-frame .card { --lift:0px; max-height:none; overflow:visible; }
+    .card-pop-frame .card .body { max-height:calc(100vh - 230px); overflow-x:clip; overflow-y:auto; scrollbar-width:none; }
+    .card-pop-frame .card .body::-webkit-scrollbar { width:0; height:0; }
     .card-pop-frame .card h2 a::after { display:none; }
     .card-pop-frame .desc, .card-pop-frame .notes, .card-pop-frame .tags { display:block; overflow:visible; -webkit-line-clamp:unset; }
     .card-pop-frame .tags { display:flex; }
@@ -646,7 +648,7 @@
         </div>
       </article>
 
-      <article data-added="790" data-pin-until="2027-01-01T08:00:00.000Z" class="card" data-name="minecraft story mode telltale jesse season 1 mcsm" data-cats="adventure" style="--g1:#6c8fdb;--g2:#1a1a1a">
+      <article data-added="790" class="card" data-name="minecraft story mode telltale jesse season 1 mcsm" data-cats="adventure" style="--g1:#6c8fdb;--g2:#1a1a1a">
         <div class="banner"><span class="mono">SM</span><div class="badges"><span class="badge">Season 1</span></div></div>
         <div class="body">
           <h2><a href="mcsm/live/">Minecraft: Story Mode</a></h2>
@@ -662,7 +664,7 @@
         </div>
       </article>
 
-      <article data-added="780" data-pin-until="2027-01-01T08:00:00.000Z" class="card" data-name="perceptle daily perception puzzle dots visual test" data-cats="casual" style="--g1:#2ed9ff;--g2:#0c1014">
+      <article data-added="780" class="card" data-name="perceptle daily perception puzzle dots visual test" data-cats="casual" style="--g1:#2ed9ff;--g2:#0c1014">
         <div class="banner"><span class="mono">EYE</span><div class="badges"><span class="badge">Daily</span></div></div>
         <div class="body">
           <h2><a href="perceptle/">Perceptle</a></h2>

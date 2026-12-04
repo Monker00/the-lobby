@@ -39,7 +39,7 @@ When a page loads files from jsDelivr, use `https://fastly.jsdelivr.net`. Do not
 
 ## Game builds
 
-jsDelivr copies files from the public GitHub repo `Monker00/the-lobby`. Game builds that should load from jsDelivr go in `builds/<game>/` in that repo. The hub keeps one page for the game and loads `https://fastly.jsdelivr.net/gh/Monker00/the-lobby@<commit>/builds/<game>/...`. Pin the commit that contains the build. Scrabble is `builds/scrabble/`. On every hub update, push `main` to that GitHub repo as well as origin so the copy stays current. Do not put those builds in the here.now zip.
+jsDelivr copies files from the public GitHub repo `Monker00/the-lobby`. Game builds that should load from jsDelivr go in `builds/<game>/` in that repo. The hub keeps one page for the game and loads `https://fastly.jsdelivr.net/gh/Monker00/the-lobby@<commit>/builds/<game>/...`. Pin the commit that contains the build. Scrabble is `builds/scrabble/`. On every hub update, push `main` to that GitHub repo as well as origin, and refresh `/workspace/hub.zip` and `/workspace/hub-parts`, so both stay current. Do not put those builds in the here.now zip.
 
 The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
 

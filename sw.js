@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7. */
-var VERSION = "hub-sw-24";
+var VERSION = "hub-sw-25";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 
@@ -215,7 +215,7 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(fetch(event.request).then(function (res) {
       return res.text().then(function (text) {
         text = text.replace("function Wl(){return window.location.hostname.endsWith(\"pages.dev\")}", "function Wl(){return true}");
-        text = text.split("location.hostname}/services/").join("mathlete.pages.dev/services/?up=shellshock.io");
+        text = text.split("${location.hostname}/services/").join("mathlete.pages.dev/services/?up=shellshock.io");
         text = text.split("https://cdn.jsdelivr.net").join("https://fastly.jsdelivr.net");
         var headers = new Headers(res.headers);
         headers.delete("content-encoding");
