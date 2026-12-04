@@ -1,3 +1,4 @@
+minecraft story mode has a save button and saves about every 12 seconds. the smaller stash copy is gone.
 the save file now includes every save, including ones bigger than 4 mb. downloaded game files are still left out.
 the fun pokemon randomizers and the horror hacks are marked worth playing too.
 pokemon cards that are worth playing are marked, and those show up first.

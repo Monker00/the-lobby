@@ -1,5 +1,5 @@
 /* Krillion and Cork7 tunnels. Krillion owns /_next unless the open page is Cork7 or Puffer Party. */
-var VERSION = "hub-sw-21";
+var VERSION = "hub-sw-22";
 var LIVE = "/krillion/live";
 var CORK = "/cork7/live";
 var PARTY = "/party/live";
@@ -189,14 +189,29 @@ function serveParty(url) {
 }
 
 function tunnelPath(pathname) {
-  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/mcsm/stash") === 0 || pathname.indexOf("/gta/re3") === 0;
+  return pathname.indexOf("/cork7/live") === 0 || pathname.indexOf("/krillion/live") === 0 || pathname.indexOf("/party/live") === 0 || pathname.indexOf("/party/edge") === 0 || pathname.indexOf("/smash-karts/live") === 0 || pathname.indexOf("/smash-karts/gc") === 0 || pathname.indexOf("/smash-karts/cdn") === 0 || pathname.indexOf("/mcsm/live") === 0 || pathname.indexOf("/gta/re3") === 0;
 }
 
 function serveMcsm() {
   return fetch("/mcsm/live/index.html", { credentials: "same-origin" }).then(function (res) {
     return res.text().then(function (html) {
       var link = "<a href=\"/\" style=\"position:fixed;left:4px;bottom:3px;z-index:40;font:11px sans-serif;color:rgba(255,255,255,.85);text-decoration:none;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px\">all games</a>";
-      html = html.replace("</body>", link + "</body>");
+      var save = "<button id=\"mcsm-save\" type=\"button\" hidden style=\"position:fixed;right:8px;bottom:8px;z-index:40;height:28px;padding:0 10px;border:0;border-radius:8px;background:#fff;color:#000;font:700 13px sans-serif;cursor:pointer\">Save</button>" +
+        "<script>(function(){" +
+        "var btn=document.getElementById('mcsm-save');" +
+        "var start=document.getElementById('start');" +
+        "function arm(){if(btn)btn.hidden=false;}" +
+        "if(start)start.addEventListener('click',arm);" +
+        "if(typeof luaRun==='function'){" +
+        "luaRun('if ThreadStart and not mcsmKeepSave then mcsmKeepSave=true ThreadStart(function() local waited=0 while true do Sleep(1) waited=waited+1 local asked=false pcall(function() if FileExists and FileExists(\"mcsm-save-request\") then asked=true if FileDelete then FileDelete(\"mcsm-save-request\") end end end) if asked or waited>=12 then waited=0 pcall(function() if IsSaving and IsSaving() then return end if SaveGame then SaveGame() elseif SaveGameIncremental then SaveGameIncremental() end end) end end end) end end'," +
+        "/^Menu_Main_Start\\(\\)/,true);" +
+        "}" +
+        "function flush(){var files=window.MCSMFiles;if(!files)return;try{if(files.handles&&files.flush)files.handles.forEach(function(file,handle){try{files.flush(handle);}catch(e){}});}catch(e){}try{if(files.entries&&files.persist)files.entries.forEach(function(entry){try{if(entry&&entry.dynamic)files.persist(entry);}catch(e){}});}catch(e){}}" +
+        "function ask(){var files=window.MCSMFiles;try{if(files&&files.open){var handle=files.open('mcsm-save-request',2);if(handle>=0){files.write(handle,new Uint8Array([1]));files.close(handle);}}}catch(e){}flush();setTimeout(flush,1200);setTimeout(flush,2500);}" +
+        "if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var label=btn.textContent;btn.textContent='Saving';ask();setTimeout(function(){btn.textContent='Saved';},400);setTimeout(function(){btn.textContent=label;},1600);});" +
+        "setInterval(flush,12000);" +
+        "})();</" + "script>";
+      html = html.replace("</body>", save + link + "</body>");
       return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
     });
   }).catch(function () {
