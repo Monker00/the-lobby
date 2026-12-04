@@ -52,14 +52,6 @@
       },
       "rateLimit": "5000/minute/ip"
     },
-    "/party/live/*": {
-      "upstream": "https://krillion.io",
-      "headers": {
-        "Origin": "https://krillion.io",
-        "Referer": "https://krillion.io/party"
-      },
-      "rateLimit": "5000/minute/ip"
-    },
     "/yohoho/site/*": {
       "upstream": "https://yohoho.io",
       "headers": {
@@ -89,14 +81,6 @@
       "headers": {
         "Origin": "https://yohoho.io",
         "Referer": "https://yohoho.io/"
-      },
-      "rateLimit": "5000/minute/ip"
-    },
-    "/party/edge/*": {
-      "upstream": "https://party.krillion.io",
-      "headers": {
-        "Origin": "https://krillion.io",
-        "Referer": "https://krillion.io/party"
       },
       "rateLimit": "5000/minute/ip"
     },

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  <base href="https://fastly.jsdelivr.net/gh/bubbls/UGS-Assets@1523e1e73e0b1c006b7e17639135d68b79f6e4d8/retro%20bowl/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title>Retro Bowl College</title>
+  <style>
+    :root {
+      --bg:#0b0d12; --card:#151922; --card2:#1a1f2a; --line:#252b38; --line2:#323a4b;
+      --text:#eef1f7; --soft:#c9cfdb; --muted:#8c94a6; --g1:#1d4ed8; --g2:#facc15;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#000; color:var(--text); font:15px/1.5 var(--font); }
+    #gm4html5_div_id { width:100%; height:100%; }
+    #canvas {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:100vw; height:auto; max-height:100vh;
+      image-rendering:pixelated; touch-action:none;
+    }
+    #loading_screen { display:none !important; }
+    #load {
+      position:fixed; inset:0; z-index:15; display:grid; place-items:center; padding:22px;
+      background:
+        radial-gradient(800px 360px at 15% -10%, rgba(29,78,216,.28), transparent 60%),
+        radial-gradient(700px 320px at 90% 0%, rgba(250,204,21,.16), transparent 60%),
+        var(--bg);
+      transition:opacity .28s ease;
+    }
+    .panel {
+      width:min(420px, 100%);
+      background:linear-gradient(180deg, var(--card2), var(--card));
+      border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    }
+    .banner { position:relative; height:78px; background:linear-gradient(135deg, var(--g1), var(--g2)); }
+    .mono { position:absolute; left:16px; bottom:8px; font-size:34px; font-weight:900; letter-spacing:-.04em; color:rgba(255,255,255,.92); }
+    .body { padding:16px 18px 18px; }
+    h1 { margin:0 0 6px; font-size:20px; }
+    p { margin:0 0 12px; color:var(--muted); font-size:13px; }
+    .track { height:8px; border-radius:999px; background:#121620; border:1px solid var(--line2); overflow:hidden; }
+    .fill { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg, var(--g1), var(--g2)); transition:width .2s linear; }
+  </style>
+</head>
+<body>
+  <div class="gm4html5_div_class" id="gm4html5_div_id">
+    <canvas id="canvas" width="853" height="480">
+      <p>Your browser doesn't support HTML5 canvas.</p>
+    </canvas>
+  </div>
+  <div id="load">
+    <div class="panel">
+      <div class="banner"><span class="mono">RC</span></div>
+      <div class="body">
+        <h1>Retro Bowl College</h1>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <p id="status">Loading game files…</p>
+      </div>
+    </div>
+  </div>
+  <a id="hub-back" href="../" style="position:fixed;left:4px;bottom:3px;z-index:30;font:11px sans-serif;color:rgba(255,255,255,.7);text-decoration:none;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px">all games</a>
+  <script>document.getElementById("hub-back").href = new URL("../", location.href).href;</script>
+  <script>
+    var PokiSDK = {
+      getURLParam: function () { return null; },
+      gameplayStart: function () {},
+      gameplayStop: function () {},
+      happyTime: function () {},
+      commercialBreak: function () { return Promise.resolve(); },
+      rewardedBreak: function () {
+        var on = false;
+        try { on = localStorage.getItem("ugh-rbc-reward") === "1"; } catch (e) {}
+        return Promise.resolve(on);
+      },
+      gameLoadingStart: function () {},
+      gameLoadingProgress: function () {},
+      gameLoadingFinished: function () {}
+    };
+  </script>
+  <script src="html5game/uph_poki.js"></script>
+  <script src="html5game/RetroBowl.js"></script>
+  <script>
+    // A bowl win was reading a leftover fixture, so the championship screen never continued.
+    gml_Script_s_fixture_victory_screen = function (_inst, _other, argument0, argument1) {
+      if (typeof ds_map_exists === "function" && ds_map_exists(argument0, "victory_show") && argument1 == "win") {
+        var shown = ds_map_find_value(argument0, "victory_show");
+        if (typeof shown === "string" && shown.length && shown !== "none") return shown;
+      }
+      return "none";
+    };
+  </script>
+  <script>
+    (function () {
+      var fill = document.getElementById("fill");
+      var status = document.getElementById("status");
+      var splash = document.getElementById("load");
+      var filesDone = false;
+      var creep = 90;
+      var timer = 0;
+      var hidden = false;
+      function set(pct, text) {
+        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        status.textContent = text;
+      }
+      function hide() {
+        if (hidden) return;
+        hidden = true;
+        if (timer) clearInterval(timer);
+        set(100, "Ready");
+        splash.style.opacity = "0";
+        setTimeout(function () { splash.style.display = "none"; }, 280);
+      }
+      var realBar = window.poki_loadbar;
+      window.poki_loadbar = function (ctx, w, h, total, current, image) {
+        var ratio = total > 0 ? current / total : 0;
+        if (ratio < 1) set(Math.round(ratio * 90), "Loading game files…");
+        else if (!filesDone) {
+          filesDone = true;
+          set(90, "Starting the game…");
+          timer = setInterval(function () {
+            creep = Math.min(98, creep + 0.35);
+            set(creep, "Starting the game…");
+          }, 200);
+        }
+        if (realBar) return realBar.apply(this, arguments);
+      };
+      var realDebug = window.debug;
+      window.debug = function () {
+        if (arguments[0] && String(arguments[0]).indexOf("Entering main loop") !== -1) hide();
+        if (realDebug) return realDebug.apply(this, arguments);
+      };
+      window.onload = function () { GameMaker_Init(); };
+    })();
+    window.addEventListener("keydown", function (e) {
+      if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault();
+    }, false);
+  </script>
+<script>window.UGH_REWARD_KEY="ugh-rbc-reward";var s=document.createElement("script");s.src=new URL("../hub-reward.js",location.href).href;document.body.appendChild(s);</script>
+</body>
+</html>
