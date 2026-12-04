@@ -1,3 +1,4 @@
+scrabble opens from one page. its game files load from the public build copy.
 shell shockers is on the hub. an egg with a gun, with other people online.
 you can play past the first year in retro bowl college. a bowl win goes on to the next season.
 puffer party is off the hub.

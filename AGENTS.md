@@ -37,6 +37,10 @@ The hub pages kept in git are `index.html`, `plays.js`, `gate.js`, `hub-reward.j
 
 When a page loads files from jsDelivr, use `https://fastly.jsdelivr.net`. Do not use `https://cdn.jsdelivr.net`. This applies to new links and to any link you change. `cdn.jsdelivr.net` is blocked on the school network, and that shows up as a network error.
 
+## Game builds
+
+jsDelivr copies files from the public GitHub repo `Monker00/the-lobby`. Game builds that should load from jsDelivr go in `builds/<game>/` in that repo. The hub keeps one page for the game and loads `https://fastly.jsdelivr.net/gh/Monker00/the-lobby@<commit>/builds/<game>/...`. Pin the commit that contains the build. Scrabble is `builds/scrabble/`. On every hub update, push `main` to that GitHub repo as well as origin so the copy stays current. Do not put those builds in the here.now zip.
+
 The Ragdoll Hit build files stay on the live sites. The Granny game files stay on the live sites and on the pinned jsDelivr copy.
 
 On every hub update, commit and push those pages on `main` in the same pass as the here.now publish. The committed pages should match the files just published. Do not commit game builds, credentials, or `.herenow/state.json`. Game files stay on the live sites. A publish still sends the full here.now file list so those games are not deleted.
