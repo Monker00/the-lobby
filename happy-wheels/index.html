@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Happy Wheels</title>
+<meta name="description" content="Happy Wheels. Ride through a level and try to finish it.">
+<style>
+html, body { margin:0; height:100%; background:#3d88c7; color:#fff; }
+#boot {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  font:600 15px/1.4 system-ui, sans-serif; padding:24px; text-align:center;
+}
+</style>
+</head>
+<body>
+<p id="boot">Opening Happy Wheels…</p>
+<script>
+(function () {
+  var boot = document.getElementById("boot");
+  function fail(text) {
+    if (boot) boot.textContent = text;
+  }
+  function start() {
+    if (!navigator.serviceWorker) {
+      fail("This browser cannot open Happy Wheels.");
+      return;
+    }
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      location.reload();
+    }
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(function (reg) {
+      navigator.serviceWorker.addEventListener("controllerchange", go);
+      if (navigator.serviceWorker.controller && !reg.installing && !reg.waiting) go();
+    }).catch(function () {
+      fail("Happy Wheels did not open. Reload the page.");
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
