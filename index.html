@@ -1700,7 +1700,7 @@
     <div class="wrap saves">
       <div>
         <strong>Move your progress</strong>
-        <p>Download a file of your progress from this browser. It leaves out the big game downloads the browser keeps for faster loading, so the file stays small. On a new copy of the site, load that file and your games should pick up where you left off. Auto download uses the same file.</p>
+        <p>Download a file of your progress from this browser. It includes every save, including the large ones. It leaves out the game files the browser downloaded for faster loading. On a new copy of the site, load that file and your games should pick up where you left off. Auto download uses the same file.</p>
       </div>
       <div class="save-actions">
         <button class="save-btn" type="button" id="save-export">Download my saves</button>
@@ -2296,11 +2296,11 @@
       var AUTO_AT = "ugh-save-auto-at";
       var EVERY = 24 * 60 * 60 * 1000;
       var EVERY_FEW = 5 * 60 * 1000;
-      var MAX_RECORD = 4 * 1024 * 1024;
       var CHUNK = 8192;
       var BATCH = 40;
       var busy = false;
-      var skip = { cache: 0, oversized: 0, broken: 0, failed: 0 };
+      var skip = { cache: 0, broken: 0, failed: 0 };
+      var CACHE_DBS = { UnityCache: 1, "EmulatorJS-roms": 1, "EmulatorJS-bios": 1, "EmulatorJS-core": 1, "EmulatorJS-Cache": 1 };
       function snooze() {
         try { localStorage.setItem(REMIND_KEY, String(Date.now())); } catch (e) {}
         remind.hidden = true;
@@ -2439,33 +2439,6 @@
         }
         return value;
       }
-      function byteSize(value, seen) {
-        if (value == null || typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return 8;
-        if (typeof value === "string") return value.length;
-        if (typeof value !== "object") return 0;
-        if (seen.has(value)) return 0;
-        seen.add(value);
-        if (value instanceof ArrayBuffer) return value.byteLength;
-        if (ArrayBuffer.isView(value)) return value.byteLength;
-        if (typeof Blob !== "undefined" && value instanceof Blob) return value.size;
-        if (value instanceof Date || value instanceof RegExp) return 32;
-        var n = 0;
-        if (value instanceof Map) {
-          value.forEach(function (v, k) { n += byteSize(k, seen) + byteSize(v, seen); });
-          return n;
-        }
-        if (value instanceof Set) {
-          value.forEach(function (v) { n += byteSize(v, seen); });
-          return n;
-        }
-        if (Array.isArray(value)) {
-          for (var i = 0; i < value.length; i++) n += byteSize(value[i], seen);
-          return n;
-        }
-        var keys = Object.keys(value);
-        for (var j = 0; j < keys.length; j++) n += keys[j].length + byteSize(value[keys[j]], seen);
-        return n;
-      }
       function encodeRecords(records) {
         return new Promise(function (resolve, reject) {
           var out = [];
@@ -2504,7 +2477,7 @@
           step();
         });
       }
-      function dumpStore(db, storeName, keepBig) {
+      function dumpStore(db, storeName) {
         return new Promise(function (resolve, reject) {
           var tx = db.transaction(storeName, "readonly");
           var store = tx.objectStore(storeName);
@@ -2519,14 +2492,7 @@
           req.onsuccess = function () {
             var cursor = req.result;
             if (!cursor) return;
-            var tooBig = false;
-            if (!keepBig) {
-              try {
-                tooBig = byteSize(cursor.key, new WeakSet()) > MAX_RECORD || byteSize(cursor.value, new WeakSet()) > MAX_RECORD;
-              } catch (e) { tooBig = true; }
-            }
-            if (tooBig) skip.oversized++;
-            else records.push({ key: cursor.key, value: cursor.value });
+            records.push({ key: cursor.key, value: cursor.value });
             cursor.continue();
           };
           req.onerror = function () { reject(req.error || new Error("Could not read " + storeName)); };
@@ -2543,8 +2509,7 @@
       }
       function dumpDB(info) {
         if (!info || !info.name) return Promise.resolve(null);
-        if (info.name === "UnityCache") { skip.cache++; return Promise.resolve(null); }
-        var keepBig = info.name === "worlds" || info.name === "resourcePacks";
+        if (CACHE_DBS[info.name]) { skip.cache++; return Promise.resolve(null); }
         return new Promise(function (resolve) {
           var req;
           try { req = indexedDB.open(info.name); }
@@ -2554,7 +2519,7 @@
             var db = req.result;
             var names = [];
             for (var i = 0; i < db.objectStoreNames.length; i++) names.push(db.objectStoreNames[i]);
-            Promise.all(names.map(function (name) { return dumpStore(db, name, keepBig); })).then(function (stores) {
+            Promise.all(names.map(function (name) { return dumpStore(db, name); })).then(function (stores) {
               db.close();
               resolve({ name: db.name, version: db.version, stores: stores });
             }, function () {
@@ -2592,8 +2557,7 @@
           (db.stores || []).forEach(function (store) { rows += (store.records || []).length; });
         });
         var bits = [];
-        if (skip.cache) bits.push("the browser's game cache");
-        if (skip.oversized) bits.push(skip.oversized + " oversized save" + (skip.oversized === 1 ? "" : "s"));
+        if (skip.cache) bits.push("the browser's game downloads");
         if (skip.broken) bits.push(skip.broken + " unreadable record" + (skip.broken === 1 ? "" : "s"));
         if (skip.failed) bits.push(skip.failed + " database" + (skip.failed === 1 ? "" : "s") + " that could not be opened");
         var extra = bits.length ? " Left out " + joinList(bits) + "." : "";
@@ -2617,7 +2581,6 @@
         }
         say(auto === true ? "Auto download. Collecting saves…" : "Collecting saves…");
         skip.cache = 0;
-        skip.oversized = 0;
         skip.broken = 0;
         skip.failed = 0;
         setTimeout(function () {
@@ -2625,9 +2588,7 @@
           try {
             for (var i = 0; i < localStorage.length; i++) {
               var key = localStorage.key(i);
-              var val = localStorage.getItem(key);
-              if (val && val.length > MAX_RECORD) { skip.oversized++; continue; }
-              local[key] = val;
+              local[key] = localStorage.getItem(key);
             }
           } catch (e) {
             busy = false;
