@@ -36,6 +36,10 @@
       "upstream": "https://script.google.com/macros/s/AKfycbw8PucQQ3ekOMHHDbBK4INtzg97FVr8jSuEi-mG49ZDpL9ole2-gL0EXaXJJT-C7-C0/exec",
       "rateLimit": "5000/minute/ip"
     },
+    "/tabs/live/*": {
+      "upstream": "https://fastly.jsdelivr.net/gh/web-ports/tabs@main",
+      "rateLimit": "5000/minute/ip"
+    },
     "/happy-wheels/live/*": {
       "upstream": "https://totaljerkface.com",
       "headers": {
