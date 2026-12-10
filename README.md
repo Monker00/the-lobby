@@ -1,20 +1,22 @@
 # The Lobby
 
-Pages for the game hub. The site people open is on here.now. Game builds stay on those live sites and are not stored in this repository.
+A browser hub of classic and modern web games. Open the site, pick a game, and play in the tab. Progress stays in the browser on this site, and the home page can download those saves.
 
-## Live sites
+## Open it
 
-- https://blissful-halo-5ara.here.now/
-- https://keen-bridge-9mz9.here.now/
-- Password: "duke"
+- Current: https://keen-bridge-9mz9.here.now/
+- Original: https://blissful-halo-5ara.here.now/
 
-## In this repository
+Both addresses are the same hub. The site asks for its password before the games open.
 
-- Home page, password gate, and reward script
-- Changelog and version notes
-- Request, suggest, and bug pages
-- Netquel proxy config (`.herenow/proxy.json`)
+## On the home page
 
-## Updates
+The list is the games. Category chips filter it, and the search box finds a card. A folder such as Pokemon, Papa's, or GTA holds more than one game. A smaller link on a card is another version of that same game, such as an older Bloons TD or Case Clicker.
 
-Publish the full site to both here.now addresses, then commit the same hub pages here. Leave game files and credentials out of git. Sites in the BLOCKED folder stay where they are.
+Some games open on a linked page when that copy needs it. The card still starts them.
+
+## This repository
+
+These files are the hub pages: the home page, the game pages, the changelog, and `.herenow/proxy.json`. Large game builds are not all stored here. A game page can load its files through the proxy from a public copy. Scrabble's build is in `builds/scrabble/` in this repo.
+
+Leave passwords and other secrets out of this repo.
