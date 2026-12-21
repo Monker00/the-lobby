@@ -1,3 +1,4 @@
+puzzle and board are category buttons. puzzle shows games like infinite craft, little alchemy, perceptle, scrabble, and google snake. board shows chess, checkers, and scrabble.
 abstract v2 is the current copy.
 totally accurate battle simulator is on the hub. progress is included when you download a save.
 happy wheels is on the hub. it is the official game, with its levels.
