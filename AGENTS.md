@@ -115,6 +115,8 @@ Run these from the repository root. Agents will try to execute whatever you writ
 
 ## Git
 
+- Before editing, run `git pull`.
+- After finishing changes, always commit with a short message and `git push` to GitHub.
 - TODO: Branch from `main` as `type/short-name`.
 - TODO: Commit subjects are imperative and describe the change.
 - Before a pull request, run the test and lint commands above.
