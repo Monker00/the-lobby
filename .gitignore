@@ -1,5 +1,6 @@
 .herenow/credentials
 .herenow/state.json
+AGENTS.md
 ragdoll-hit/Build
 ultrakill/Build
 papas/*/*.swf
