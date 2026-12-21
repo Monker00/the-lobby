@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "scrapling-official": {
+      "commit": "dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8",
+      "computedHash": "4371487cb68d9aab50a0ecdc3243deffc2e50ab5e24f8b5258af05b117252c85",
+      "skillPath": "agent-skill/Scrapling-Skill/SKILL.md",
+      "source": "D4Vinci/Scrapling",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
